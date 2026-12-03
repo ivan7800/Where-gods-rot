@@ -32,3 +32,6 @@ Candidata de aceptación, no versión GOLD. Base RC34 `a3ea2e41de7a2fc9330ff6473
 ## Fallos de almacenamiento y WebGL
 
 El nuevo inicio valida el snapshot antes de escribir. Web Storage solo es atómico por clave: se intenta recuperar el primario si falla el refugio; si también falla el rollback, la partida anterior puede recuperarse del refugio previo. Si el usuario elige jugar sin guardar, ninguna acción de guardado de esa sesión escribe en los slots. La pérdida de WebGL detiene el bucle, silencia el audio y requiere recargar; no restaura el contexto en vivo. El smoke simula el evento, no un fallo de GPU física.
+
+## Actualización RC36
+Diez de 16 especies y 19 encuentros fijos. Dos de cinco jefes. No se modifica la campaña ni el guardado. Se mantiene la aceptación manual pendiente.

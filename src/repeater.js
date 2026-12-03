@@ -2,7 +2,7 @@
 export const repeaterBuildings=[{x:17,z:188,w:9,d:8,h:4.2,type:'house'}];
 export const repeaterRoutes=[{id:'repeater-road',width:1.35,surface:'gravel',nodes:[[0,176],[7,178],[13,180],[17,182]]}];
 export const repeaterSites=[
-{id:'repeater-board',x:7,z:178,label:'Repetidor · orden 96-113',text:'El registro de mantenimiento no menciona ningún corte eléctrico. Protocolo ficticio: pulsa primero el generador y después el receptor de la sala. Escucha 107.9 MHz.'},
+{id:'repeater-board',x:7,z:178,label:'Repetidor · orden 96-113',text:'El registro de mantenimiento no menciona ningún corte eléctrico. Protocolo ficticio: pulsa primero el generador y después el receptor de la sala. Escucha 107.9 MHz. No corras si ves al Desollado: distingue mejor el movimiento rápido.'},
 {id:'repeater-generator',x:23,z:182,label:'Generador de emergencia',text:'El indicador se enciende sin combustible. El receptor del interior empieza a emitir pulsos.'}
 ];
 export const repeaterRoomDefs=[['repeater-control','Repetidor · sala de control',17,188,9,8,4.2,'control',[['desk',-2.6,1.9,1.65,.85],['cabinet',3,2.4,1.3,.75],['tv',2.7,-1.7,1.2,.65]],[0,2.4],'Grabación 96-113','La cinta registra tu llegada al valle diecisiete años antes de que ocurra. El receptor marca 107.9 MHz. La voz dice: no soy tu hermano; soy el recuerdo que te dejaron.']];

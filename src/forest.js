@@ -4,7 +4,7 @@ export const forestRoutes=[
  {id:'ritual-loop',width:.85,surface:'trail',nodes:[[-58,105],[-66,108],[-67,119],[-61,126],[-55,125]]}
 ];
 export const forestSites=[
- {id:'forest-tablet',x:-49,z:100,label:'Piedra de los tres signos',text:'Tres signos tallados: de lo que crece bajo tierra nace lo que sostiene al cuerpo; solo después suena el bronce. No respondas a ninguna voz que pronuncie tu nombre.'},
+ {id:'forest-tablet',x:-49,z:100,label:'Piedra de los tres signos',text:'Tres signos tallados: de lo que crece bajo tierra nace lo que sostiene al cuerpo; solo después suena el bronce. No respondas a ninguna voz que pronuncie tu nombre. La Hilandera no tiene ojos: oye el crujido de las ramas. Camina despacio.'},
  {id:'ritual-root',x:-66,z:108,label:'Signo de la raíz',text:'La corteza está tibia. Una vibración recorre el suelo.'},
  {id:'ritual-bone',x:-67,z:119,label:'Signo del hueso',text:'Una piedra blanca, pulida por manos que no recuerdas.'},
  {id:'ritual-bell',x:-55,z:125,label:'Signo de la campana',text:'La campana no tiene badajo. Aun así, suena.'},

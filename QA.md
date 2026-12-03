@@ -1,3 +1,10 @@
+# RC36 — verificación local
+- 216/216 pruebas Node (210 anteriores, tres ampliadas para diez especies, seis nuevas); sintaxis JS/Python y build de 51 módulos correctos. Dos shaders GLES compilados y enlazados.
+- Cuatro renderizados reales Mesa, 109.881 triángulos estáticos sin cambios. Ajuste visual de brillo y placas tras revisión.
+- Rutas cerradas y transitables, nodos alejados de indicios, suministros, refugios y patrullas existentes. La IA sigue usando navegación local y colisiones circulares. No se ha medido dificultad de una partida real.
+- RC35: Pages correcto, Quality and GitHub Pages aún en ejecución en la comprobación inicial. RC36 pendiente de CI. Sin nueva prueba local de navegador ni validación física.
+- Diez de 16 especies, dos de cinco jefes. No se certifica GOLD.
+
 # RC35 — verificación local
 - 210/210 pruebas Node (206 regresiones y cuatro nuevas), incluidas 154 restauraciones en la integración de campaña y cuatro finales. Sintaxis JS/Python correcta, build de 50 módulos y shaders GLES 2/2 en Mesa llvmpipe.
 - Inicio seguro: escritura inicial validada, fallo en guardado primario o refugio, restauración del primario y rechazo de estados inválidos. Web Storage no ofrece una transacción multiclave; si también falla la restitución se conserva el refugio previo cuando la segunda escritura fue rechazada.

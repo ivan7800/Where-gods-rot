@@ -1,3 +1,9 @@
+## 0.1.0-rc.36 — The Things Beneath
+
+- Cuatro especies, cuatro patrullas fijas, sonidos propios y pistas diegéticas; diez especies y 19 encuentros.
+- Blindaje direccional del Calcinado, percepción por realidad de La Campana, sensibilidad al movimiento de El Desollado y rastreo auditivo de La Hilandera.
+- Modelos originales de bajo poligonaje, animaciones procedurales y guardados compatibles. 216/216 pruebas locales, cuatro vistas GLES, shaders 2/2 y 51 módulos.
+
 ## 0.1.0-rc.35 — Final Acceptance
 
 - Inicio de campaña con validación de ambos guardados, restitución de la partida anterior si falla la escritura del refugio y modo voluntario sin guardado.

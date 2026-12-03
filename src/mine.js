@@ -1,7 +1,7 @@
 // RC20: covered mine adit in the shared ground-plane world.
 export const mineBuildings=[{x:-61,z:22,w:12,d:26,h:3.4,type:'mine'}];
 export const mineRoutes=[{id:'mine-road',width:1.15,surface:'trail',nodes:[[-17,27],[-27,20],[-40,12],[-52,7],[-61,7.5]]}];
-export const mineSites=[{id:'mine-board',x:-61,z:6,label:'Mina 17 · aviso',text:'Turno de noche. Primero libera el freno junto a la vía izquierda; después gira el cabrestante de la galería del fondo. La veta responde a 96.3 MHz.'},{id:'mine-brake',x:-65,z:17,room:'mine',label:'Freno de la vagoneta',text:'El freno cede. La cadena tira de algo al otro lado de la roca.'}];
+export const mineSites=[{id:'mine-board',x:-61,z:6,label:'Mina 17 · aviso',text:'Turno de noche. Primero libera el freno junto a la vía izquierda; después gira el cabrestante de la galería del fondo. La veta responde a 96.3 MHz. No golpees de frente al Calcinado: espera a que termine el ataque o busca su espalda.'},{id:'mine-brake',x:-65,z:17,room:'mine',label:'Freno de la vagoneta',text:'El freno cede. La cadena tira de algo al otro lado de la roca.'}];
 export const mineRoomDefs=[['mine','Mina 17 · galerías',-61,22,12,26,3.4,'mine',[['cabinet',-4,9,1.3,.75],['desk',4,-9,1.5,.75]],[4,10],'Cabrestante y veta','El cabrestante libera una placa con fecha de 1979. Debajo hay huellas de manos que nunca tocaron la superficie. 96.3 MHz.']];
 export const minePartitions=[{x:-61,z:19,w:.34,d:10.4},{x:-61,z:29,w:.34,d:4.4}];
 export const mineObstacles=[{x:-66.3,z:17,w:.75,d:.8},{x:-57,z:33.45,w:1,d:.65},{x:-63.4,z:14,w:.9,d:1.4},...[-65,-57].flatMap(x=>[12,16,20,24,28,32].flatMap(z=>[-1.6,1.6].map(dx=>({x:x+dx,z,w:.18,d:.20}))))];

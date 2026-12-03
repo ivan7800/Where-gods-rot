@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.35 — Final Acceptance** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.36 — The Things Beneath** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC36 — The Things Beneath
+
+Cuatro especies originales nuevas: La Hilandera (ciega y auditiva), El Calcinado (blindaje frontal, vulnerable por detrás o en recuperación), La Campana (visión amplificada en Memoria y Carne) y El Desollado (detecta mejor el movimiento rápido). Diez especies, 19 encuentros fijos, cuatro nuevos sonidos y pistas integradas en documentos existentes. Sin cambios en la campaña ni en el esquema de guardado.
 
 ## RC35 — Final Acceptance
 
