@@ -47,3 +47,6 @@ Campaña I–XIV, 69 objetivos y cuatro finales implementados. Seis especies, 15
 
 ## Estado RC36
 Diez especies y 19 encuentros; dos jefes, 14 capítulos y cuatro desenlaces conservados. Restan seis especies y tres jefes para la propuesta inicial, inglés y aceptación física.
+
+## Estado RC38
+Dieciséis especies, 25 encuentros fijos, cinco jefes, 82 indicios y 45 suministros. Se alcanzan las cantidades previstas de especies y jefes, sin cambiar 14 capítulos, 69 objetivos ni cuatro desenlaces. Sigue pendiente inglés, duración real, prueba física, derechos de componentes reutilizados y aceptación artística.

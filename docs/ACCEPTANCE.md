@@ -38,3 +38,6 @@ Diez de 16 especies y 19 encuentros fijos. Dos de cinco jefes. No se modifica la
 
 ## Actualización RC37
 Cinco de cinco jefes previstos (tres nuevos opcionales, estacionarios y con resolución alternativa), diez de 16 especies. 222 pruebas locales y 187 restauraciones de integración. Guardado revisión 23. Faltan la validación remota y la aceptación manual, traducción inglesa, seis especies y medición de duración.
+
+## Actualización RC38
+RC37 superó Quality, Browser y Pages (run 47192205271 y 47192202782). Dieciséis de 16 especies, 25 patrullas fijas, cinco de cinco jefes, 14 capítulos, cuatro finales, 82 indicios y 45 suministros. 229 pruebas locales. Se mantiene la revisión de guardado 23. Pendientes: CI de RC38, traducción inglesa, partida continua, hardware físico y evaluación artística. No equivale a GOLD.

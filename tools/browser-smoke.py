@@ -39,6 +39,8 @@ with sync_playwright() as p:
     page.click('#start')
     page.wait_for_function('window.__wgr.mode === "note"')
     assert 'La llegada' in page.locator('#noteTitle').inner_text()
+    assert page.evaluate('window.__wgr.state.creatures.length') == 25
+    assert page.evaluate('new Set(window.__wgr.state.creatures.map(a => a.type)).size') == 16
     page.click('#closeNote')
     page.keyboard.down('w')
     page.wait_for_function('window.__wgr.state.z > .2',timeout=30000)

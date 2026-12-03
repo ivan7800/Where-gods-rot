@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.37 — The Ancient Guardians** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.38 — Beyond the Veil** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC38 — Beyond the Veil
+
+Dieciséis especies y 25 patrullas fijas: El Farolero (sensibilidad inversa a la luz), La Viuda (mejor detección cuando Daniel mira hacia otro lado), La Sanguijuela (drena resistencia), El Coro (escucha distracciones más lejanas), La Polilla (rastrea la luz y agota las pilas) y El Peregrino (visión panorámica sin ventaja por agacharse). Seis notas de campo y seis suministros recuperables en rutas periféricas. Cinco jefes, 14 capítulos, 69 objetivos y cuatro finales conservados. Modelos y sonidos sintetizados originales; sin cambios en el esquema de guardado.
 
 ## RC37 — The Ancient Guardians
 

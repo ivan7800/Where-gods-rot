@@ -1,3 +1,4 @@
+import {veilPickups} from './veil-data.js';
 // RC07: finite resources, authored pickups, no random loot or external dependencies.
 import {roomAt} from './interiors.js';
 import {blocked} from './world.js';
@@ -43,7 +44,8 @@ export const pickups=Object.freeze([
 {id:'rc30-cavern-battery',type:'battery',x:-55,z:37},
 {id:'rc30-mother-medkit',type:'medkit',x:-57,z:145},
 {id:'rc30-witness-ammo',type:'ammo',x:-70,z:163},
-{id:'rc30-witness-medkit',type:'medkit',x:-58,z:171}
+{id:'rc30-witness-medkit',type:'medkit',x:-58,z:171},
+...veilPickups
 ]);
 export const safeSites=Object.freeze([{id:'start',name:'Arcén de llegada',x:0,z:0},{id:'vilar',name:'Casa de los Vilar',x:-8.5,z:54,room:'house-a'},{id:'station',name:'Gasolinera',x:33.9,z:31.3,room:'station'},{id:'roure',name:'Can Roure',x:30,z:160,room:'masia-roure'},{id:'hospital-refuge',name:'Sanatorio · admisión',x:50,z:167,room:'hospital-a'},{id:'mine-refuge',name:'Mina 17 · camino de servicio',x:-53,z:8},{id:'sanctuary-refuge',name:'Sendero de los custodios',x:-68,z:167}]);
 export const survivalDefaults=()=>({health:100,stamina:100,charge:100,exhausted:false,inventory:{battery:1,tool:1},collected:[]});

@@ -1,3 +1,9 @@
+## 0.1.0-rc.38 — Beyond the Veil
+
+- Seis especies originales nuevas con seis perfiles de percepción/impacto, animaciones propias y seis sonidos diferenciados. Dieciséis especies y 25 encuentros fijos.
+- Seis documentos y seis suministros opcionales situados en el perímetro de las rutas existentes; 82 indicios y 45 suministros. Los cinco jefes, los 69 objetivos, 14 capítulos y cuatro finales no cambian.
+- 229/229 pruebas locales, 56 módulos, seis renderizados y dos shaders correctos. Guardado revisión 23 conservado.
+
 ## 0.1.0-rc.37 — The Ancient Guardians
 
 - Tres jefes opcionales originales: El Cirujano (línea de corte), El Abad sin Rostro (anillo) y El Dios Sepultado (círculo anclado al objetivo). Dos fases, ataques anunciados, núcleo vulnerable durante el descanso y dos ofrendas en orden como alternativa al combate.

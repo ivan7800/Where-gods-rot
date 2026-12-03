@@ -1,3 +1,8 @@
+# RC38 — verificación local
+- 229/229 pruebas Node (222 anteriores, seis adaptadas a los nuevos recuentos, siete nuevas); seis perfiles de percepción/impacto, esquiva, seis rutas accesibles, seis notas y seis suministros recuperables, sonidos y guardados. Se conservan las pruebas de integración de los cuatro finales y cinco jefes.
+- 109.881 triángulos estáticos; 56 módulos; sintaxis JS/Python y shaders GLES 2/2. Seis renderizados reales de los modelos en una escena de inspección de la carretera (posiciones de demostración, no ubicaciones de las patrullas); geometría procedural, colisiones circulares aproximadas. No se certifican FPS ni calidad artística 9,5.
+- RC37: Quality, Browser y Pages correctos. RC38: CI pendiente; el smoke incorpora la comprobación de 25 criaturas y 16 especies. No se ha ejecutado el navegador local en esta fase. Esquema de guardado 23 conservado, 14 capítulos, 69 objetivos y cuatro finales.
+
 # RC37 — verificación local
 - 222/222 pruebas Node (216 anteriores, tres adaptadas al nuevo contenido, seis nuevas); integración de las tres resoluciones pacíficas, tres resoluciones por combate y los cuatro finales originales, 187 restauraciones válidas. Las pruebas integradas preparan posiciones y no equivalen a partida continua.
 - Nueve sitios accesibles, alejados de indicios imprescindibles y refugios; sin nuevos bloqueos estáticos. Tres formas de daño, esquiva, dos fases, colisión circular a pie, estados y audio simulados. Las arenas se recolocaron tras comprobar iluminación, árboles y pendientes en renders GLES reales.

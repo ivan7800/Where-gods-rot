@@ -1,3 +1,4 @@
+import {veilSites} from './veil-data.js';
 import {guardianSites,guardianVisible} from './guardian-data.js';
 import {exitSite,endingVisible} from './ending.js';
 import {lastSites,lastVisible} from './last-memory.js';
@@ -68,5 +69,5 @@ for(let i=trees.length-1;i>=0;i--){const t=trees[i];if(primordialFlat(t.x,t.z)<.
 export const walls=[];
 for(let z=40;z<102;z+=3)for(const x of [-4.6,4.6])if(z%9!==1)walls.push({x,z,w:.46,d:2.9});
 export function blocked(x,z,r=.29,doors=[]){return !Number.isFinite(x)||!Number.isFinite(z)||x<bounds.minX+r||x>bounds.maxX-r||z<bounds.minZ+r||z>bounds.maxZ-r||lakeBlocked(x,z,r)||villageBlocked(x,z,r,doors)||buildings.some(b=>roomFor(b)?roomBlocked(roomFor(b),x,z,r,doors):Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)||props.some(b=>roomFor(b)?roomBlocked(roomFor(b),x,z,r,doors):Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)||[...farmProps,...forestProps,...lakeProps,...monasteryProps,...repeaterProps,...primordialProps].some(b=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)||walls.some(b=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)||trees.some(t=>Math.hypot(x-t.x,z-t.z)<.28+r);}
-export const discoveries=[...sites,...farmSites,...forestSites,...hospitalSites,...lakeSites,...monasterySites,...repeaterSites,...memorySites,...mineSites,...cavernSites,...motherSites,...primordialSites,...lastSites,...guardianSites,exitSite,...villageSites,...interiorSites];
+export const discoveries=[...sites,...farmSites,...forestSites,...hospitalSites,...lakeSites,...monasterySites,...repeaterSites,...memorySites,...mineSites,...cavernSites,...motherSites,...primordialSites,...lastSites,...guardianSites,...veilSites,exitSite,...villageSites,...interiorSites];
 export function nearestPoint(s){return [...points,...discoveries].filter(p=>guardianVisible(s,p)&&endingVisible(s,p)&&lastVisible(s,p)&&memoryVisible(s,p)&&(!p.room||!['mine','cavern'].includes(p.room)||[.2,.4,.6,.8].every(t=>!blocked(s.x+(p.x-s.x)*t,s.z+(p.z-s.z)*t,.05,s.doors)))&&Math.hypot(p.x-s.x,p.z-s.z)<2.5&&(p.room?roomAt(s.x,s.z)?.id===p.room:!roomAt(s.x,s.z))).sort((a,b)=>Math.hypot(a.x-s.x,a.z-s.z)-Math.hypot(b.x-s.x,b.z-s.z))[0]??null;}
