@@ -1,0 +1,71 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+PSX Premium : compile + link OK
+Flashlight depth : compile + link OK
+Static vertices: 319707
+caverna-umbral render OK
+caverna-corazon render OK
+caverna-carne render OK
+mina-entrada render OK
+mina-galeria render OK
+mina-veta render OK
+memoria-vigilia render OK
+memoria-umbral render OK
+memoria-abierta render OK
+repetidor render OK
+sala-control render OK
+frecuencia-muerta render OK
+sant-bernat render OK
+biblioteca render OK
+claustro render OK
+relicario render OK
+pantano render OK
+embarcadero render OK
+pantano-carne render OK
+hundido render OK
+forest-tablet render OK
+forest-altar render OK
+forest-memory render OK
+listener render OK
+can-roure render OK
+cal-freixe render OK
+cal-freixe-interior render OK
+memoria-masia render OK
+vigilia-bosque render OK
+memoria-bosque render OK
+carne-iglesia render OK
+daniel-palanca render OK
+daniel-revolver render OK
+daniel-sigilo render OK
+desrecordado render OK
+enraizado render OK
+sacristan render OK
+pilas-carretera render OK
+casa-vilar render OK
+casa-maestra render OK
+iglesia-interior render OK
+gasolinera-interior render OK
+queviures-interior render OK
+bar-interior render OK
+rectoria-interior render OK
+puerta-abierta render OK
+plaza render OK
+queviures render OK
+bar-del-pont render OK
+cementerio render OK
+ayuntamiento render OK
+rectoria render OK
+carretera render OK
+gasolinera render OK
+bosque-viejo render OK
+oratorio render OK
+mirador render OK
+motocicleta render OK
+moto-detalle render OK
+vall-negra render OK
+iglesia render OK
+Torch on/off changes pixels
+Shadow depth pass changes pixels versus empty map
+daniel-frontal render OK
+daniel-carrera render OK
+daniel-investigacion render OK

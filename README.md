@@ -1,9 +1,12 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.20 — El descenso** · Capítulos I–IX con 51 objetivos; campaña en desarrollo.
+**0.1.0-rc.21 — El corazón de la montaña** · Capítulos I–X con 55 objetivos; campaña en desarrollo.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC21 — El corazón de la montaña
+Cámara ancestral cubierta junto a Mina 17. Sigue el ramal, lee la inscripción, abre el umbral y activa piedra, raíz y corazón en ese orden. Sintoniza 103.1 MHz ante el corazón y vuelve a la Vigilia. Raíces poligonales, roca fracturada, manifestación exclusiva en La Carne y pilas. El espacio sigue en el plano horizontal del motor; no hay descenso vertical ni jefe nuevo.
 
 ## RC20 — El descenso
 Mina 17 al suroeste: galería cubierta con dos ramales, soportes, raíles y maquinaria con colisión. Lee el aviso, abre la puerta, libera el freno y acciona el cabrestante. Sintoniza 96.3 MHz y vuelve a la Vigilia. Nuevo encuentro con El Oyente y dos recursos. La mina se representa en el plano horizontal del motor: sin descenso vertical ni niveles superpuestos.

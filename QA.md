@@ -1,3 +1,9 @@
+# RC21 — verificación local
+- 144 pruebas Node (139 regresiones + 5 nuevas), 106.569 triángulos estáticos, shaders GLES 2/2, build 37 módulos.
+- Pruebas de ruta, colisiones y navegación continua, orden de marcas, frecuencia, retorno y guardado rev. 18. Smoke de Chromium ampliado para X; pendiente de CI.
+- RC20: ejecuciones 47084576756 y 47084574263 completadas correctamente.
+- Cámara cubierta horizontal con raíces low poly; no hay niveles superpuestos, jefe ni nueva especie. Los renders Mesa no son capturas de navegador ni validación artística definitiva.
+
 # RC20 — verificación local
 - 139/139 pruebas Node; sintaxis JS correcta; 105.193 triángulos estáticos, presupuesto 110.000; shaders GLES 2/2; build 36 módulos; 61 vistas GLES.
 - Pruebas de rutas, colisión de maquinaria, orden del puzle, retorno de radio y migración de guardado rev. 17. Smoke Chromium ampliado para IX, pendiente de CI.

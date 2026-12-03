@@ -31,6 +31,7 @@ export const pickups=Object.freeze([
 {id:'lake-medkit',type:'medkit',x:45,z:96},
 {id:'monastery-battery',type:'battery',x:-20,z:132.7,room:'monastery-library'},
 {id:'repeater-battery',type:'battery',x:18.3,z:190.4,room:'repeater-control'},
+{id:'cavern-battery',type:'battery',x:-65.6,z:42,room:'cavern'},
 {id:'mine-battery',type:'battery',x:-64,z:12,room:'mine'},
 {id:'mine-medkit',type:'medkit',x:-58,z:28,room:'mine'},
 {id:'monastery-water',type:'water',x:-36,z:136,room:'monastery-chapel'}

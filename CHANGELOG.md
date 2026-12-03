@@ -1,3 +1,8 @@
+# RC21 — El corazón de la montaña
+- Cámara ancestral, ramal minero, tres marcas, nuevo eco, una batería y geometría orgánica original.
+- Capítulo X con cuatro objetivos y guardado rev. 18; migración de posiciones previas dentro de la cámara.
+- Corrección de numeración del HUD al pasar a diez capítulos; cierre de IX enlazado al nuevo capítulo.
+
 # RC20 — El descenso
 - Mina 17, ramal suroeste, galerías cubiertas, soportes y obstáculos sólidos, nuevo encuentro y dos recursos.
 - Capítulo IX con cuatro objetivos, secuencia freno/cabrestante, radio 96.3 MHz y migración de guardado rev. 17.
