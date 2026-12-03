@@ -1,3 +1,8 @@
+# RC40 — corrección de CI
+- Run 47205548878: Quality correcto, Browser falló por EvalError en tools/browser-smoke.py:23 (CSP); deploy dependiente omitido. Pages por rama (47205547965) correcto.
+- Sustituidas las 87 esperas por sondeo directo, sin relajar CSP ni eliminar aserciones; verificados predicados, timeouts y el helper con reloj simulado. La sonda exige evento securitypolicyviolation y dos llamadas del bucle a Gamepad API denegada.
+- Repetidos 238/238 tests, sintaxis JS/Python, build de 58 módulos y shaders 2/2. Chromium local bloqueado antes de cargar (ERR_BLOCKED_BY_ADMINISTRATOR). Nueva CI pendiente. No GOLD ni prueba física.
+
 # RC40 — verificación local
 - 238/238 pruebas Node (235 regresiones y tres nuevas); 187 restauraciones y cuatro finales mediante integración por coordenadas. Sintaxis JS/Python y build de 58 módulos correctos. Shaders GLES 2/2 Mesa llvmpipe.
 - RC39 y RC38: Quality, Browser y Pages superados. RC40: prueba remota ampliada para CSP y Gamepad API denegada; pendiente.

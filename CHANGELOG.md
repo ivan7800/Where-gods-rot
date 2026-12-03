@@ -1,3 +1,7 @@
+### RC40 — corrección de validación remota
+
+- RC40: Quality y publicación por rama correctos; Browser falló en `wait_for_function` por CSP sin `unsafe-eval`. Se mantienen la CSP y los 87 predicados de espera; ahora se consultan directamente mediante Playwright. La sonda comprueba una violación CSP real y dos lecturas del mando denegado desde el bucle. No cambia el juego ni su versión. Validación remota del parche pendiente.
+
 ## 0.1.0-rc.40 — Final Quality Assurance
 
 - CSP de origen propio sin conexiones externas; recuperación del control por teclado si Gamepad API no está disponible o está bloqueada.
