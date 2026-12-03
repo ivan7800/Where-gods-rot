@@ -1,4 +1,5 @@
 # QA RC14 — La voz entre los árboles
+- CI: el smoke obtiene el recuento del diario desde el módulo del mundo y comprueba la radio y el cierre del capítulo III usando un guardado de prueba. Su ejecución local sigue bloqueada.
 - 109/109 pruebas Node: 103 regresiones (recuentos y transición de capítulo actualizados) y 6 pruebas nuevas. Puzle, ruido, radio, modelo, accesibilidad, guardado y migración de RC13. Las interacciones se simulan posicionando al protagonista.
 - Corregidos senderos que atravesaban el oratorio y un monumento; densidad de hojarasca y geometría optimizadas. 99.824 triángulos estáticos, 426 árboles.
 - 44 vistas Mesa llvmpipe y dos programas GLES compilados y enlazados. Sintaxis correcta, build Pages 30 módulos. Chromium ERR_BLOCKED_BY_ADMINISTRATOR antes de cargar; no se acredita partida completa, hardware físico ni nota 9,5.
