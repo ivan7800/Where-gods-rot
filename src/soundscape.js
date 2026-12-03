@@ -20,7 +20,7 @@ const hz=n=>440*2**((n-69)/12);
 export function musicFrame(region,clock,realm=0,tension=0){const t=themes[region]||themes.road,n=Math.floor(Math.max(0,clock)/t.beat),p=Math.floor(n/4)%4,step=n%4,root=t.notes[p],quiet=n%16>=14&&tension===0;const offset=realm===2?-2:realm===1?1:0;return {key:`${region}:${n}:${realm}`,freq:[hz(root),hz(root+(realm===2?6:7)),hz(root+12+offset),hz(root-12),hz(t.motif[step]+offset)],gain:quiet?[.012,.009,.006,0,0]:[.042,.032,.021,.068*tension,.018+(realm? .014:0)+.012*tension]};}
 // duration, filter frequency, level, oscillator blend, oscillator frequency, end ratio
 export const cues=Object.freeze({
- forgotten:[.68,410,.26,.7,86,.68],rooted:[.78,230,.36,.15,55,.7],listener:[.85,1650,.27,.68,430,1.4],drowned:[.95,330,.32,.12,71,.52],sacristan:[1.1,620,.31,.8,122,.77],
+ forgotten:[.68,410,.26,.7,86,.68],rooted:[.78,230,.36,.15,55,.7],listener:[.85,1650,.27,.68,430,1.4],drowned:[.95,330,.32,.12,71,.52],sacristan:[1.1,620,.31,.8,122,.77],stitched:[.46,2400,.25,.35,188,.38],
  'mother-warn':[1.4,260,.38,.55,48,.83],'mother-rest':[.42,170,.28,.3,42,.6],'witness-warn':[1.1,1800,.3,.85,245,1.9],'witness-rest':[.65,780,.27,.7,160,.45], 'guardian-resolved':[2.2,920,.23,.95,220,.5],
  'wood-step':[.17,450,.13,.15,83,.54],'tile-step':[.12,1250,.12,.08,180,.66], 'wood-creak':[.8,520,.16,.35,92,.73],branch:[.22,1700,.17,.03,160,.5],water:[1.1,480,.14,0,80,.5],wind:[1.5,340,.10,0,80,.5],'metal-creak':[.85,1550,.15,.65,150,.74],'distant-bell':[2.6,1000,.13,.96,196,.98],'relay-click':[.15,2700,.11,.25,440,.5],heartbeat:[.36,95,.24,.8,48,.55]
 });

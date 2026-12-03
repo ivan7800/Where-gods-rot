@@ -1,3 +1,9 @@
+# RC34 — verificación local
+- 206/206 pruebas Node (202 regresiones, ampliadas las comprobaciones del bestiario, y cuatro nuevas). Se comprueba percepción de luz, rutas, modelo cuadrúpedo, audio y persistencia de heridas.
+- 15 encuentros fijos y seis especies; las nuevas patrullas se sitúan a más de 7 m de los puntos de guardado en sus nodos y a más de 3 m de indicios y suministros. No son zonas inmunes. Colisión aproximada circular.
+- Tres vistas GLES de la criatura y avisos de ambos custodios; 109.881 triángulos estáticos conservados. Sintaxis JS/Python, build de 50 módulos y shaders GLES 2/2.
+- RC33: despliegue por rama y Quality correctos; Browser en ejecución en la comprobación previa. RC34 pendiente de CI. No se certifican FPS, partida continua, mezcla audible o mando físico. No se incorpora traducción al inglés ni se declara GOLD.
+
 # RC33 — auditoría de regresión
 - 202/202 pruebas Node (199 anteriores y tres nuevas). Prueba integrada desde partida nueva usa los métodos públicos de interacción, apertura de puertas, recogida, calibración, radio y ataque; 154 guardados restaurados y cuatro desenlaces. Se preparan posiciones y se restauran estados entre pasos; no representa locomoción continua, dificultad física ni duración.
 - Guardado: escritura solo tras validar con el lector real; prueba de estados inválidos, muertos, almacenamiento denegado y refugio independiente. Transición de motocicleta conserva consistencia de realidad y linterna. Sin cambio de esquema.

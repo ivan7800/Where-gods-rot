@@ -1,3 +1,9 @@
+## 0.1.0-rc.34 — Ultimate Polish
+
+- El Remendado: sexta especie, anatomía cuadrúpeda, persecución sensible a la luz, sonido propio y dos patrullas diseñadas. Pistas en sanatorio y cámara ancestral.
+- Indicadores progresivos de los ataques de ambos custodios; no cambia el daño ni el radio.
+- 206/206 pruebas locales, 50 módulos, shaders GLES 2/2 y tres vistas del motor. Sin cambios en guardados ni campaña.
+
 ## 0.1.0-rc.33 — The Final Audit
 
 - Valida cada snapshot antes de sustituir la partida o el refugio; excluye partidas muertas o ilegibles del menú.

@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.33 — The Final Audit** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.34 — Ultimate Polish** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC34 — Ultimate Polish
+
+El Remendado: criatura cuadrúpeda original, sensible a la linterna, con dos patrullas fijas (accesos al sanatorio y a la cámara ancestral), sonido propio y ataque direccional. Los custodios anuncian sus pulsos con anillos progresivos. Se mantienen los cuatro finales, daños de los jefes y esquema de guardado.
 
 ## RC33 — The Final Audit
 

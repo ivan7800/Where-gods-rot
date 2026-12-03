@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newGame,serialize,restore} from '../src/game.js';
+import {encounters,species,perceive,tickCreatures} from '../src/creatures.js';
+import {blocked,discoveries,points} from '../src/world.js';
+import {clearSegment} from '../src/engine/navigation.js';
+import {Mesh,color} from '../src/mesh.js';
+import {stitchedMesh} from '../src/stitched-art.js';
+import {audioEvents,snapshot} from '../src/audio.js';
+import {safeSites,pickups} from '../src/survival.js';
+import {cues} from '../src/soundscape.js';
+const setup=()=>{const s=newGame(),a=s.creatures.find(v=>v.type==='stitched');Object.assign(a,{x:0,z:30,yaw:0});s.creatures=[a];Object.assign(s,{x:0,z:38,yaw:0,walkSpeed:0,torch:true});return {s,a};};
+test('Remendado hunts illuminated targets and loses stationary targets in darkness',()=>{const {s,a}=setup();assert.ok(perceive(a,s).visible);s.torch=false;assert.equal(perceive(a,s).visible,false);tickCreatures(s,.05);assert.equal(a.mode,'patrol');s.torch=true;tickCreatures(s,.05);assert.equal(a.mode,'chase');s.torch=false;tickCreatures(s,.05);assert.equal(a.mode,'search');});
+test('new patrols are authored, avoid interaction points, and remain traversable',()=>{const defs=encounters.filter(e=>e.type==='stitched');assert.equal(defs.length,2);for(const d of defs){const solid=(x,z)=>blocked(x,z,species.stitched.radius);for(let i=0;i<d.route.length;i++){assert.ok(clearSegment(d.route[i],d.route[(i+1)%d.route.length],solid));assert.ok(safeSites.every(p=>Math.hypot(p.x-d.route[i][0],p.z-d.route[i][1])>7));assert.ok([...points,...discoveries,...pickups].every(p=>Math.hypot(p.x-d.route[i][0],p.z-d.route[i][1])>3));}}});
+test('quadruped has a low silhouette and animated limbs, with distinct audio cue',()=>{const {s,a}=setup();const m=new Mesh();stitchedMesh(m,a,color);let top=0;for(let i=1;i<m.a.length;i+=10)top=Math.max(top,m.a[i]);assert.ok(top>.7&&top<1.3);a.speed=1;a.phase=1;const n=new Mesh();stitchedMesh(n,a,color);assert.notDeepEqual(m.a,n.a);const prev=snapshot(s);a.mode='attack';assert.equal(audioEvents(prev,s,'play').at(-1).kind,'stitched');assert.ok(cues.stitched.every(Number.isFinite));});
+test('legacy combat saves restore both new encounters, and new wounds round-trip',()=>{const s=newGame();const raw=JSON.parse(serialize(s));const old=restore(JSON.stringify(raw));assert.ok(old);assert.equal(old.creatures.filter(a=>a.type==='stitched').length,2);const a=old.creatures.find(v=>v.type==='stitched');a.hp=13;const r=restore(serialize(old));assert.equal(r.creatures.find(v=>v.id===a.id).hp,13);});
