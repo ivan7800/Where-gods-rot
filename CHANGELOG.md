@@ -1,3 +1,8 @@
+# RC15 — Los pacientes de nadie
+- Capítulo IV, cinco objetivos, dos pabellones explorables, ruta, registro y cinta clínica, eco 96.3 MHz, un Oyente, dos recursos y refugio.
+- Migración RC14 y guardado de progreso, mapa y textos de interfaz actualizados; presupuesto estático 99.828 triángulos.
+- 114/114 pruebas Node locales; prueba Chromium ampliada, pendiente de ejecutar en CI. Pages requiere habilitación inicial; RC14 superó Quality y Browser en GitHub.
+
 # RC14 — La voz entre los árboles
 - Capítulo III: cinco objetivos, puzle ritual persistente y eco a 88.1 MHz. Dos senderos, nueve elementos arquitectónicos, cinco indicios, dos recursos y El Oyente, criatura ciega.
 - Optimización de geometría, migración de guardados RC13, marcadores de signos y mapa.

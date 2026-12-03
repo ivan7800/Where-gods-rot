@@ -1,5 +1,6 @@
 // RC06: seven ground-floor interiors, authored in world coordinates. No portals.
 // Local offsets for furniture are relative to the centre of each building.
+import {hospitalRoomDefs} from './sanatorium.js';
 const defs=[
  ['house-a','Casa de los Vilar',-10,52,8,10,5.7,'home',[['table',0,0,1.3,1.0],['bed',-2.7,2.4,1.25,2.0],['cabinet',2.9,3.8,1.35,.65],['tv',2.8,-1.7,1.1,.65]], [1.5,2.8], 'Fotografía familiar','En el salón hay una fotografía de Daniel y su hermano. Al dorso: «No volváis al repetidor cuando nieve».' ],
  ['house-b','Casa de la maestra',10,56,7,9,4.7,'home',[['table',0,0,1.2,.9],['bed',-2.25,2.3,1.2,1.9],['cabinet',2.4,3.2,1.25,.65],['tv',2.3,-1.8,1,.65]], [1.4,2.1], 'Cuaderno escolar','Todos los alumnos dibujaron el mismo árbol. En la última hoja, las raíces forman una palabra: VILAR.'],
@@ -9,7 +10,7 @@ const defs=[
  ['bar','Bar del Pont',23,73,7.6,7.2,5.7,'bar',[['table',0,0,1.1,.95],['table',-2.45,-1.7,1.05,.9],['table',2.45,-1.7,1.05,.9],['counter',0,2.65,4.6,.72]], [1.4,1.25], 'Teléfono del bar','El contestador reproduce una voz infantil: «Dani, no es mamá. No abras la puerta».' ],
  ['rectory','Rectoría',-23,103,7,6,5.4,'rectory',[['desk',0,0,1.6,.8],['cabinet',-2.5,1.9,1.15,.62],['cabinet',2.5,1.9,1.15,.62]], [1.4,1.4], 'Diario del rector','El sacerdote escribió que los recuerdos no vuelven solos. Algo los transporta dentro de cuerpos prestados.'],
  ['masia-roure','Can Roure',32,162,10,9,5.2,'home',[['table',0,.1,1.7,1.1],['bed',-3,2.4,1.3,2],['cabinet',3.3,3.3,1.4,.7],['tv',3.4,-1.7,1.1,.65]],[2.0,2.6],'Carta de Mercè','Daniel: si vuelves, busca a tu hermano en Cal Freixe. No confíes en quien recuerde tu nombre pero no tu cara. Mercè, 17 de noviembre de 1979.'],
- ['masia-freixe','Cal Freixe',-32,183,9,8,4.6,'rectory',[['desk',0,.3,1.7,.8],['cabinet',-3,2,1.3,.7],['cabinet',3,2,1.3,.7]],[1.5,2.2],'Cuaderno de los ausentes','No son muertos. Son los que la montaña ha borrado. Cada casa conserva una voz. Frecuencia de retorno: 107.9 MHz.']
+ ['masia-freixe','Cal Freixe',-32,183,9,8,4.6,'rectory',[['desk',0,.3,1.7,.8],['cabinet',-3,2,1.3,.7],['cabinet',3,2,1.3,.7]],[1.5,2.2],'Cuaderno de los ausentes','No son muertos. Son los que la montaña ha borrado. Cada casa conserva una voz. Frecuencia de retorno: 107.9 MHz.'],...hospitalRoomDefs
 ];
 const wall=.20, opening=1.48;
 const heights={table:.76,bed:.57,cabinet:1.75,tv:1.22,pew:.88,altar:1.15,counter:1.04,shelf:1.82,desk:.78};
@@ -48,6 +49,7 @@ export function dressInteriors(m,c){const wood=c('66513e',44),dark=c('332d26',44
   if(kind==='home'){const f=r.furniture.find(p=>p.type==='table');box(f.x-.35,.83,f.z+.24,.22,.20,.16,glass);box(f.x+.18,.83,f.z+.19,.28,.06,.20,c('a79a79',41));box(f.x+.18,.89,f.z+.19,.20,.03,.13,c('56554b',50));}
   if(kind==='station'||kind==='shop'){const f=r.furniture.find(p=>p.type==='counter');box(f.x+.45,1.08,f.z-.05,.22,.12,.19,dark);box(f.x+.45,1.2,f.z-.05,.18,.035,.15,paper);}
   if(kind==='rectory'){const f=r.furniture.find(p=>p.type==='desk');box(f.x-.43,.83,f.z+.18,.20,.05,.24,dark);box(f.x-.43,.88,f.z+.18,.13,.025,.17,paper);m.tube([f.x+.42,.83,f.z+.21],[f.x+.42,1.18,f.z+.21],.025,.025,iron,6);m.tube([f.x+.42,1.16,f.z+.21],[f.x+.42,1.29,f.z+.21],.18,.06,c('786747',43),8);}
+  if(kind==='hospital'){const pale=c('9da59c',43);for(const f of r.furniture.filter(p=>p.type==='bed')){for(const a of [-1,1]){box(f.x+a*f.w*.46,.25,f.z,.045,.48,f.d*.84,pale);box(f.x+a*f.w*.46,.70,f.z,.065,.055,f.d*.84,pale);}box(f.x,.56,f.z,.54,.035,.42,cloth);}for(const a of [-1,1])box(x+a*(w/2-.23),1.85,z,.055,.32,d-.6,c('658176',41));box(x,2.12,back-.28,.65,.36,.065,c('495d55',45));}
   if(kind==='church'){box(x,2.25,back-.32,.17,1.45,.11,wood);box(x,3.10,back-.32,.89,.16,.11,wood);}
   // An authored investigation marker: folded note on a low stand against the nearest prop, never a solid floor obstacle.
   const p=r.clue;box(p.x,.073,p.z,.23,.025,.32,paper);for(let i=0;i<3;i++)box(p.x,.099,p.z-.09+i*.07,.15,.006,.014,dark);

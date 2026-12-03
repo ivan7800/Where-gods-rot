@@ -16,6 +16,7 @@ export const encounters=[
  {id:'sacristan-church',type:'sacristan',route:[[-10,76],[-10,78],[-10,76]],yaw:Math.PI},
  {id:'forgotten-roure',type:'forgotten',route:[[18,154],[22,155],[26,155]],yaw:Math.PI/2},
  {id:'rooted-freixe',type:'rooted',route:[[-12,169],[-20,172.6],[-25,174.7]],yaw:-Math.PI/2},
+ {id:'hospital-listener',type:'listener',route:[[58,163],[60,172],[65,177],[60,172]],yaw:0},
  {id:'listener-ritual',type:'listener',route:[[-66,108],[-67,119],[-61,126],[-67,119]],yaw:0}
 ];
 export const creatureDefaults=()=>encounters.map(d=>({id:d.id,type:d.type,hp:species[d.type].hp,x:d.route[0][0],z:d.route[0][1],yaw:d.yaw,mode:'patrol',node:1,memory:0,target:null,timer:0,phase:0,speed:0,replan:0,path:[]}));

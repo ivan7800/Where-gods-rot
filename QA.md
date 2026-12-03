@@ -1,3 +1,9 @@
+# RC15 — verificación local
+- 114/114 pruebas Node (incluidas las regresiones de RC14 y cinco nuevas de sanatorio).
+- 99.828 triángulos estáticos. Reducción de caras en follaje y hojarasca; pabellones con fachadas industriales. No se certifica rendimiento físico ni calidad artística.
+- Prueba Playwright ampliada para transición III→IV y radio del sanatorio; ejecución RC15 pendiente en GitHub. La prueba posiciona directamente a Daniel en la escena y no reemplaza una partida completa.
+- RC14: ejecución 47060621741, quality y browser correctos, deploy falla en configure-pages por sitio Pages inexistente/no habilitado. Activar Pages con fuente GitHub Actions en ajustes; no se han deshabilitado pruebas.
+
 # QA RC14 — La voz entre los árboles
 - CI: el smoke obtiene el recuento del diario desde el módulo del mundo y comprueba la radio y el cierre del capítulo III usando un guardado de prueba. Su ejecución local sigue bloqueada.
 - 109/109 pruebas Node: 103 regresiones (recuentos y transición de capítulo actualizados) y 6 pruebas nuevas. Puzle, ruido, radio, modelo, accesibilidad, guardado y migración de RC13. Las interacciones se simulan posicionando al protagonista.

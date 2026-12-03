@@ -24,9 +24,11 @@ export const pickups=Object.freeze([
 {id:'roure-water',type:'water',x:30,z:160,room:'masia-roure'},
 {id:'freixe-medkit',type:'medkit',x:-30.5,z:185.2,room:'masia-freixe'},
 {id:'deep-battery',type:'battery',x:-58,z:105},
-{id:'deep-stone',type:'stone',x:-61,z:126}
+{id:'deep-stone',type:'stone',x:-61,z:126},
+{id:'hospital-medkit',type:'medkit',x:48,z:175,room:'hospital-a'},
+{id:'hospital-battery',type:'battery',x:65,z:188,room:'hospital-b'}
 ]);
-export const safeSites=Object.freeze([{id:'start',name:'Arcén de llegada',x:0,z:0},{id:'vilar',name:'Casa de los Vilar',x:-8.5,z:54,room:'house-a'},{id:'station',name:'Gasolinera',x:33.9,z:31.3,room:'station'},{id:'roure',name:'Can Roure',x:30,z:160,room:'masia-roure'}]);
+export const safeSites=Object.freeze([{id:'start',name:'Arcén de llegada',x:0,z:0},{id:'vilar',name:'Casa de los Vilar',x:-8.5,z:54,room:'house-a'},{id:'station',name:'Gasolinera',x:33.9,z:31.3,room:'station'},{id:'roure',name:'Can Roure',x:30,z:160,room:'masia-roure'},{id:'hospital-refuge',name:'Sanatorio · admisión',x:50,z:167,room:'hospital-a'}]);
 export const survivalDefaults=()=>({health:100,stamina:100,charge:100,exhausted:false,inventory:{battery:1,tool:1},collected:[]});
 export const usedSlots=s=>Object.values(s.inventory).reduce((a,b)=>a+b,0);
 const clamp=n=>Math.max(0,Math.min(100,n));
