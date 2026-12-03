@@ -1,3 +1,9 @@
+# RC17 — verificación local
+- 124/124 pruebas Node, 119 regresiones y cinco nuevas de ruta, rito, progresión, migración y datos inválidos.
+- 99.577 triángulos estáticos, sintaxis JS correcta, shaders GLES 2/2, build 33 módulos. Se corrigió el acceso al monasterio; se simplificó el follaje lejano y la hojarasca para mantener el presupuesto.
+- Smoke Playwright ampliado para capítulos V→VI y eco de Sant Bernat; pendiente de CI. Las pruebas posicionan a Daniel directamente y no equivalen a una partida completa.
+- RC16 superó publicación GitHub Pages (47064600845) y la ejecución 47064602129. No se certifica respuesta HTTP, rendimiento físico o acabado artístico definitivo.
+
 # RC16 — verificación local
 - 119/119 pruebas Node, incluidas 114 regresiones y cinco nuevas de agua, compuertas, progresión, guardados y datos inválidos.
 - 99.320 triángulos estáticos, sintaxis JS correcta, shaders GLES 2/2 y build estático 32 módulos. 48 vistas GLES (44 anteriores y cuatro del nuevo sector) generadas.

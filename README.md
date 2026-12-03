@@ -1,9 +1,12 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.16 — Bajo el agua negra** · Capítulos I–V con 34 objetivos; campaña en desarrollo.
+**0.1.0-rc.17 — El evangelio de la carne** · Capítulos I–VI con 39 objetivos; campaña en desarrollo.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC17 — El evangelio de la carne
+Sant Bernat: biblioteca y nave románica conectadas mediante sendero, claustro parcial, rito de sello y relicario, otro Sacristán, dos recursos y cinco objetivos. La radio de 91.7 MHz exige completar el pantano, leer la inscripción y la antífona y resolver el rito. No incluye una especie nueva ni dependencias monásticas adicionales.
 
 ## RC16 — Bajo el agua negra
 Embalse al este de Vall Negra, orilla y pasarela de madera, agua no transitable, dos compuertas secuenciales, una campana sumergida, El Hundido (encuentro de orilla), dos recursos y cinco objetivos. La radio requiere completar el sanatorio, leer los cuatro indicios y activar ambas compuertas; 103.1 MHz revela La Carne. No hay natación, inmersión, simulación hidráulica ni interiores inundados.

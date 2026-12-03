@@ -1,3 +1,8 @@
+# RC17 — El evangelio de la carne
+- Capítulo VI, cinco objetivos, biblioteca y nave del monasterio, claustro parcial, rito persistente, eco 91.7 MHz, un nuevo encuentro con el Sacristán y dos recursos.
+- Migración RC16, mapa y textos de interfaz actualizados; reducción de caras del follaje y hojarasca. Presupuesto estático 99.577 triángulos.
+- 124/124 pruebas Node locales, shaders 2/2, build 33 módulos. Smoke Chromium ampliado, pendiente de CI.
+
 # RC16 — Bajo el agua negra
 - Capítulo V, cinco objetivos, embalse y embarcadero, dos compuertas secuenciales, nuevo eco 103.1 MHz, El Hundido y dos recursos.
 - Agua con colisión; pasarela solo a pie; mapa y pasos sobre tablones, guardado y migración RC15.

@@ -1,0 +1,9 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+PSX Premium : compile + link OK
+Flashlight depth : compile + link OK
+Static vertices: 298731
+sant-bernat render OK
+biblioteca render OK
+claustro render OK
+relicario render OK

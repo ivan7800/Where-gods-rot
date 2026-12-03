@@ -1,5 +1,6 @@
 // RC06: seven ground-floor interiors, authored in world coordinates. No portals.
 // Local offsets for furniture are relative to the centre of each building.
+import {monasteryRoomDefs} from './monastery.js';
 import {hospitalRoomDefs} from './sanatorium.js';
 const defs=[
  ['house-a','Casa de los Vilar',-10,52,8,10,5.7,'home',[['table',0,0,1.3,1.0],['bed',-2.7,2.4,1.25,2.0],['cabinet',2.9,3.8,1.35,.65],['tv',2.8,-1.7,1.1,.65]], [1.5,2.8], 'Fotografía familiar','En el salón hay una fotografía de Daniel y su hermano. Al dorso: «No volváis al repetidor cuando nieve».' ],
@@ -10,7 +11,7 @@ const defs=[
  ['bar','Bar del Pont',23,73,7.6,7.2,5.7,'bar',[['table',0,0,1.1,.95],['table',-2.45,-1.7,1.05,.9],['table',2.45,-1.7,1.05,.9],['counter',0,2.65,4.6,.72]], [1.4,1.25], 'Teléfono del bar','El contestador reproduce una voz infantil: «Dani, no es mamá. No abras la puerta».' ],
  ['rectory','Rectoría',-23,103,7,6,5.4,'rectory',[['desk',0,0,1.6,.8],['cabinet',-2.5,1.9,1.15,.62],['cabinet',2.5,1.9,1.15,.62]], [1.4,1.4], 'Diario del rector','El sacerdote escribió que los recuerdos no vuelven solos. Algo los transporta dentro de cuerpos prestados.'],
  ['masia-roure','Can Roure',32,162,10,9,5.2,'home',[['table',0,.1,1.7,1.1],['bed',-3,2.4,1.3,2],['cabinet',3.3,3.3,1.4,.7],['tv',3.4,-1.7,1.1,.65]],[2.0,2.6],'Carta de Mercè','Daniel: si vuelves, busca a tu hermano en Cal Freixe. No confíes en quien recuerde tu nombre pero no tu cara. Mercè, 17 de noviembre de 1979.'],
- ['masia-freixe','Cal Freixe',-32,183,9,8,4.6,'rectory',[['desk',0,.3,1.7,.8],['cabinet',-3,2,1.3,.7],['cabinet',3,2,1.3,.7]],[1.5,2.2],'Cuaderno de los ausentes','No son muertos. Son los que la montaña ha borrado. Cada casa conserva una voz. Frecuencia de retorno: 107.9 MHz.'],...hospitalRoomDefs
+ ['masia-freixe','Cal Freixe',-32,183,9,8,4.6,'rectory',[['desk',0,.3,1.7,.8],['cabinet',-3,2,1.3,.7],['cabinet',3,2,1.3,.7]],[1.5,2.2],'Cuaderno de los ausentes','No son muertos. Son los que la montaña ha borrado. Cada casa conserva una voz. Frecuencia de retorno: 107.9 MHz.'],...hospitalRoomDefs,...monasteryRoomDefs
 ];
 const wall=.20, opening=1.48;
 const heights={table:.76,bed:.57,cabinet:1.75,tv:1.22,pew:.88,altar:1.15,counter:1.04,shelf:1.82,desk:.78};
@@ -41,7 +42,7 @@ export function dressInteriors(m,c){const wood=c('66513e',44),dark=c('332d26',44
    if(['table','desk','pew'].includes(type)){const h=type==='pew'?.47:.74;for(const a of [-1,1])for(const b of [-1,1])box(x+a*(w/2-.10),.045,z+b*(d/2-.09),.11,h-.04,.11,wood);box(x,h,z,w,.085,d,wood);if(type==='pew')box(x,h+.08,z+d/2-.075,w,.32,.11,dark);else{box(x-.18,h+.09,z,.32,.035,.23,paper);box(x+.28,h+.09,z-.12,.13,.11,.13,iron);}}
    else if(type==='bed'){box(x,.05,z,w,.28,d,wood);box(x,.33,z,w-.08,.22,d-.10,cloth);box(x,.56,z+d*.33,w*.72,.10,.35,c('afa797',41));box(x,.54,z-d*.16,w-.10,.045,d*.58,c('716c5b',41));box(x,.28,z+d*.46,w,.62,.10,wood);}
    else if(type==='tv'){box(x,.045,z,w,.58,d,wood);box(x,.63,z,w*.85,.55,d*.85,dark);box(x-.07,.72,z-d*.44,w*.57,.36,.025,glass);box(x+w*.33,.78,z-d*.45,.09,.10,.025,iron);m.tube([x,.1+1.12,z],[x-.30,1.49,z+.1],.012,.012,iron,4);}
-   else if(type==='shelf'){for(const a of [-1,1])box(x+a*(w/2-.05),.05,z,.10,1.76,d,wood);for(let i=0;i<4;i++){const y=.12+i*.45;box(x,y,z,w,.075,d,wood);for(let j=0;j<4;j++)box(x,y+.075,z-d*.35+j*d*.22,w*.65,.22,.16,c(['9b8054','685e45','8a7057','8d9380'][j],41));}}
+   else if(type==='shelf'){for(const a of [-1,1])box(x+a*(w/2-.05),.05,z,.10,1.76,d,wood);for(let i=0;i<4;i++){const y=.12+i*.45;box(x,y,z,w,.075,d,wood);for(let j=0;j<4;j++)box(x,y+.075,z-d*.35+j*d*.22,w*.65,kind==='library'? .28-(j%2)*.06:.22,kind==='library'? .24:.16,c(['9b8054','685e45','8a7057','8d9380'][j],41));}}
    else {const h=f.h;box(x,.045,z,w,h-.045,d,wood);box(x,h-.04,z,w,.08,d,c(type==='altar'?'a0957a':'786955',type==='altar'?40:44));for(let j=0;j<3;j++){box(x+(j-1)*w*.29,h*.54,z-d/2-.01,w*.21,.045,.035,iron);}if(type==='altar'){for(const a of [-1,1]){box(x+a*.85,h+.04,z,.10,.24,.10,paper);box(x+a*.85,h+.28,z,.045,.07,.045,c('d6ae6e',9));}box(x,h+.05,z,.48,.07,.35,paper);}else if(type==='counter'){box(x-w*.29,h+.04,z,.33,.23,.33,iron);box(x-w*.29,h+.24,z-.05,.22,.08,.08,glass);}}
   }
   // Distinct props for each building, anchored to existing surfaces or walls.
