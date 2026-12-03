@@ -1,13 +1,17 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.24 — El último recuerdo** · Capítulos I–XIII con 67 objetivos; campaña en desarrollo.
+**0.1.0-rc.25 — Lo que queda de nosotros** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
 
+## RC25 — Lo que queda de nosotros
+
+Tras completar el capítulo XIII, regresa al inicio de la carretera, baja de la moto y examina la señal. Decide si dejas la memoria o la llevas contigo. Los dos custodios y la última decisión determinan el desenlace. La partida completada vuelve al epílogo al continuar. La campaña está implementada, pendiente de aceptación completa, refinamiento artístico y pruebas físicas.
+
 ## RC24 — El último recuerdo
 
-Regresa a la calle al norte del retrato y escucha 96.3 MHz. Recupera la fotografía y la última memoria en orden. Los resultados de la Madre y el Testigo determinan cuatro variantes narrativas persistentes. El capítulo XIV y la decisión final aún no están implementados.
+Regresa a la calle al norte del retrato y escucha 96.3 MHz. Recupera la fotografía y la última memoria en orden. Los resultados de la Madre y el Testigo determinan cuatro variantes narrativas persistentes. El capítulo XIV y la decisión final se incorporaron en RC25.
 
 ## RC23 — Donde los dioses se pudren
 

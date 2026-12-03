@@ -1,3 +1,9 @@
+## 0.1.0-rc.25 — Lo que queda de nosotros
+
+- Capítulo XIV: regreso a la carretera, decisión final, cuatro epílogos y créditos.
+- Desenlace persistente según los dos custodios y la decisión final; guardado rev. 22 y migración RC24.
+- 164/164 pruebas locales, sintaxis JS/Python, build de 43 módulos, shaders GLES 2/2; smoke de final y recarga pendiente de CI.
+
 ## 0.1.0-rc.24 — El último recuerdo
 
 - Capítulo XIII: tres indicios, eco de 96.3 MHz, arcos y umbral con colisión dependiente de la realidad.

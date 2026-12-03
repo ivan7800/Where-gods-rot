@@ -391,6 +391,28 @@ with sync_playwright() as p:
     page.wait_for_function('window.__wgr.state.campaignCleared === 13')
     page.wait_for_function('window.__wgr.mode === "note"')
     assert 'capítulo XIII' in page.locator('#noteTitle').inner_text()
+    # RC25: exercise final decision, epilogue and resume after reload.
+    page.click('#closeNote')
+    page.keyboard.press('Escape')
+    page.click('#exit')
+    page.evaluate("""async () => { const {restore,serialize,SAVE_KEY}=await import('./src/game.js'); const s=restore(localStorage.getItem(SAVE_KEY)); if(!s || s.campaignCleared!==13) throw Error('missing chapter XIII save'); Object.assign(s,{x:0,z:7}); localStorage.setItem(SAVE_KEY,serialize(s)); }""")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_function('!!window.__wgr')
+    page.click('#resume')
+    page.keyboard.press('e')
+    page.wait_for_function('window.__wgr.mode === "decision"')
+    page.click('#cancelDecision')
+    page.keyboard.press('e')
+    page.click('#leaveMemory')
+    page.wait_for_function('window.__wgr.mode === "ending"')
+    assert page.locator('#endingTitle').inner_text() == 'La despedida'
+    assert page.evaluate('window.__wgr.state.campaignCleared === 14')
+    page.screenshot(path='browser-ending.png')
+    page.click('#endingMenu')
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_function('!!window.__wgr')
+    page.click('#resume')
+    assert page.locator('#endingTitle').inner_text() == 'La despedida'
     assert not errors,errors
     browser.close()
     print('Browser smoke OK')

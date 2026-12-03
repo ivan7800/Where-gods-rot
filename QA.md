@@ -1,3 +1,9 @@
+# RC25 — verificación local
+- 164/164 pruebas Node: 159 regresiones adaptadas y 5 nuevas. Sintaxis JS/Python correcta, build Pages 43 módulos y shaders GLES 2/2.
+- Ocho combinaciones de custodios/decisión, cuatro finales, elección irreversible en el estado actual, reanudación, migración y rechazo de desenlaces inconsistentes.
+- RC24: ambas ejecuciones de Actions correctas. RC25: smoke ampliado, pendiente de CI; no equivale a una partida real de principio a fin.
+- Epílogos y créditos textuales; no cinemáticas animadas. Pendientes arte, audio, rendimiento y aceptación en hardware físico.
+
 # RC24 — verificación local
 - 159/159 pruebas Node (154 regresiones adaptadas y 5 nuevas); sintaxis JS y Python correcta, build Pages 42 módulos, shaders GLES 2/2.
 - Acceso a los indicios, orden, colisión del umbral, cuatro variantes, recuperación tras interferencia, migración y rechazo de indicios manipulados.
