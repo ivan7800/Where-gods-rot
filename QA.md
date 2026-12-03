@@ -1,3 +1,9 @@
+# RC32 — verificación local
+- 199/199 pruebas Node (194 regresiones y 5 nuevas); sintaxis JS/Python y build de 48 módulos correctos. Shaders GLES 2/2 en Mesa llvmpipe.
+- Se conserva el multiconjunto exacto de triángulos y atributos (329.643 vértices estáticos); 20 cámaras y 20 proyecciones de luz comprobadas con prueba homogénea independiente. Caché invalidada por recogida y nuevo juego; capacidad dinámica creciente.
+- Nueve pares GLES a 640×480: tres idénticos píxel a píxel, seis con diferencias de 8 a 112 píxeles por imagen (máximo 0,037 %, posible orden de dibujo de superficies coincidentes). Ver docs/QA-RC32-render.txt. Reducción de vértices enviados no equivale a FPS medidos.
+- Browser local bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR al navegar al servidor; nuevo smoke comprueba contadores y capacidad. RC31 publicado por rama, Quality/Browser en ejecución al inicio. Pendiente CI RC32, GPU física, mando y partida prolongada.
+
 # RC31 — verificación local
 - 194/194 pruebas Node (189 regresiones y 5 nuevas); sintaxis JS/Python, build de 47 módulos y shaders GLES 2/2.
 - Preferencias independientes, navegación de foco, histéresis del stick, zona muerta y ajustes acotados. Smoke remoto ampliado: mando simulado, ajustes desde pausa y confirmación/cancelación sin sobrescribir guardados.

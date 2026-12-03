@@ -14,6 +14,10 @@ with sync_playwright() as p:
     page.goto(url,wait_until='load')
     page.wait_for_function('!!window.__wgr',timeout=30000)
     assert page.evaluate('window.__wgr.vertices')>10000
+    page.wait_for_function('window.__wgr.renderStats.visible > 0')
+    stats=page.evaluate('window.__wgr.renderStats')
+    assert 0 < stats['visible'] < stats['total'] and stats['chunks'] > 1
+    assert stats['actorCapacity'] >= stats['actor'] * 10
     page.select_option('#visual','classic')
     page.wait_for_function("document.querySelector('#scene').height === 240")
     page.select_option('#visual','premium')

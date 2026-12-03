@@ -1,3 +1,9 @@
+## 0.1.0-rc.32 — Performance Edition
+
+- Partición espacial estática, descarte conservador por frustum de cámara y luz, margen de vertex snapping. Malla original completa conservada.
+- Búfer dinámico de actores reutilizable con crecimiento geométrico, caché de suministros y datos de lámparas. Contadores de envío de geometría en diagnóstico del motor.
+- 199/199 pruebas locales, build de 48 módulos, shaders GLES 2/2; nueve comparaciones de renderizado. Sin cambios en guardados, perfiles visuales ni campaña.
+
 ## 0.1.0-rc.31 — Definitive Interface
 
 - Navegación con mando en menú y paneles, cruceta/stick, ajustes de listas y deslizadores, LB + X radio. Confirmaciones internas con cancelación segura.

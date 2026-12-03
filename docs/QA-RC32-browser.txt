@@ -1,0 +1,2 @@
+Chromium local: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/
+No se ejecutaron las aserciones.

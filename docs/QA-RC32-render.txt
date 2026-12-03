@@ -1,0 +1,23 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+PSX Premium : compile + link OK
+Flashlight depth : compile + link OK
+Static vertices: 329643
+rc27-mother render OK
+  camera 21303/329643, shadow 21264/329643, changed pixels 54/307200
+rc27-witness render OK
+  camera 10983/329643, shadow 10779/329643, changed pixels 0/307200
+caverna-carne render OK
+  camera 141216/329643, shadow 26304/329643, changed pixels 8/307200
+mina-galeria render OK
+  camera 200991/329643, shadow 37689/329643, changed pixels 112/307200
+sant-bernat render OK
+  camera 67749/329643, shadow 63618/329643, changed pixels 0/307200
+pantano render OK
+  camera 7731/329643, shadow 7827/329643, changed pixels 8/307200
+casa-vilar render OK
+  camera 242895/329643, shadow 118107/329643, changed pixels 0/307200
+plaza render OK
+  camera 202791/329643, shadow 93852/329643, changed pixels 61/307200
+carretera render OK
+  camera 286647/329643, shadow 75477/329643, changed pixels 57/307200

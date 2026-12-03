@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.31 — Definitive Interface** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.32 — Performance Edition** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC32 — Performance Edition
+
+Sectores de geometría con descarte conservador de cámara y sombras, búfer dinámico reutilizable y caché de suministros. Sin cambiar geometría, calidad de shaders, campaña ni guardados.
 
 ## RC31 — Definitive Interface
 
