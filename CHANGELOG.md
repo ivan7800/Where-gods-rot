@@ -1,3 +1,10 @@
+## 0.1.0-rc.23 — Donde los dioses se pudren
+
+- Capítulo XII: santuario primordial, El Testigo, dos fases y pulsos concéntricos alternos.
+- Resolución por combate o ritual; memoria final protegida hasta resolver el encuentro.
+- Guardado rev. 20 con migración desde RC22 y validación del estado del jefe.
+- 154/154 pruebas locales; 107.389 triángulos estáticos, 41 módulos; shaders GLES 2/2.
+
 ## 0.1.0-rc.22 — La madre de las raíces
 
 - Capítulo XI, santuario natural, primer jefe original de dos fases, ataques anunciados, ventana de vulnerabilidad y resolución ritual alternativa.

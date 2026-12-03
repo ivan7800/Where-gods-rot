@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.22 — La madre de las raíces** · Capítulos I–XI con 58 objetivos; campaña en desarrollo.
+**0.1.0-rc.23 — Donde los dioses se pudren** · Capítulos I–XII con 62 objetivos; campaña en desarrollo.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC23 — Donde los dioses se pudren
+
+Desde la piedra oeste de la Madre, sigue el nuevo sendero al santuario primordial. El Testigo alterna pulsos interiores y exteriores; durante el descanso golpea el iris o activa las piedras oeste y este. Recupera la primera memoria al norte después de resolver el encuentro.
 
 ## RC22 — La madre de las raíces
 

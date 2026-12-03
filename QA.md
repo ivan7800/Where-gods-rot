@@ -1,3 +1,11 @@
+# RC23 — verificación local
+- 154/154 pruebas Node (149 regresiones y 5 nuevas); sintaxis JS correcta.
+- 107.389 triángulos estáticos; build Pages 41 módulos; shaders GLES 2/2 en Mesa llvmpipe.
+- Comprobadas rutas, anillos alternos, fases, resolución ritual y combate, bloqueo de memoria final y migración de guardado rev. 20.
+- Smoke de Chromium ampliado para XII y validado sintácticamente; pendiente de CI.
+- El Testigo es estacionario: colisión central, alas decorativas, sin animación esquelética ni audio exclusivo. No se certifican FPS ni partida completa.
+- RC22: despliegue 47097946958 correcto; Quality 47097948607 cancelado.
+
 # RC22 — verificación local
 - 149/149 pruebas Node (144 regresiones, 5 nuevas); 106.809 triángulos estáticos, jefe 394 triángulos en descanso; shaders GLES 2/2; build 39 módulos.
 - Probadas secuencias de combate y ritual, ataques esquivables, colisión del cuerpo y persistencia de ambas resoluciones. Smoke ampliado, pendiente de ejecutar en CI.
