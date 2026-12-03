@@ -41,3 +41,6 @@ RC01–08 implementadas como prólogo técnico. Tres especies, cinco encuentros,
 Combate básico funcional en simulación: dos armas, siete recursos nuevos, sigilo por postura/ruido/linterna y distracción. Heridas y muertes persisten. Próxima RC10: radio paranormal, estados de realidad y puzles eléctricos con llave y multímetro; preservar pruebas. QA interactiva y refinamiento artístico pendientes.
 
 RC14: capítulo III, senderos rituales, El Oyente y puzle de tres signos implementados en lógica. Siguiente: capítulo IV, sanatorio.
+
+## Estado RC35
+Campaña I–XIV, 69 objetivos y cuatro finales implementados. Seis especies, 15 encuentros fijos, dos custodios, 16 interiores, diez motivos musicales regionales. RC33 y RC34: Quality, Browser y Pages correctos. RC35: endurecimiento de inicio de campaña y pérdida de contexto. Ver ACCEPTANCE.md para los criterios pendientes. Los objetivos de 16 especies, cinco jefes, 12–16 h e inglés no están alcanzados o acreditados; no se reducen silenciosamente para declarar GOLD.

@@ -1,3 +1,9 @@
+# RC35 — verificación local
+- 210/210 pruebas Node (206 regresiones y cuatro nuevas), incluidas 154 restauraciones en la integración de campaña y cuatro finales. Sintaxis JS/Python correcta, build de 50 módulos y shaders GLES 2/2 en Mesa llvmpipe.
+- Inicio seguro: escritura inicial validada, fallo en guardado primario o refugio, restauración del primario y rechazo de estados inválidos. Web Storage no ofrece una transacción multiclave; si también falla la restitución se conserva el refugio previo cuando la segunda escritura fue rechazada.
+- Modo voluntario sin guardado; no escribe la partida ni el refugio mientras la sesión está activa. Pérdida WebGL: detiene RAF, silencia audio y solicita recarga. Comprobaciones de interfaz nuevas pendientes de CI; Chromium local bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR al abrir el servidor.
+- RC33 y RC34: Quality, Browser y Pages correctos (runs 47172655785/47172652672 y 47174423975/47174421141). RC35: CI pendiente. Ver docs/ACCEPTANCE.md; no declarar GOLD ni certificar 9,5/10.
+
 # RC34 — verificación local
 - 206/206 pruebas Node (202 regresiones, ampliadas las comprobaciones del bestiario, y cuatro nuevas). Se comprueba percepción de luz, rutas, modelo cuadrúpedo, audio y persistencia de heridas.
 - 15 encuentros fijos y seis especies; las nuevas patrullas se sitúan a más de 7 m de los puntos de guardado en sus nodos y a más de 3 m de indicios y suministros. No son zonas inmunes. Colisión aproximada circular.

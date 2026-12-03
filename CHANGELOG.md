@@ -1,3 +1,9 @@
+## 0.1.0-rc.35 — Final Acceptance
+
+- Inicio de campaña con validación de ambos guardados, restitución de la partida anterior si falla la escritura del refugio y modo voluntario sin guardado.
+- Pérdida de contexto WebGL: se detiene el bucle gráfico, se silencia el audio y se requiere recargar.
+- 210/210 pruebas locales, sintaxis JS/Python, build de 50 módulos y shaders GLES 2/2. Smoke ampliado con fallo de almacenamiento y pérdida sintética de contexto. Pendiente de CI y aceptación física.
+
 ## 0.1.0-rc.34 — Ultimate Polish
 
 - El Remendado: sexta especie, anatomía cuadrúpeda, persecución sensible a la luz, sonido propio y dos patrullas diseñadas. Pistas en sanatorio y cámara ancestral.

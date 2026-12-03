@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.34 — Ultimate Polish** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.35 — Final Acceptance** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC35 — Final Acceptance
+
+Inicio seguro de campaña: valida la nueva partida antes de reemplazar guardado y refugio, intenta restaurar el guardado previo si falla la segunda escritura y ofrece un modo explícito sin guardar. Si se pierde WebGL, detiene el bucle y silencia el audio hasta recargar. RC33 y RC34 superaron Quality, Browser y Pages. Consulta [criterios de aceptación](docs/ACCEPTANCE.md) antes de declarar GOLD.
 
 ## RC34 — Ultimate Polish
 

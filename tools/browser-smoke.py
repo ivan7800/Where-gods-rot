@@ -447,6 +447,35 @@ with sync_playwright() as p:
     page.wait_for_function('!!window.__wgr')
     page.click('#resume')
     assert page.locator('#endingTitle').inner_text() == 'La despedida'
+    # RC35: a denied refuge write must not erase the finished campaign or prior refuge.
+    page.click('#endingMenu')
+    slots=page.evaluate("""async () => {const {SAVE_KEY}=await import('./src/game.js');return [localStorage.getItem(SAVE_KEY),localStorage.getItem(SAVE_KEY+'.refuge')];}""")
+    page.evaluate("""() => {window.originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.endsWith('.refuge'))throw new DOMException('Test quota','QuotaExceededError');return window.originalSetItem.call(this,k,v);};}""")
+    page.click('#start')
+    page.click('#acceptConfirm')
+    page.wait_for_function('window.__wgr.mode === "confirmAction"')
+    assert 'sin guardar' in page.locator('#confirmText').inner_text()
+    page.click('#cancelConfirm')
+    assert page.evaluate("""async () => {const {SAVE_KEY}=await import('./src/game.js');return [localStorage.getItem(SAVE_KEY),localStorage.getItem(SAVE_KEY+'.refuge')];}""")==slots
+    page.click('#start')
+    page.click('#acceptConfirm')
+    page.click('#acceptConfirm')
+    page.wait_for_function('window.__wgr.mode === "note"')
+    assert 'Modo sin guardado' in page.locator('#noteText').inner_text()
+    page.click('#closeNote')
+    page.keyboard.press('Escape')
+    page.click('#save')
+    assert 'no disponible' in page.locator('#saveStatus').inner_text()
+    page.click('#exit')
+    page.evaluate('Storage.prototype.setItem=window.originalSetItem')
+    assert page.evaluate("""async () => {const {SAVE_KEY}=await import('./src/game.js');return [localStorage.getItem(SAVE_KEY),localStorage.getItem(SAVE_KEY+'.refuge')];}""")==slots
+    page.click('#resume')
+    assert page.locator('#endingTitle').inner_text() == 'La despedida'
+    # Synthetic context-loss event: no physical GPU failure is implied.
+    page.evaluate("document.querySelector('#scene').dispatchEvent(new Event('webglcontextlost',{cancelable:true}))")
+    page.wait_for_function('window.__wgr.mode === "menu"')
+    assert page.locator('#start').is_disabled() and page.locator('#resume').is_disabled()
+    assert 'Contexto gráfico perdido' in page.locator('#status').inner_text()
     assert not errors,errors
     browser.close()
     print('Browser smoke OK')

@@ -1,0 +1,34 @@
+# WHERE GODS ROT — RC35 / matriz de aceptación
+
+Candidata de aceptación, no versión GOLD. Base RC34 `a3ea2e41de7a2fc9330ff6473358c3bfca945d3e`.
+
+## Evidencia reproducible
+
+| Criterio | Estado | Evidencia |
+|---|---|---|
+| Regresión lógica | Superado local | `npm test`: 210/210 |
+| Progresión y cuatro finales | Superado en integración | 154 ciclos de guardado y restauración, posiciones preparadas |
+| Geometría y colisiones | Pruebas existentes conservadas | Regresiones Node; sin cambio geométrico en RC35 |
+| Shaders | Superado local | `python tools/check-shaders.py`: dos programas Mesa llvmpipe |
+| Paquete web | Superado local | `python tools/build-site.py <directorio vacío>`: 50 módulos |
+| Inicio de campaña y fallos de almacenamiento | Superado en lógica | Cuatro pruebas nuevas de slots; rollback de mejor esfuerzo |
+| Browser RC34 | Superado remoto | https://github.com/ivan7800/Where-gods-rot/actions/runs/47174423975 |
+| Pages RC34 | Superado remoto | https://github.com/ivan7800/Where-gods-rot/actions/runs/47174421141 |
+| Browser y Pages RC35 | Pendiente al generar la candidata | Revisar Actions del commit de RC35; no equivale a partida continua |
+
+## Pruebas de aceptación manual pendientes
+
+1. Iniciar una partida nueva, recorrer los 14 capítulos sin editar posiciones ni guardados, registrar tiempo, muertes, recursos y obstáculos. Repetir las decisiones necesarias para los finales que falten. Cualquier bloqueo reproducible impide el cierre.
+2. En PC y Steam Deck con GPU física, recorrer plaza, interiores, mina, ambos jefes y carretera. Registrar resolución, perfil, FPS y tiempos de fotograma; comprobar estabilidad en sesiones prolongadas. Comparar perfiles sin asumir FPS a partir de los vértices enviados.
+3. Con mando físico, comprobar menú, ajustes, radio, motocicleta, combate, recuperación, pausa y desconexión/reconexión. Con teclado, comprobar foco, texto ampliado y contraste.
+4. Escuchar con auriculares y altavoces: transiciones regionales, avisos de ataque, pasos, volumen, silencio y ausencia de saturación; registrar incidencias.
+5. Revisar visualmente todas las regiones, criaturas, animaciones, composición y UI. Evaluar los criterios ponderados de ROADMAP.md con experiencia humana; no inferir nota de los tests.
+6. Confirmar alcance comercial: derechos del código reutilizado de AFTERLIGHT-404, licencia y atribuciones; PROVENANCE.md indica que la fuente original carecía de LICENSE raíz.
+
+## Diferencias respecto al objetivo original
+
+14/14 capítulos, cuatro finales, diez zonas sonoras. Seis de 16 especies y dos de cinco jefes previstos. La duración objetivo de 12–16 h no está medida; textos en español, no traducción inglesa completa. Arte y animación procedurales. Aceptar explícitamente un alcance reducido o desarrollar lo que falta antes de declarar cumplida la propuesta inicial. No asignar 9,5 ni certificar ausencia total de bugs.
+
+## Fallos de almacenamiento y WebGL
+
+El nuevo inicio valida el snapshot antes de escribir. Web Storage solo es atómico por clave: se intenta recuperar el primario si falla el refugio; si también falla el rollback, la partida anterior puede recuperarse del refugio previo. Si el usuario elige jugar sin guardar, ninguna acción de guardado de esa sesión escribe en los slots. La pérdida de WebGL detiene el bucle, silencia el audio y requiere recargar; no restaura el contexto en vivo. El smoke simula el evento, no un fallo de GPU física.
