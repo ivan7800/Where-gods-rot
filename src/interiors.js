@@ -1,5 +1,6 @@
 // RC06: seven ground-floor interiors, authored in world coordinates. No portals.
 // Local offsets for furniture are relative to the centre of each building.
+import {repeaterRoomDefs} from './repeater.js';
 import {monasteryRoomDefs} from './monastery.js';
 import {hospitalRoomDefs} from './sanatorium.js';
 const defs=[
@@ -11,7 +12,7 @@ const defs=[
  ['bar','Bar del Pont',23,73,7.6,7.2,5.7,'bar',[['table',0,0,1.1,.95],['table',-2.45,-1.7,1.05,.9],['table',2.45,-1.7,1.05,.9],['counter',0,2.65,4.6,.72]], [1.4,1.25], 'Teléfono del bar','El contestador reproduce una voz infantil: «Dani, no es mamá. No abras la puerta».' ],
  ['rectory','Rectoría',-23,103,7,6,5.4,'rectory',[['desk',0,0,1.6,.8],['cabinet',-2.5,1.9,1.15,.62],['cabinet',2.5,1.9,1.15,.62]], [1.4,1.4], 'Diario del rector','El sacerdote escribió que los recuerdos no vuelven solos. Algo los transporta dentro de cuerpos prestados.'],
  ['masia-roure','Can Roure',32,162,10,9,5.2,'home',[['table',0,.1,1.7,1.1],['bed',-3,2.4,1.3,2],['cabinet',3.3,3.3,1.4,.7],['tv',3.4,-1.7,1.1,.65]],[2.0,2.6],'Carta de Mercè','Daniel: si vuelves, busca a tu hermano en Cal Freixe. No confíes en quien recuerde tu nombre pero no tu cara. Mercè, 17 de noviembre de 1979.'],
- ['masia-freixe','Cal Freixe',-32,183,9,8,4.6,'rectory',[['desk',0,.3,1.7,.8],['cabinet',-3,2,1.3,.7],['cabinet',3,2,1.3,.7]],[1.5,2.2],'Cuaderno de los ausentes','No son muertos. Son los que la montaña ha borrado. Cada casa conserva una voz. Frecuencia de retorno: 107.9 MHz.'],...hospitalRoomDefs,...monasteryRoomDefs
+ ['masia-freixe','Cal Freixe',-32,183,9,8,4.6,'rectory',[['desk',0,.3,1.7,.8],['cabinet',-3,2,1.3,.7],['cabinet',3,2,1.3,.7]],[1.5,2.2],'Cuaderno de los ausentes','No son muertos. Son los que la montaña ha borrado. Cada casa conserva una voz. Frecuencia de retorno: 107.9 MHz.'],...hospitalRoomDefs,...monasteryRoomDefs,...repeaterRoomDefs
 ];
 const wall=.20, opening=1.48;
 const heights={table:.76,bed:.57,cabinet:1.75,tv:1.22,pew:.88,altar:1.15,counter:1.04,shelf:1.82,desk:.78};

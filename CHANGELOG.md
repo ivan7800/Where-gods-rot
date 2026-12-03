@@ -1,3 +1,7 @@
+# RC18 — La frecuencia muerta
+- Capítulo VII con cuatro objetivos, repetidor, torre, sala de control, generador y eco 107.9 MHz; nuevo encuentro con El Oyente y pilas. Guardado migrable.
+- 129/129 pruebas locales, 103.492 triángulos, dos shaders compilados, build 34 módulos. Presupuesto revisado a 105.000 sin recortar hojarasca.
+
 # RC17 — El evangelio de la carne
 - Capítulo VI, cinco objetivos, biblioteca y nave del monasterio, claustro parcial, rito persistente, eco 91.7 MHz, un nuevo encuentro con el Sacristán y dos recursos.
 - Migración RC16, mapa y textos de interfaz actualizados; reducción de caras del follaje y hojarasca. Presupuesto estático 99.577 triángulos.

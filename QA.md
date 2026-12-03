@@ -1,3 +1,8 @@
+# RC18 — verificación local
+- 129/129 pruebas Node (124 regresiones y cinco nuevas); 103.492 triángulos estáticos, límite revisado a 105.000. Sintaxis JS correcta, shaders 2/2, build 34 módulos.
+- Smoke Chromium ampliado para VII, pendiente de CI. Pruebas narrativas posicionan directamente al protagonista; no equivalen a una partida completa. RC17: Quality y Browser verdes; publicación de rama correcta (47069855873), tarea deploy de workflow propio falló por artefacto ausente (47069858030).
+- No se certifica rendimiento físico, partida íntegra ni acabado artístico.
+
 # RC17 — verificación local
 - 124/124 pruebas Node, 119 regresiones y cinco nuevas de ruta, rito, progresión, migración y datos inválidos.
 - 99.577 triángulos estáticos, sintaxis JS correcta, shaders GLES 2/2, build 33 módulos. Se corrigió el acceso al monasterio; se simplificó el follaje lejano y la hojarasca para mantener el presupuesto.

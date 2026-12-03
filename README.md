@@ -1,9 +1,12 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.17 — El evangelio de la carne** · Capítulos I–VI con 39 objetivos; campaña en desarrollo.
+**0.1.0-rc.18 — La frecuencia muerta** · Capítulos I–VII con 43 objetivos; campaña en desarrollo.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC18 — La frecuencia muerta
+Repetidor de Vall Negra: torre de antenas, sala de control, generador, secuencia de dos interacciones y eco de 107.9 MHz. Requiere completar Sant Bernat, leer la orden y conservar el multímetro. Un nuevo encuentro con El Oyente y pilas. La secuencia es ficticia, no un procedimiento eléctrico real.
 
 ## RC17 — El evangelio de la carne
 Sant Bernat: biblioteca y nave románica conectadas mediante sendero, claustro parcial, rito de sello y relicario, otro Sacristán, dos recursos y cinco objetivos. La radio de 91.7 MHz exige completar el pantano, leer la inscripción y la antífona y resolver el rito. No incluye una especie nueva ni dependencias monásticas adicionales.
