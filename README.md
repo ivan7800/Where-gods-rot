@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.25 — Lo que queda de nosotros** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.26 — PS1 Premium World** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC26 — PS1 Premium World
+
+Piedra de mampostería irregular, humedad y desconchados, pizarra diferenciada, pavimento, suelos de tablas y cerámica, tejidos, papel y corteza; vigas y bordes de cubierta, interiores con decoración por uso. La distribución, las colisiones y los guardados se conservan.
 
 ## RC25 — Lo que queda de nosotros
 

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Mesh,createWorldMesh} from '../src/mesh.js';
+import {pitchedRoof} from '../src/engine/architecture.js';
+import {rooms,roomBlocked} from '../src/interiors.js';
+import {newGame,serialize,restore} from '../src/game.js';
+import {fs} from '../src/render.js';
+test('premium material families are emitted by the actual world mesh',()=>{const a=createWorldMesh().a,ids=new Set();for(let i=9;i<a.length;i+=10)ids.add(a[i]);for(const id of [40,41,42,45,51,55,56,57,58,59,60,61,62]){assert.ok(ids.has(id),`missing ${id}`);assert.ok(fs.includes(`mat==${id}`));}});
+test('roof silhouettes differ with width, preserve finite geometry and period materials',()=>{const roof=(w,x=0,z=0)=>{const m=new Mesh();pitchedRoof(m,{x,z,w,d:8,y:0,h:4});return m.a;};const maxY=a=>{let y=0;for(let i=1;i<a.length;i+=10)y=Math.max(y,a[i]);return y;};assert.ok(maxY(roof(10))>maxY(roof(5)));assert.ok(roof(9,17,188).every(Number.isFinite));});
+test('premium world decoration leaves all room clues accessible and save schema intact',()=>{for(const r of rooms)assert.ok(!roomBlocked(r,r.clue.x,r.clue.z,.29,[r.id]),r.id);const s=newGame();assert.deepEqual(restore(serialize(s)).found,s.found);});

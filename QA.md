@@ -1,3 +1,9 @@
+# RC26 — verificación local
+- 167/167 pruebas Node; sintaxis JS/Python y build de 43 módulos correctos; 2/2 shaders GLES compilados y enlazados mediante Mesa llvmpipe.
+- 109.881 triángulos estáticos (329.643 vértices), bajo el presupuesto anterior de 110.000. Tres pruebas nuevas cubren familias de materiales, cubiertas y accesibilidad/guardado.
+- Ocho vistas GLES reales: carretera, plaza, casa Vilar, pantano, monasterio, repetidor, sala de control y mina. Se corrigió solapamiento de revestimientos observado al renderizar. No son pruebas en navegador.
+- RC25: dos ejecuciones Actions correctas. RC26: pruebas remotas y rendimiento físico pendientes. Arte todavía procedural; no se certifica una nota de calidad.
+
 # RC25 — verificación local
 - 164/164 pruebas Node: 159 regresiones adaptadas y 5 nuevas. Sintaxis JS/Python correcta, build Pages 43 módulos y shaders GLES 2/2.
 - Ocho combinaciones de custodios/decisión, cuatro finales, elección irreversible en el estado actual, reanudación, migración y rechazo de desenlaces inconsistentes.

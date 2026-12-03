@@ -1,3 +1,9 @@
+## 0.1.0-rc.26 — PS1 Premium World
+
+- Mampostería irregular, humedad, pizarra, cristal envejecido, pavimentos, tablones, cerámica, tejidos, papel, chapa y corteza diferenciados.
+- Siluetas de cubiertas, remates de madera y follaje variado; revestimientos y detalles interiores según uso. Sin cambios en colisiones, campaña ni guardados.
+- 167/167 pruebas locales; 109.881 triángulos estáticos, 43 módulos, shaders GLES 2/2 y 8 renderizados. Navegador remoto pendiente.
+
 ## 0.1.0-rc.25 — Lo que queda de nosotros
 
 - Capítulo XIV: regreso a la carretera, decisión final, cuatro epílogos y créditos.

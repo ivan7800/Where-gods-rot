@@ -17,13 +17,25 @@ void main(){vec3 n=normalize(normal);vec2 uv=abs(n.y)>.6?pos.xz:(abs(n.x)>.6?pos
 if(mat==1){float moss=noise(pix*1.7);c=mix(c,c*vec3(.69,.89,.64),moss);c*=.75+.35*noise(pix*15.);}
 if(mat==2){c*=.77+.22*detail+.18*grain;float wet=noise(pix*.9);c=mix(c,c*vec3(.56,.64,.70),smoothstep(.48,.75,wet));}
 if(mat==3){float needles=hash(vec2(floor(pix.x*12.),floor(pix.y*33.)));c*=.63+.42*needles+.16*patina;}
-if(mat==40){vec2 b=pix*vec2(2.5,4.2);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b+vec2((detail-.5)*.11,0));float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float mortar=smoothstep(.04,.095,e);float block=hash(floor(b));c=mix(c*.43,c*(.69+.45*block+.22*detail),mortar);c*=.72+.28*smoothstep(0.,1.4,pos.y);}
-if(mat==41)c*=.65+.35*noise(pix*2.7)+.12*grain;
-if(mat==42){vec2 b=pix*vec2(4.,2.8);b.x+=mod(floor(b.y),2.)*.5;c*=mix(.48,.72+.45*hash(floor(b)),step(.075,min(fract(b.x),fract(b.y))));}
+if(mat==40){ // Irregular local fieldstone, staggered variable courses and damp joints.
+ vec2 b=pix*vec2(2.15,3.8);b.y+=(noise(pix*1.3)-.5)*.28;float row=floor(b.y);b.x=b.x*(.84+.32*hash(vec2(row,12.)))+hash(vec2(row,8.))*2.;
+ vec2 f=fract(b+vec2((noise(pix*4.)-.5)*.20,0));float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float joint=smoothstep(.025,.105,e);float block=hash(floor(b));
+ vec3 rock=tint*(.72+.38*block+.18*detail+.07*grain);rock=mix(rock,rock*vec3(.69,.77,.62),smoothstep(.48,.79,noise(pix*1.6))*.47);rock*=.85+.15*smoothstep(.07,.22,f.y);
+ c=mix(tint*.55,rock,joint);c*=.75+.25*smoothstep(0.,1.35,pos.y); }
+if(mat==41){float damp=smoothstep(.45,.75,noise(vec2(pix.x*2.1,pix.y*.52)));c=tint*(.76+.18*patina+.12*detail+.06*grain);c=mix(c,c*vec3(.56,.64,.52),damp*(1.-smoothstep(.2,2.1,pos.y))*.65);float peel=smoothstep(.67,.77,noise(pix*3.4));c=mix(c,tint*vec3(.70,.65,.56),peel*.53);}
+if(mat==42){vec2 b=pos.xz*vec2(4.8,3.2);b.y+=mod(floor(b.x),2.)*.5;vec2 f=fract(b);float seam=smoothstep(.035,.10,min(f.x,f.y));c=tint*mix(.48,.78+.27*hash(floor(b))+.08*grain,seam);c*=.85+.15*noise(pix*.8);}
 if(mat==43)c=mix(c,c*vec3(.97,.62,.40),smoothstep(.61,.8,noise(pix*4.)));
 if(mat==44||mat==46)c*=.63+.42*noise(vec2(pix.x*19.,pix.y*.75))+.16*grain;
-if(mat==45)c*=.6+.32*noise(pix*3.);
-if(mat==51){vec2 b=pix*vec2(2.4,3.8);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b+vec2((detail-.5)*.11,(patina-.5)*.09));float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float slab=hash(floor(b));c=mix(c*.43,c*(.78+.36*slab+.18*detail),smoothstep(.06,.12,e));c=mix(c,c*vec3(.69,.82,.59),smoothstep(.55,.82,noise(pix*1.7))*.55);}
+if(mat==45){c=tint*(.42+.26*noise(pix*2.)+.07*grain);float streak=pow(max(0.,1.-abs(fract(pix.x*.85+pix.y*.19)-.5)*2.),12.);c+=vec3(.10,.14,.15)*streak*.32;}
+// Individually authored surface families: plastered tile, woven cloth, old paper, boards.
+if(mat==57){vec2 b=pix*3.5;vec2 f=fract(b);float edge=min(min(f.x,1.-f.x),min(f.y,1.-f.y));c=mix(tint*.44,tint*(.82+.13*hash(floor(b))+.11*detail),smoothstep(.025,.08,edge));c*=.80+.20*patina;}
+if(mat==58){float weave=hash(floor(pix*vec2(20.,36.)));c=tint*(.71+.19*patina+.12*weave+.09*detail);}
+if(mat==59){c=tint*(.78+.17*patina+.12*grain);c=mix(c,tint*vec3(.67,.56,.40),smoothstep(.63,.86,noise(pix*5.))*.45);}
+if(mat==60){vec2 b=pix*vec2(6.,.65);b.y+=hash(vec2(floor(b.x),2.));float seam=smoothstep(.025,.10,min(fract(b.x),fract(b.y)));c=tint*mix(.69,.78+.20*hash(floor(b))+.12*noise(pix*vec2(13.,.65)),seam);}
+if(mat==61){vec2 b=pos.xz*vec2(3.2,2.5);b.y+=mod(floor(b.x),2.)*.5;float v=fract(b.x);c=tint*(.73+.22*hash(floor(b))+.12*detail)*mix(.56,1.,smoothstep(.015,.10,v));}
+if(mat==62){float bark=noise(pix*vec2(16.,1.2));c=tint*(.57+.36*bark+.15*detail);}
+
+if(mat==51){vec2 b=pix*vec2(2.4,3.8);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b+vec2((detail-.5)*.11,(patina-.5)*.09));float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float slab=hash(floor(b));c=mix(tint*.56,tint*(.74+.28*slab+.12*detail+.05*grain),smoothstep(.035,.105,e));c=mix(c,c*vec3(.69,.82,.59),smoothstep(.55,.82,noise(pix*1.7))*.55);}
 if(mat==52){c=tint*(.48+.38*patina+.19*detail+.13*grain);c=mix(c,c*vec3(.75,.49,.43),smoothstep(.55,.82,noise(pix*8.))*.65);}
 if(mat==53){float fibers=noise(vec2(pix.x*21.,pix.y*2.));c=tint*(.30+.55*fibers+.25*detail+.14*grain);}
 // Fractured, non-masonry rock for the mine adit; low resolution mineral veins.
@@ -36,7 +48,7 @@ float inside=0.;vec3 localLight=vec3(0.);
 ${rooms.map(r=>`if(abs(pos.x-(${r.x.toFixed(2)}))<${(r.w/2-.16).toFixed(2)}&&abs(pos.z-(${r.z.toFixed(2)}))<${(r.d/2-.16).toFixed(2)}&&pos.y<${(r.ceiling+.04).toFixed(2)}){inside=1.;vec3 lv=vec3(${r.x.toFixed(2)},${(r.ceiling-.36).toFixed(2)},${r.z.toFixed(2)})-pos;float ld=length(lv);localLight=c*vec3(.70,.47,.28)*max(.12,dot(n,lv/max(ld,.01)))*1.5/(1.+ld*ld*.32);}`).join('\n')}
 vec3 moon=normalize(vec3(-.43,.72,-.34));float diffuse=max(0.,dot(n,moon));vec3 light=c*(vec3(.32,.43,.48)+vec3(.38,.44,.49)*diffuse);light=light*mix(1.,.24,inside)+localLight;vec3 delta=pos-torchPos;float d=length(delta);vec3 l=-delta/max(d,.001);float cone=smoothstep(.73,.96,dot(-l,torchDir));if(torch&&cone>.001&&d<45.){float beam=cone*max(.10,dot(n,l))*3.3/(1.+d*d*.045);light+=c*vec3(1.,.79,.52)*beam*shadow(n,l);}
 for(int i=0;i<6;i++){vec3 v=lamps[i]-pos;float r=length(v);float a=max(.06,dot(n,v/max(r,.001)))*2.1/(1.+r*r*.37);light+=c*vec3(1.,.64,.30)*a*(1.-inside*.9);}
-if(mat==9)light+=vec3(.75,.49,.20);float dist=length(pos-eye);float fog=1.-exp(-dist*(.021+.012*exp(-max(pos.y,0.)*.35))*mix(1.,.16,inside));vec3 fogColor=vec3(.105,.139,.140);if(realm==1){fogColor=vec3(.24,.12,.08);light=light*vec3(1.28,.78,.46);}if(realm==2){fogColor=vec3(.16,.035,.045);light=light*vec3(1.1,.38,.42);light+=vec3(.12,.012,.02)*smoothstep(.65,.85,noise(pos.xz*1.7+pos.y));}light=mix(light,fogColor,fog);light=pow(max(light,vec3(0.)),vec3(.85));vec3 quant=floor(clamp(light+bayer(gl_FragCoord.xy)/31.,0.,1.)*31.+.5)/31.;outColor=vec4(mix(light,quant,dither),1.);}`;
+if(mat==9)light+=vec3(.75,.49,.20);float dist=length(pos-eye);float fog=1.-exp(-dist*(.021+.012*exp(-max(pos.y,0.)*.35))*mix(1.,.16,inside));vec3 fogColor=mix(vec3(.085,.112,.118),vec3(.125,.151,.149),smoothstep(0.,6.,pos.y));if(realm==1){fogColor=vec3(.24,.12,.08);light=light*vec3(1.28,.78,.46);}if(realm==2){fogColor=vec3(.16,.035,.045);light=light*vec3(1.1,.38,.42);light+=vec3(.12,.012,.02)*smoothstep(.65,.85,noise(pos.xz*1.7+pos.y));}light=mix(light,fogColor,fog);light=pow(max(light,vec3(0.)),vec3(.85));vec3 quant=floor(clamp(light+bayer(gl_FragCoord.xy)/31.,0.,1.)*31.+.5)/31.;outColor=vec4(mix(light,quant,dither),1.);}`;
 export const shadowVS=`#version 300 es
 layout(location=0)in vec3 p;uniform mat4 vp;void main(){gl_Position=vp*vec4(p,1.);}`;
 export const shadowFS=`#version 300 es

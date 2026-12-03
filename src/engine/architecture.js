@@ -32,13 +32,16 @@ export function facade(m,{x,z,w,d,y,h,open=false,style='village'}){
  }
 }
 export function pitchedRoof(m,{x,z,w,d,y,h}){
- const a=x-w*.56,b=x+w*.56,front=z-d*.55,back=z+d*.55,base=y+h,ridge=base+1.65;
- const roof=c('555962',42), edge=c('59483e',44),gable=c('a49b88',41);
+ const a=x-w*.56,b=x+w*.56,front=z-d*.55,back=z+d*.55,base=y+h,ridge=base+(w>9?1.95:w<6?1.15:1.55);
+ const util=z>175&&x>0&&x<25, roof=c(util?'666b65':(Math.round(x+z)%3===0?'5c5b5c':'484f55'),util?61:42), edge=c('59483e',44),gable=c('918672',40);
  m.quad([a,base,front],[a,base,back],[x,ridge,back],[x,ridge,front],roof);
  m.quad([x,ridge,front],[x,ridge,back],[b,base,back],[b,base,front],roof);
  m.tri([b,base,front],[a,base,front],[x,ridge,front],gable);m.tri([a,base,back],[x,ridge,back],[b,base,back],gable);
  for(const xx of [a,b]){m.box(xx,base-.12,z,.15,.15,d*1.12,edge);m.tube([xx,base-.02,front],[xx,base-.02,back],.06,.06,steel,8);}
  m.tube([x,ridge+.03,front],[x,ridge+.03,back],.12,.12,tile,10);
+ // Exposed rafter ends above head height; distinct silhouettes without new walkable obstacles.
+ for(const xx of [a,b])for(let i=1;i<=3;i++){const zz=front+(back-front)*i/4;m.box(xx,base-.19,zz,.28,.14,.10,timber);}
+ for(const zz of [front]){m.tube([a,base,zz],[x,ridge,zz],.065,.065,edge,4);m.tube([x,ridge,zz],[b,base,zz],.065,.065,edge,4);}
  // Chimney sits over solid roof, away from walkable interior.
  m.box(x+w*.16,ridge-.67,z+d*.24,.65,1.15,.72,stone);m.box(x+w*.16,ridge+.48,z+d*.24,.80,.13,.86,trim);
 }
