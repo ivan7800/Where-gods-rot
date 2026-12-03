@@ -1,3 +1,9 @@
+# RC24 — verificación local
+- 159/159 pruebas Node (154 regresiones adaptadas y 5 nuevas); sintaxis JS y Python correcta, build Pages 42 módulos, shaders GLES 2/2.
+- Acceso a los indicios, orden, colisión del umbral, cuatro variantes, recuperación tras interferencia, migración y rechazo de indicios manipulados.
+- RC23: despliegue por rama correcto; Quality correcto y Browser falló por timeout de recarga. Smoke RC24 usa DOMContentLoaded y timeout de navegación de 90 s; la prueba remota queda pendiente.
+- Transformación localizada; la decisión final y los finales no están implementados. No se certifican FPS ni partida completa.
+
 # RC23 — verificación local
 - 154/154 pruebas Node (149 regresiones y 5 nuevas); sintaxis JS correcta.
 - 107.389 triángulos estáticos; build Pages 41 módulos; shaders GLES 2/2 en Mesa llvmpipe.

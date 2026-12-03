@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.23 — Donde los dioses se pudren** · Capítulos I–XII con 62 objetivos; campaña en desarrollo.
+**0.1.0-rc.24 — El último recuerdo** · Capítulos I–XIII con 67 objetivos; campaña en desarrollo.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC24 — El último recuerdo
+
+Regresa a la calle al norte del retrato y escucha 96.3 MHz. Recupera la fotografía y la última memoria en orden. Los resultados de la Madre y el Testigo determinan cuatro variantes narrativas persistentes. El capítulo XIV y la decisión final aún no están implementados.
 
 ## RC23 — Donde los dioses se pudren
 

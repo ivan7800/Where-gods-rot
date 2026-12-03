@@ -1,3 +1,9 @@
+## 0.1.0-rc.24 — El último recuerdo
+
+- Capítulo XIII: tres indicios, eco de 96.3 MHz, arcos y umbral con colisión dependiente de la realidad.
+- Cuatro variantes narrativas según las resoluciones de los custodios; diario consistente y migración de guardado rev. 21.
+- 159/159 pruebas locales, sintaxis JS, build de 42 módulos y shaders GLES 2/2. Smoke ampliado y timeout de navegación de 90 s; pendiente de CI.
+
 ## 0.1.0-rc.23 — Donde los dioses se pudren
 
 - Capítulo XII: santuario primordial, El Testigo, dos fases y pulsos concéntricos alternos.
