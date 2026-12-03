@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.38 — Beyond the Veil** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.39 — International Edition** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC39 — International Edition
+
+Selecciona Español o English desde el menú principal o Ajustes en pausa. El catálogo inglés cubre los 69 objetivos, 82 documentos, introducción y cierres de capítulos, 12 señales narrativas de radio, cuatro finales, equipo, menús y mensajes de interacción. Las claves de progresión y el guardado revisión 23 no cambian. Las cadenas no catalogadas conservan el español; falta comprobar todos los recorridos ingleses, los rótulos físicos del escenario y la maquetación en navegador.
 
 ## RC38 — Beyond the Veil
 

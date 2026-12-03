@@ -1,3 +1,8 @@
+# RC39 — verificación local
+- 235/235 pruebas Node (229 regresiones y seis nuevas): cobertura exacta de objetivos, documentos, frecuencias, radio, escenas, finales y equipo; traducciones dinámicas, conmutación estática simulada y guardados invariantes. Catálogo de 653 entradas.
+- Build de 58 módulos, sintaxis JS/Python y shaders GLES 2/2. Chromium local bloqueado antes de navegar (ERR_BLOCKED_BY_ADMINISTRATOR). El smoke remoto añade selector, persistencia, introducción inglesa e inventario, cambio desde pausa y conservación del guardado; pendiente de CI.
+- RC38: Pages y Quality correctos; Browser en curso al consultar. No se certifica cobertura absoluta de mensajes dinámicos ni revisión humana de traducción o maquetación. Los rótulos físicos del escenario permanecen originales. Guardado revisión 23 sin cambios.
+
 # RC38 — verificación local
 - 229/229 pruebas Node (222 anteriores, seis adaptadas a los nuevos recuentos, siete nuevas); seis perfiles de percepción/impacto, esquiva, seis rutas accesibles, seis notas y seis suministros recuperables, sonidos y guardados. Se conservan las pruebas de integración de los cuatro finales y cinco jefes.
 - 109.881 triángulos estáticos; 56 módulos; sintaxis JS/Python y shaders GLES 2/2. Seis renderizados reales de los modelos en una escena de inspección de la carretera (posiciones de demostración, no ubicaciones de las patrullas); geometría procedural, colisiones circulares aproximadas. No se certifican FPS ni calidad artística 9,5.

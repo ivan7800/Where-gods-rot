@@ -18,6 +18,15 @@ with sync_playwright() as p:
     stats=page.evaluate('window.__wgr.renderStats')
     assert 0 < stats['visible'] < stats['total'] and stats['chunks'] > 1
     assert stats['actorCapacity'] >= stats['actor'] * 10
+    # RC39: locale selection, persistence, real English intro, then restore Spanish for regression.
+    page.select_option('#language','en')
+    assert page.locator('#start').inner_text() == 'New game'
+    assert page.evaluate("document.documentElement.lang === 'en'")
+    page.reload(wait_until='domcontentloaded')
+    page.wait_for_function('!!window.__wgr',timeout=90000)
+    assert page.locator('#language').input_value() == 'en'
+    page.select_option('#language','es')
+    assert page.locator('#start').inner_text() == 'Nueva partida'
     page.select_option('#visual','classic')
     page.wait_for_function("document.querySelector('#scene').height === 240")
     page.select_option('#visual','premium')
@@ -36,9 +45,11 @@ with sync_playwright() as p:
     assert page.evaluate("document.body.classList.contains('large-text')")
     page.locator('#largeText').uncheck()
     page.evaluate("delete navigator.getGamepads")
+    page.select_option('#language','en')
     page.click('#start')
     page.wait_for_function('window.__wgr.mode === "note"')
-    assert 'La llegada' in page.locator('#noteTitle').inner_text()
+    assert 'The arrival' in page.locator('#noteTitle').inner_text()
+    assert 'Work order 96-113' in page.locator('#noteText').inner_text()
     assert page.evaluate('window.__wgr.state.creatures.length') == 25
     assert page.evaluate('new Set(window.__wgr.state.creatures.map(a => a.type)).size') == 16
     page.click('#closeNote')
@@ -55,6 +66,17 @@ with sync_playwright() as p:
     page.locator('#highContrast').check()
     assert page.evaluate("document.body.classList.contains('high-contrast')")
     page.locator('#highContrast').uncheck()
+    page.select_option('#language','es')
+    saved_language_test=page.evaluate("localStorage.getItem('where-gods-rot.rc01.save.v1')")
+    page.select_option('#language','en')
+    assert page.locator('#closeSettings').inner_text() == 'Back'
+    assert page.evaluate("localStorage.getItem('where-gods-rot.rc01.save.v1')") == saved_language_test
+    page.click('#closeSettings')
+    page.click('#pauseInventory')
+    assert 'Multimeter' in page.locator('#inventoryList').inner_text()
+    page.click('#closeInventory')
+    page.click('#pauseSettings')
+    page.select_option('#language','es')
     page.click('#closeSettings')
     page.click('#save')
     assert 'guardada' in page.locator('#saveStatus').inner_text()

@@ -50,3 +50,6 @@ Diez especies y 19 encuentros; dos jefes, 14 capítulos y cuatro desenlaces cons
 
 ## Estado RC38
 Dieciséis especies, 25 encuentros fijos, cinco jefes, 82 indicios y 45 suministros. Se alcanzan las cantidades previstas de especies y jefes, sin cambiar 14 capítulos, 69 objetivos ni cuatro desenlaces. Sigue pendiente inglés, duración real, prueba física, derechos de componentes reutilizados y aceptación artística.
+
+## RC39 — International Edition
+Español e inglés seleccionables; traducción del contenido narrativo principal y presentación. Catálogo con retorno al español para mensajes no catalogados, señalización diegética conservada. Validación de ambos idiomas pendiente de navegador y recorrido real.

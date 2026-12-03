@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {english} from '../src/en.js';
+import {t,readLanguage,setLanguage,getLanguage} from '../src/i18n.js';
+import {intro,finale,beats} from '../src/chapter.js';
+import * as C from '../src/campaign.js';
+import {points,discoveries} from '../src/world.js';
+import {anchors} from '../src/radio.js';
+import {endings} from '../src/ending.js';
+import {items} from '../src/survival.js';
+import {newGame,serialize,restore} from '../src/game.js';
+const covered=s=>assert.ok(Object.hasOwn(english,s),`Missing: ${s}`);
+test('all 69 objectives have English titles and instructions',()=>{const all=[...beats,...Object.entries(C).filter(([k])=>k.endsWith('Beats')).flatMap(([,v])=>v)];assert.equal(all.length,69);for(const b of all){covered(b.title);covered(b.hint);assert.equal(t(b.hint,'es'),b.hint);}});
+test('all 82 documents and all radio signals have translated text; numbers and MHz preserved',()=>{const all=[...points,...discoveries];assert.equal(all.length,82);for(const p of all){covered(p.label);covered(p.text);const mhz=s=>s.match(/\d+\.\d+ MHz/g)||[];assert.deepEqual(mhz(t(p.text,'en')),mhz(p.text),p.id);}assert.equal(anchors.length,12);for(const a of anchors)covered(a.text);});
+test('intro, chapter finales, four endings and equipment covered',()=>{for(const p of [intro,finale,...Object.entries(C).filter(([k])=>k.endsWith('Finale')).map(([,v])=>v)]){covered(p.label);covered(p.text);}for(const p of Object.values(endings)){covered(p.title);covered(p.text);}for(const p of Object.values(items)){covered(p.name);covered(p.description);}});
+test('dynamic localisation preserves puzzle counters and item names',()=>{assert.equal(t('Recogido: Multímetro.','en'),'Collected: Multimeter.');assert.equal(t('La corteza está tibia. Una vibración recorre el suelo. (1/3 signos activados.)','en'),'The bark is warm. A vibration travels through the ground. (1/3 signs activated.)');assert.equal(t('Indicio visitado, todavía sin confirmar. Consulta «Aviso del embalse». Progreso: 1/2.','en'),'Clue visited, not yet confirmed. Consult “Reservoir notice”. Progress: 1/2.');assert.equal(t('Unknown string','en'),'Unknown string');});
+test('language is independent of serialized game state',()=>{const s=newGame(),before=serialize(s);assert.equal(readLanguage('fr'),'es');setLanguage('en');assert.equal(getLanguage(),'en');assert.equal(t('Nueva partida'),'New game');assert.equal(serialize(s),before);assert.ok(restore(before));setLanguage('es');assert.equal(t('Nueva partida'),'Nueva partida');assert.equal(serialize(s),before);});
+test('static translator preserves markup nodes and restores Spanish on repeated switches',async()=>{const {staticTranslator}=await import('../src/i18n.js');const label={nodeValue:' Salud ',parentElement:{closest:()=>false}},other={nodeValue:'Continue',parentElement:{closest:()=>false}},ignored={nodeValue:'Cerrar',parentElement:{closest:()=>true}};const nodes=[label,other,ignored];const aria={value:'Escenario 3D',getAttribute(){return this.value;},setAttribute(k,v){assert.equal(k,'aria-label');this.value=v;}};const doc={body:{},documentElement:{},createTreeWalker(){let i=0;return {nextNode:()=>nodes[i++]};},querySelectorAll:()=>[aria]};const update=staticTranslator(doc);update('en');assert.equal(doc.documentElement.lang,'en');assert.equal(label.nodeValue,' Health ');assert.equal(aria.value,'3D scene');assert.equal(ignored.nodeValue,'Cerrar');update('es');assert.equal(label.nodeValue,' Salud ');assert.equal(aria.value,'Escenario 3D');update('en');assert.equal(label.nodeValue,' Health ');});

@@ -41,3 +41,6 @@ Cinco de cinco jefes previstos (tres nuevos opcionales, estacionarios y con reso
 
 ## Actualización RC38
 RC37 superó Quality, Browser y Pages (run 47192205271 y 47192202782). Dieciséis de 16 especies, 25 patrullas fijas, cinco de cinco jefes, 14 capítulos, cuatro finales, 82 indicios y 45 suministros. 229 pruebas locales. Se mantiene la revisión de guardado 23. Pendientes: CI de RC38, traducción inglesa, partida continua, hardware físico y evaluación artística. No equivale a GOLD.
+
+## Actualización RC39
+Catálogo de 653 entradas en inglés, selector independiente y cobertura automatizada de los 69 objetivos, 82 documentos, 12 señales, escenas de capítulo, cuatro finales y equipo. 235 pruebas locales; faltan CI de RC39, recorrido completo en ambos idiomas, revisión de cadenas residuales y maquetación, partida continua, hardware físico y evaluación artística. No equivale a GOLD.

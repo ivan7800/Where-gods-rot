@@ -1,3 +1,8 @@
+## 0.1.0-rc.39 — International Edition
+
+- Selector Español/English persistente, sin modificar claves de guardado, objetivos ni progresión. Catálogo de 653 entradas, 69 objetivos, 82 documentos, 12 señales, introducción, cierres de capítulos y cuatro finales; interfaz y mensajes de interacción.
+- 235/235 pruebas locales, 58 módulos, dos shaders compilados. Nuevas comprobaciones de navegador preparadas, CI pendiente. Los textos no catalogados conservan el original.
+
 ## 0.1.0-rc.38 — Beyond the Veil
 
 - Seis especies originales nuevas con seis perfiles de percepción/impacto, animaciones propias y seis sonidos diferenciados. Dieciséis especies y 25 encuentros fijos.
