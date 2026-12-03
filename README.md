@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.32 — Performance Edition** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.33 — The Final Audit** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC33 — The Final Audit
+
+Validación previa a la escritura de cada partida y refugio, transición de motocicleta consistente y recuperación tras muerte con confirmación/cancelación. Prueba de integración desde partida nueva: interacciones reales, posiciones preparadas, 154 guardados restaurados y cuatro desenlaces. No sustituye una partida física.
 
 ## RC32 — Performance Edition
 

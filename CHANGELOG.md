@@ -1,3 +1,10 @@
+## 0.1.0-rc.33 — The Final Audit
+
+- Valida cada snapshot antes de sustituir la partida o el refugio; excluye partidas muertas o ilegibles del menú.
+- Transición de motocicleta coherente desde realidades alternativas y con linterna sin carga, incluso antes del siguiente tick.
+- Corrige el smoke de recuperación tras muerte: comprueba cancelación, conservación de guardado y aceptación. RC31/32 esperaban omitir la confirmación añadida en RC31.
+- 202/202 pruebas locales; integración de campaña desde partida nueva, 154 ciclos de guardado válidos y los cuatro desenlaces. Sin modificar esquema de guardado, geometría, narrativa o equilibrio.
+
 ## 0.1.0-rc.32 — Performance Edition
 
 - Partición espacial estática, descarte conservador por frustum de cámara y luz, margen de vertex snapping. Malla original completa conservada.

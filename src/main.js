@@ -1,3 +1,4 @@
+import {readPlayable,writePlayable} from './save-guard.js';
 import {UI_KEY,readUI,axis,nextFocus,adjustValue,padIntent} from './interface.js';
 import {chooseEnding,endings} from './ending.js';
 import {puzzleJournal} from './puzzle-journal.js';
@@ -14,7 +15,7 @@ import {nearDoor,toggleDoor,roomAt} from './interiors.js';
 import {updateCharacter,updateCamera} from './daniel.js';
 import {profiles} from './art.js';
 import {createRenderer} from './render.js';
-import {newGame,step,interact,serialize,restore,SAVE_KEY} from './game.js';
+import {newGame,step,interact,SAVE_KEY} from './game.js';
 import {nearestPoint,points,discoveries,surfaceAt} from './world.js';
 import {toggleBike,nearBike} from './bike.js';
 import {nearPickup,collect,useItem,discard,toggleTorch,nearSafe,items} from './survival.js';
@@ -30,9 +31,9 @@ let ui;try{ui=readUI(localStorage.getItem(UI_KEY));}catch{ui=readUI(null);}
 function syncUI(){ui=readUI({largeText:$('largeText').checked,contrast:$('highContrast').checked,reduceFilters:$('reduceFilters').checked,deadzone:Number($('deadzone').value)/100});document.body.classList.toggle('large-text',ui.largeText);document.body.classList.toggle('high-contrast',ui.contrast);document.body.classList.toggle('reduced-filters',ui.reduceFilters);$('deadzoneValue').textContent=Math.round(ui.deadzone*100)+'%';try{localStorage.setItem(UI_KEY,JSON.stringify(ui));}catch{}}
 $('largeText').checked=ui.largeText;$('highContrast').checked=ui.contrast;$('reduceFilters').checked=ui.reduceFilters;$('deadzone').value=Math.round(ui.deadzone*100);for(const id of ['largeText','highContrast','reduceFilters','deadzone'])$(id).addEventListener('input',syncUI);syncUI();
 const settingsControls=$('settingsControls'),settingsHome=settingsControls.parentNode;
-function read(k=SAVE_KEY){try{return restore(localStorage.getItem(k));}catch{return null;}}
+function read(k=SAVE_KEY){try{return readPlayable(localStorage,k);}catch{return null;}}
 function canAutosave(){return mode!=='menu'&&!(mode==='confirmAction'&&confirmPending?.mode==='menu');}
-function save(k=SAVE_KEY){if(state.health<=0)return false;try{localStorage.setItem(k,serialize(state));return true;}catch{return false;}}
+function save(k=SAVE_KEY){try{return writePlayable(localStorage,k,state);}catch{return false;}}
 function tell(t){message=t;messageUntil=performance.now()+2400;}
 function setMode(m){mode=m;if(m==='settings')$('settingsHost').append(settingsControls);else if(m==='menu'&&settingsControls.parentNode!==settingsHome)settingsHome.insertBefore(settingsControls,$('status'));keys.clear();for(const id of ['menu','note','paused','inventory','journal','map','death','radio','decision','ending','settings','confirmAction'])$(id).hidden=id!==m;$('hud').hidden=m!=='play';if(m==='death')$('deathRecover').disabled=!read(CHECKPOINT);if(m==='menu'){$('resume').disabled=!read();$('recover').disabled=!read(CHECKPOINT);}if(m==='play')document.activeElement?.blur();if(m!=='play'){const active=$(m)?.querySelector('button:not(:disabled)');active?.focus();}}
 function askConfirm(text,run){confirmPending={mode,run,focus:document.activeElement};$('confirmText').textContent=text;setMode('confirmAction');}

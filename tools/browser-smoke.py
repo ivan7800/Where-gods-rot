@@ -164,6 +164,14 @@ with sync_playwright() as p:
     page.wait_for_function('window.__wgr.mode === "death"',timeout=20000)
     assert page.locator('#death').is_visible()
     page.click('#deathRecover')
+    page.wait_for_function('window.__wgr.mode === "confirmAction"')
+    assert page.evaluate("document.activeElement.id === 'cancelConfirm'")
+    before=page.evaluate("localStorage.getItem('where-gods-rot.rc01.save.v1')")
+    page.click('#cancelConfirm')
+    page.wait_for_function('window.__wgr.mode === "death"')
+    assert page.evaluate("localStorage.getItem('where-gods-rot.rc01.save.v1')") == before
+    page.click('#deathRecover')
+    page.click('#acceptConfirm')
     page.wait_for_function('window.__wgr.mode === "play" && window.__wgr.state.health > 0')
     # RC09: seed legitimate resources, equip, reload, hit an exposed encounter.
     page.keyboard.press('Escape')

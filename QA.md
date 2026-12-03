@@ -1,3 +1,10 @@
+# RC33 — auditoría de regresión
+- 202/202 pruebas Node (199 anteriores y tres nuevas). Prueba integrada desde partida nueva usa los métodos públicos de interacción, apertura de puertas, recogida, calibración, radio y ataque; 154 guardados restaurados y cuatro desenlaces. Se preparan posiciones y se restauran estados entre pasos; no representa locomoción continua, dificultad física ni duración.
+- Guardado: escritura solo tras validar con el lector real; prueba de estados inválidos, muertos, almacenamiento denegado y refugio independiente. Transición de motocicleta conserva consistencia de realidad y linterna. Sin cambio de esquema.
+- RC30: ambas ejecuciones correctas. RC31/32: despliegue por rama correcto, Browser agotó timeout al esperar play inmediatamente tras pulsar deathRecover. El código de RC31 requiere confirmar. RC33 cubre cancelar y aceptar sin eliminar la comprobación de recuperación. RC33 remoto pendiente.
+- Sintaxis JS/Python y build de 49 módulos, shaders GLES 2/2. Chromium local ya bloqueado en RC32 por política del entorno; no se certifica smoke local. Pruebas existentes conservadas de geometría, rutas, puertas, colisiones, IA, audio, guardados y finales.
+- Bloqueos de aceptación: partida continua de principio a fin, GPU física/FPS/Steam Deck, mando físico y mezcla audible. Arte procedural, dos jefes y cinco especies, español; no se certifican objetivos originales de duración, cantidad de criaturas, traducción ni nota de 9,5. No declarar GOLD todavía.
+
 # RC32 — verificación local
 - 199/199 pruebas Node (194 regresiones y 5 nuevas); sintaxis JS/Python y build de 48 módulos correctos. Shaders GLES 2/2 en Mesa llvmpipe.
 - Se conserva el multiconjunto exacto de triángulos y atributos (329.643 vértices estáticos); 20 cámaras y 20 proyecciones de luz comprobadas con prueba homogénea independiente. Caché invalidada por recogida y nuevo juego; capacidad dinámica creciente.
