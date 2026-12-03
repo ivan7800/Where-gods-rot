@@ -1,3 +1,9 @@
+## 0.1.0-rc.29 — Echoes of the Forgotten
+
+- Diez motivos musicales regionales, cinco voces, variaciones por realidad y peligro, silencios y transiciones suaves.
+- Ambientes regionales, pasos por superficie, reverberación estéreo, cinco sonidos propios de criaturas y avisos de ambos custodios. Máximo de 24 efectos transitorios simultáneos.
+- 182/182 pruebas locales, sintaxis y build de 45 módulos. Sin cambios en guardados ni campaña.
+
 ## 0.1.0-rc.28 — Living Nightmare
 
 - Cinco perfiles de marcha, búsqueda, emboscada y recuperación. Ataques direccionales con orientación bloqueada durante la preparación, esquiva lateral y animación progresiva.

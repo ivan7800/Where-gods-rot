@@ -1,3 +1,8 @@
+# RC29 — verificación local
+- 182/182 pruebas Node (177 regresiones y 5 nuevas); sintaxis JS y build de 45 módulos. Pruebas de zonas, motivos, acústica, eventos de jefes y grafo Web Audio simulado.
+- RC28: Quality y Browser correctos, publicación por rama correcta; el deploy duplicado falló al buscar el artefacto github-pages. RC29 pendiente de CI.
+- Audio sintetizado original, sin voces grabadas; no se ha validado la mezcla audible en un navegador físico. Se mantiene la configuración de volumen y el esquema de guardado.
+
 # RC28 — verificación local
 - 177/177 pruebas Node (170 regresiones y 7 nuevas): esquiva direccional, daño frontal, recuperación, poses, custodios, guardados, búsqueda y emboscada. Sintaxis JS/Python y build de 44 módulos correctos; shaders GLES 2/2 en Mesa llvmpipe.
 - RC27: Quality correcto, Browser cancelado, despliegue por rama correcto. RC28 amplía el límite del trabajo Browser a 20 minutos sin eliminar aserciones; CI pendiente. Chromium local bloqueado al acceder al servidor HTTP (ERR_BLOCKED_BY_ADMINISTRATOR); no se certifica el smoke local.

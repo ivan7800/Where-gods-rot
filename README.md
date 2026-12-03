@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.28 — Living Nightmare** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.29 — Echoes of the Forgotten** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC29 — Echoes of the Forgotten
+
+Diez motivos regionales originales sintetizados con Web Audio, variaciones por realidad y peligro, silencios, ambientes y efectos espaciales, reverberación interior y señales de los custodios. Sin recursos externos ni cambios de guardado.
 
 ## RC28 — Living Nightmare
 
