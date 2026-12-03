@@ -1,9 +1,12 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.18 — La frecuencia muerta** · Capítulos I–VII con 43 objetivos; campaña en desarrollo.
+**0.1.0-rc.19 — Los que nunca nacieron** · Capítulos I–VIII con 47 objetivos; campaña en desarrollo.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC19 — Los que nunca nacieron
+Al norte del pueblo, busca la placa y sintoniza 88.1 MHz tras completar el repetidor. En La Memoria aparece un umbral con colisión que se abre al escuchar al niño. Examina después el retrato y vuelve a la Vigilia. Si se agota la señal, regresa a la placa: los recuerdos recuperados se conservan. Se trata de una transformación localizada, no de todo el pueblo.
 
 ## RC18 — La frecuencia muerta
 Repetidor de Vall Negra: torre de antenas, sala de control, generador, secuencia de dos interacciones y eco de 107.9 MHz. Requiere completar Sant Bernat, leer la orden y conservar el multímetro. Un nuevo encuentro con El Oyente y pilas. La secuencia es ficticia, no un procedimiento eléctrico real.

@@ -1,3 +1,8 @@
+# RC19 — verificación local
+- 134/134 pruebas Node (129 regresiones y cinco nuevas); 103.528 triángulos estáticos, sintaxis JS correcta, shaders 2/2, build 35 módulos, 58 vistas GLES.
+- Prueba de desplazamiento real en simulación contra la barrera, recuperación por interferencia y restauración del puzle. Smoke Chromium ampliado, pendiente de CI. RC18: ambas ejecuciones 47072907799 y 47072905309 correctas.
+- Transformación localizada; no reconstrucción integral de Vall Negra, ni cinemáticas o voces grabadas. No se certifica rendimiento físico ni partida completa.
+
 # RC18 — verificación local
 - 129/129 pruebas Node (124 regresiones y cinco nuevas); 103.492 triángulos estáticos, límite revisado a 105.000. Sintaxis JS correcta, shaders 2/2, build 34 módulos.
 - Smoke Chromium ampliado para VII, pendiente de CI. Pruebas narrativas posicionan directamente al protagonista; no equivalen a una partida completa. RC17: Quality y Browser verdes; publicación de rama correcta (47069855873), tarea deploy de workflow propio falló por artefacto ausente (47069858030).

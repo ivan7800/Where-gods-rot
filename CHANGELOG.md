@@ -1,3 +1,7 @@
+# RC19 — Los que nunca nacieron
+- Capítulo VIII con cuatro objetivos, placa, niño y retrato, eco 88.1 MHz, umbral con colisión dinámica y guardado migrable.
+- 134/134 pruebas locales, 103.528 triángulos estáticos, dos shaders compilados, build 35 módulos.
+
 # RC18 — La frecuencia muerta
 - Capítulo VII con cuatro objetivos, repetidor, torre, sala de control, generador y eco 107.9 MHz; nuevo encuentro con El Oyente y pilas. Guardado migrable.
 - 129/129 pruebas locales, 103.492 triángulos, dos shaders compilados, build 34 módulos. Presupuesto revisado a 105.000 sin recortar hojarasca.
