@@ -1,3 +1,9 @@
+# RC27 — verificación local
+- 170/170 pruebas Node (167 regresiones y 3 nuevas), sintaxis JS/Python y build de 44 módulos correctos. Shaders GLES 2/2 en Mesa llvmpipe y 8 vistas del motor.
+- Geometría finita y presupuesto por actor, poses y guardianes activos/resueltos; 109.881 triángulos estáticos sin cambios. No hay medición de FPS en GPU física.
+- RC26: Quality correcto, Browser agotó timeout de captura, despliegue por rama correcto. RC27 amplía timeout de captura a 90 s, sin quitar aserciones; pendiente de CI.
+- Arte procedural de bajo poligonaje, no modelos esculpidos ni animación esquelética. No se añade nueva especie ni se cambia la campaña.
+
 # RC26 — verificación local
 - 167/167 pruebas Node; sintaxis JS/Python y build de 43 módulos correctos; 2/2 shaders GLES compilados y enlazados mediante Mesa llvmpipe.
 - 109.881 triángulos estáticos (329.643 vértices), bajo el presupuesto anterior de 110.000. Tres pruebas nuevas cubren familias de materiales, cubiertas y accesibilidad/guardado.

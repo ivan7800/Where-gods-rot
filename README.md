@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.26 — PS1 Premium World** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.27 — Creatures of the Hollow** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC27 — Creatures of the Hollow
+
+Daniel: costuras, facetas faciales y detalles de ropa. Cinco criaturas: siluetas y detalles propios; dos guardianes: raíces, caja torácica, iris y membranas. Geometría procedural original. Sin modificar ataques, hitboxes ni guardados.
 
 ## RC26 — PS1 Premium World
 

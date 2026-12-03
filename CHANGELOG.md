@@ -1,3 +1,9 @@
+## 0.1.0-rc.27 — Creatures of the Hollow
+
+- Daniel: costuras, facetas faciales, detalles de ropa; cinco diseños diferenciados con siluetas y materiales por faceta.
+- Madre: raíces, caja torácica y núcleo visible. Testigo: iris segmentado y membranas. Sin modificar ataques, hitboxes ni guardados.
+- 170/170 pruebas locales; 109.881 triángulos estáticos, 44 módulos, shaders GLES 2/2 y 8 renderizados. Capturas del smoke con timeout de 90 s; pendiente de CI.
+
 ## 0.1.0-rc.26 — PS1 Premium World
 
 - Mampostería irregular, humedad, pizarra, cristal envejecido, pavimentos, tablones, cerámica, tejidos, papel, chapa y corteza diferenciados.
