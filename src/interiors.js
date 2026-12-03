@@ -1,5 +1,6 @@
 // RC06: seven ground-floor interiors, authored in world coordinates. No portals.
 // Local offsets for furniture are relative to the centre of each building.
+import {mineRoomDefs,minePartitions,mineObstacles} from './mine.js';
 import {repeaterRoomDefs} from './repeater.js';
 import {monasteryRoomDefs} from './monastery.js';
 import {hospitalRoomDefs} from './sanatorium.js';
@@ -12,13 +13,14 @@ const defs=[
  ['bar','Bar del Pont',23,73,7.6,7.2,5.7,'bar',[['table',0,0,1.1,.95],['table',-2.45,-1.7,1.05,.9],['table',2.45,-1.7,1.05,.9],['counter',0,2.65,4.6,.72]], [1.4,1.25], 'Teléfono del bar','El contestador reproduce una voz infantil: «Dani, no es mamá. No abras la puerta».' ],
  ['rectory','Rectoría',-23,103,7,6,5.4,'rectory',[['desk',0,0,1.6,.8],['cabinet',-2.5,1.9,1.15,.62],['cabinet',2.5,1.9,1.15,.62]], [1.4,1.4], 'Diario del rector','El sacerdote escribió que los recuerdos no vuelven solos. Algo los transporta dentro de cuerpos prestados.'],
  ['masia-roure','Can Roure',32,162,10,9,5.2,'home',[['table',0,.1,1.7,1.1],['bed',-3,2.4,1.3,2],['cabinet',3.3,3.3,1.4,.7],['tv',3.4,-1.7,1.1,.65]],[2.0,2.6],'Carta de Mercè','Daniel: si vuelves, busca a tu hermano en Cal Freixe. No confíes en quien recuerde tu nombre pero no tu cara. Mercè, 17 de noviembre de 1979.'],
- ['masia-freixe','Cal Freixe',-32,183,9,8,4.6,'rectory',[['desk',0,.3,1.7,.8],['cabinet',-3,2,1.3,.7],['cabinet',3,2,1.3,.7]],[1.5,2.2],'Cuaderno de los ausentes','No son muertos. Son los que la montaña ha borrado. Cada casa conserva una voz. Frecuencia de retorno: 107.9 MHz.'],...hospitalRoomDefs,...monasteryRoomDefs,...repeaterRoomDefs
+ ['masia-freixe','Cal Freixe',-32,183,9,8,4.6,'rectory',[['desk',0,.3,1.7,.8],['cabinet',-3,2,1.3,.7],['cabinet',3,2,1.3,.7]],[1.5,2.2],'Cuaderno de los ausentes','No son muertos. Son los que la montaña ha borrado. Cada casa conserva una voz. Frecuencia de retorno: 107.9 MHz.'],...hospitalRoomDefs,...monasteryRoomDefs,...repeaterRoomDefs,...mineRoomDefs
 ];
 const wall=.20, opening=1.48;
 const heights={table:.76,bed:.57,cabinet:1.75,tv:1.22,pew:.88,altar:1.15,counter:1.04,shelf:1.82,desk:.78};
 export const rooms=defs.map(([id,label,x,z,w,d,h,kind,items,clue,labelClue,text])=>{
  const front=z-d/2,back=z+d/2,ceiling=kind==='church'?4.5:Math.min(2.85,h-.3),sideW=(w-opening)/2;
  const walls=[{x:x-(opening+sideW)/2,z:front+wall/2,w:sideW,d:wall},{x:x+(opening+sideW)/2,z:front+wall/2,w:sideW,d:wall},{x,z:back-wall/2,w,d:wall},{x:x-w/2+wall/2,z,w:wall,d:d-2*wall},{x:x+w/2-wall/2,z,w:wall,d:d-2*wall}];
+ if(kind==='mine')walls.push(...minePartitions);
  const furniture=items.map(([type,dx,dz,w,d])=>({type,x:x+dx,z:z+dz,w,d,h:heights[type]}));
  return {id,label,x,z,w,d,h,kind,front,back,ceiling,walls,furniture,door:{x,z:front-.055,w:opening,d:.11},clue:{id:`inside-${id}`,room:id,x:x+clue[0],z:z+clue[1],label:`${label} · ${labelClue}`,text}};
 });
@@ -27,18 +29,18 @@ export const roomFor=b=>rooms.find(r=>r.x===b.x&&r.z===b.z);
 const inRect=(x,z,b,r=0)=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r;
 export const roomAt=(x,z)=>rooms.find(b=>inRect(x,z,b,-.12));
 export const bikeInteriorBlocked=(x,z,r=.48)=>rooms.some(b=>inRect(x,z,b,r));
-export function roomBlocked(b,x,z,r=.29,doors=[]){return b.walls.some(p=>inRect(x,z,p,r))||b.furniture.some(p=>inRect(x,z,p,r))||inRect(x,z,doors.includes(b.id)?{...b.door,x:b.x+1.50}:b.door,r);}
+export function roomBlocked(b,x,z,r=.29,doors=[]){return (b.kind==='mine'&&mineObstacles.some(p=>inRect(x,z,p,r)))||b.walls.some(p=>inRect(x,z,p,r))||b.furniture.some(p=>inRect(x,z,p,r))||inRect(x,z,doors.includes(b.id)?{...b.door,x:b.x+1.50}:b.door,r);}
 export function nearDoor(s){if(s.mounted)return null;return rooms.filter(r=>Math.hypot(s.x-r.x,s.z-r.door.z)<1.55).sort((a,b)=>Math.hypot(s.x-a.x,s.z-a.door.z)-Math.hypot(s.x-b.x,s.z-b.door.z))[0]??null;}
 export function toggleDoor(s){const r=nearDoor(s);if(!r)return 'Acércate a una puerta.';if(s.doors.includes(r.id)){if(inRect(s.x,s.z,r.door,.38)||s.creatures?.some(a=>a.hp>0&&inRect(a.x,a.z,r.door,.34)))return 'Aparta el cuerpo del umbral.';s.doors=s.doors.filter(id=>id!==r.id);return `${r.label} · puerta cerrada.`;}if(inRect(s.x,s.z,{...r.door,x:r.x+1.50},.38)||s.creatures?.some(a=>a.hp>0&&inRect(a.x,a.z,{...r.door,x:r.x+1.50},.34)))return 'Aparta el cuerpo de la hoja.';s.doors=[...s.doors,r.id];return `${r.label} · puerta abierta.`;}
-export function shell(m,b,color,wallColor){const r=roomFor(b);if(!r){m.box(b.x,0,b.z,b.w,b.h,b.d,wallColor);return;}for(const p of r.walls)m.box(p.x,0,p.z,p.w,b.h,p.d,wallColor);m.box(r.x,2.23,r.front+.10,opening,b.h-2.23,.20,wallColor);m.box(r.x,r.ceiling,r.z,r.w-.25,.16,r.d-.25,color('534a3b',44));m.box(r.x,.001,r.z,r.w-.25,.069,r.d-.25,color(r.kind==='church'?'807a70':r.kind==='home'?'78624a':'77756b',r.kind==='home'?44:51));}
+export function shell(m,b,color,wallColor){const r=roomFor(b);if(!r){m.box(b.x,0,b.z,b.w,b.h,b.d,wallColor);return;}for(const p of r.walls)m.box(p.x,0,p.z,p.w,b.h,p.d,wallColor);m.box(r.x,2.23,r.front+.10,opening,b.h-2.23,.20,wallColor);m.box(r.x,r.ceiling,r.z,r.w-.25,.16,r.d-.25,color(r.kind==='mine'?'56524a':'534a3b',r.kind==='mine'?56:44));m.box(r.x,.001,r.z,r.w-.25,.069,r.d-.25,color(r.kind==='mine'?'716856':r.kind==='church'?'807a70':r.kind==='home'?'78624a':'77756b',r.kind==='mine'?1:r.kind==='home'?44:51));}
 export function dressInteriors(m,c){const wood=c('66513e',44),dark=c('332d26',44),iron=c('6e716c',43),cloth=c('888576',41),paper=c('d2c19b',41),glass=c('485c53',45);
  const box=(x,y,z,w,h,d,col)=>m.box(x,y,z,w,h,d,col);
  for(const r of rooms){const {x,z,w,d,ceiling,back,kind}=r;
   // Wall-mounted details and ceiling beams do not intrude into the walking aisle.
-  for(const a of [-1,1]){box(x+a*(w/2-.23),.10,z,.07,.17,d-.45,wood);box(x+a*(w/2-.24),1.02,z,.045,.065,d-.5,wood);}
-  for(let i=0;i<3;i++)box(x+(i-1)*w*.27,ceiling-.15,z,.14,.15,d-.42,wood);
+  if(kind!=='mine')for(const a of [-1,1]){box(x+a*(w/2-.23),.10,z,.07,.17,d-.45,wood);box(x+a*(w/2-.24),1.02,z,.045,.065,d-.5,wood);}
+  if(kind!=='mine')for(let i=0;i<3;i++)box(x+(i-1)*w*.27,ceiling-.15,z,.14,.15,d-.42,wood);
   box(x,ceiling-.28,z,.09,.28,.09,iron);box(x,ceiling-.36,z,.45,.12,.34,c(kind==='church'?'b3a078':'a79d76',9));
-  for(const a of [-1,1]){const xx=x+a*w*.27;box(xx,1.35,back-.28,.85,.66,.07,wood);box(xx,1.42,back-.33,.70,.51,.025,c('777966',41));box(xx-.13,1.47,back-.35,.20,.32,.018,c('3f4138',50));box(xx+.14,1.48,back-.35,.18,.28,.018,c('98816b',50));}
+  if(kind!=='mine')for(const a of [-1,1]){const xx=x+a*w*.27;box(xx,1.35,back-.28,.85,.66,.07,wood);box(xx,1.42,back-.33,.70,.51,.025,c('777966',41));box(xx-.13,1.47,back-.35,.20,.32,.018,c('3f4138',50));box(xx+.14,1.48,back-.35,.18,.28,.018,c('98816b',50));}
   for(const f of r.furniture){const {x,z,w,d,type}=f;
    if(['table','desk','pew'].includes(type)){const h=type==='pew'?.47:.74;for(const a of [-1,1])for(const b of [-1,1])box(x+a*(w/2-.10),.045,z+b*(d/2-.09),.11,h-.04,.11,wood);box(x,h,z,w,.085,d,wood);if(type==='pew')box(x,h+.08,z+d/2-.075,w,.32,.11,dark);else{box(x-.18,h+.09,z,.32,.035,.23,paper);box(x+.28,h+.09,z-.12,.13,.11,.13,iron);}}
    else if(type==='bed'){box(x,.05,z,w,.28,d,wood);box(x,.33,z,w-.08,.22,d-.10,cloth);box(x,.56,z+d*.33,w*.72,.10,.35,c('afa797',41));box(x,.54,z-d*.16,w-.10,.045,d*.58,c('716c5b',41));box(x,.28,z+d*.46,w,.62,.10,wood);}

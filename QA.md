@@ -1,3 +1,9 @@
+# RC20 — verificación local
+- 139/139 pruebas Node; sintaxis JS correcta; 105.193 triángulos estáticos, presupuesto 110.000; shaders GLES 2/2; build 36 módulos; 61 vistas GLES.
+- Pruebas de rutas, colisión de maquinaria, orden del puzle, retorno de radio y migración de guardado rev. 17. Smoke Chromium ampliado para IX, pendiente de CI.
+- RC19: ejecuciones 47075929659 y 47075928832 correctas.
+- Galería cubierta horizontal; sin niveles superpuestos ni descenso vertical. Reutiliza El Oyente. No certifica FPS, partida completa ni acabado artístico.
+
 # RC19 — verificación local
 - 134/134 pruebas Node (129 regresiones y cinco nuevas); 103.528 triángulos estáticos, sintaxis JS correcta, shaders 2/2, build 35 módulos, 58 vistas GLES.
 - Prueba de desplazamiento real en simulación contra la barrera, recuperación por interferencia y restauración del puzle. Smoke Chromium ampliado, pendiente de CI. RC18: ambas ejecuciones 47072907799 y 47072905309 correctas.

@@ -21,6 +21,7 @@ export const encounters=[
  {id:'hospital-listener',type:'listener',route:[[58,163],[60,172],[65,177],[60,172]],yaw:0},
  {id:'listener-ritual',type:'listener',route:[[-66,108],[-67,119],[-61,126],[-67,119]],yaw:0},
  {id:'repeater-listener',type:'listener',route:[[7,178],[13,180],[17,182],[13,180]],yaw:0},
+ {id:'mine-listener',type:'listener',route:[[-57,17],[-57,24],[-57,30],[-57,24]],yaw:0,room:'mine'},
  {id:'monastery-sacristan',type:'sacristan',route:[[-15,122],[-20,123],[-26,123],[-29,127],[-26,123],[-20,123]],yaw:Math.PI},
 ];
 export const creatureDefaults=()=>encounters.map(d=>({id:d.id,type:d.type,hp:species[d.type].hp,x:d.route[0][0],z:d.route[0][1],yaw:d.yaw,mode:'patrol',node:1,memory:0,target:null,timer:0,phase:0,speed:0,replan:0,path:[]}));

@@ -1,3 +1,9 @@
+# RC20 — El descenso
+- Mina 17, ramal suroeste, galerías cubiertas, soportes y obstáculos sólidos, nuevo encuentro y dos recursos.
+- Capítulo IX con cuatro objetivos, secuencia freno/cabrestante, radio 96.3 MHz y migración de guardado rev. 17.
+- Presupuesto estático revisado a 110.000 triángulos; no es una medición de FPS.
+- Descenso vertical y especie exclusiva pendientes.
+
 # RC19 — Los que nunca nacieron
 - Capítulo VIII con cuatro objetivos, placa, niño y retrato, eco 88.1 MHz, umbral con colisión dinámica y guardado migrable.
 - 134/134 pruebas locales, 103.528 triángulos estáticos, dos shaders compilados, build 35 módulos.

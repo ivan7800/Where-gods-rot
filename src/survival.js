@@ -31,6 +31,8 @@ export const pickups=Object.freeze([
 {id:'lake-medkit',type:'medkit',x:45,z:96},
 {id:'monastery-battery',type:'battery',x:-20,z:132.7,room:'monastery-library'},
 {id:'repeater-battery',type:'battery',x:18.3,z:190.4,room:'repeater-control'},
+{id:'mine-battery',type:'battery',x:-64,z:12,room:'mine'},
+{id:'mine-medkit',type:'medkit',x:-58,z:28,room:'mine'},
 {id:'monastery-water',type:'water',x:-36,z:136,room:'monastery-chapel'}
 ]);
 export const safeSites=Object.freeze([{id:'start',name:'Arcén de llegada',x:0,z:0},{id:'vilar',name:'Casa de los Vilar',x:-8.5,z:54,room:'house-a'},{id:'station',name:'Gasolinera',x:33.9,z:31.3,room:'station'},{id:'roure',name:'Can Roure',x:30,z:160,room:'masia-roure'},{id:'hospital-refuge',name:'Sanatorio · admisión',x:50,z:167,room:'hospital-a'}]);
