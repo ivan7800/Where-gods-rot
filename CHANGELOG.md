@@ -1,3 +1,9 @@
+## 0.1.0-rc.40 — Final Quality Assurance
+
+- CSP de origen propio sin conexiones externas; recuperación del control por teclado si Gamepad API no está disponible o está bloqueada.
+- Límite de 65.536 caracteres para los guardados antes del análisis JSON; revisión 23 conservada.
+- 238/238 pruebas locales, 187 restauraciones de integración, cuatro finales, 58 módulos y dos shaders GLES. RC39 superó Quality, Browser y Pages. RC40 pendiente de CI.
+
 ## 0.1.0-rc.39 — International Edition
 
 - Selector Español/English persistente, sin modificar claves de guardado, objetivos ni progresión. Catálogo de 653 entradas, 69 objetivos, 82 documentos, 12 señales, introducción, cierres de capítulos y cuatro finales; interfaz y mensajes de interacción.

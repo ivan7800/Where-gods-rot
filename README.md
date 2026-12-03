@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.39 — International Edition** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.40 — Final Quality Assurance** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC40 — Final Quality Assurance
+
+La política CSP limita scripts y estilos al origen propio, sin conexiones externas. Lectura de mando tolerante a API bloqueada; límite de 65.536 caracteres para guardados. Sin cambios de revisión de guardado, campaña ni gráficos. RC39 superó Quality, Browser y Pages. Consulta `docs/ACCEPTANCE.md` antes de declarar GOLD.
 
 ## RC39 — International Edition
 

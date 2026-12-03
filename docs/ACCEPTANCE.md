@@ -44,3 +44,8 @@ RC37 superó Quality, Browser y Pages (run 47192205271 y 47192202782). Dieciséi
 
 ## Actualización RC39
 Catálogo de 653 entradas en inglés, selector independiente y cobertura automatizada de los 69 objetivos, 82 documentos, 12 señales, escenas de capítulo, cuatro finales y equipo. 235 pruebas locales; faltan CI de RC39, recorrido completo en ambos idiomas, revisión de cadenas residuales y maquetación, partida continua, hardware físico y evaluación artística. No equivale a GOLD.
+
+## Actualización RC40 — decisión de aceptación
+RC39 (commit 41fef16b35fd811fe20b5b964c01f6b0defac418): Quality, Browser y Pages superados (47200465068 y 47200461694). RC38 también superó ambas ejecuciones. RC40: 238 pruebas locales, 187 restauraciones y cuatro finales en integración por coordenadas, shaders 2/2, 58 módulos. CSP, límite de guardados y tolerancia a Gamepad API bloqueada. CI RC40 pendiente. Alcance cuantitativo: 14 capítulos, 69 objetivos, cuatro finales, 16 especies, cinco jefes, diez zonas sonoras, 82 indicios, 45 suministros, siete refugios y selector de dos idiomas. No se certifica cobertura lingüística absoluta.
+
+**Decisión: candidata de aceptación técnica, no GOLD.** Pendientes: partida continua con medición de duración y dificultad; GPU física y Steam Deck; mando real; mezcla audible; revisión lingüística y artística; derechos de reutilización antes de comercialización. El objetivo 9,5/10 no se deduce de pruebas unitarias.

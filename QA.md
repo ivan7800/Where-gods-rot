@@ -1,3 +1,9 @@
+# RC40 — verificación local
+- 238/238 pruebas Node (235 regresiones y tres nuevas); 187 restauraciones y cuatro finales mediante integración por coordenadas. Sintaxis JS/Python y build de 58 módulos correctos. Shaders GLES 2/2 Mesa llvmpipe.
+- RC39 y RC38: Quality, Browser y Pages superados. RC40: prueba remota ampliada para CSP y Gamepad API denegada; pendiente.
+- CSP meta restringe scripts/estilos a mismo origen, sin conexiones externas; no equivale a auditoría de seguridad exhaustiva ni a cabeceras HTTP de servidor. Límite de guardados 65.536 caracteres; no se cambia revisión 23.
+- Sin partida continua, validación de traducción íntegra, rendimiento físico ni evaluación humana de audio/arte. Derechos del código reutilizado pendientes de confirmar si se comercializa. No GOLD.
+
 # RC39 — verificación local
 - 235/235 pruebas Node (229 regresiones y seis nuevas): cobertura exacta de objetivos, documentos, frecuencias, radio, escenas, finales y equipo; traducciones dinámicas, conmutación estática simulada y guardados invariantes. Catálogo de 653 entradas.
 - Build de 58 módulos, sintaxis JS/Python y shaders GLES 2/2. Chromium local bloqueado antes de navegar (ERR_BLOCKED_BY_ADMINISTRATOR). El smoke remoto añade selector, persistencia, introducción inglesa e inventario, cambio desde pausa y conservación del guardado; pendiente de CI.

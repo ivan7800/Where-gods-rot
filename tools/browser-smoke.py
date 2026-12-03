@@ -18,6 +18,12 @@ with sync_playwright() as p:
     stats=page.evaluate('window.__wgr.renderStats')
     assert 0 < stats['visible'] < stats['total'] and stats['chunks'] > 1
     assert stats['actorCapacity'] >= stats['actor'] * 10
+    # RC40: a blocked Gamepad API must not freeze the frame loop; CSP must reject inline code.
+    page.evaluate("""() => {window.cspProbe=0;const script=document.createElement('script');script.textContent='window.cspProbe=1';document.head.append(script);Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>{throw new DOMException('Denied','SecurityError')}});window.frameProbe=0;requestAnimationFrame(()=>requestAnimationFrame(()=>window.frameProbe=1));}""")
+    page.wait_for_function('window.frameProbe === 1')
+    assert page.evaluate('window.cspProbe') == 0
+    assert page.evaluate('window.__wgr.mode') == 'menu'
+    page.evaluate('delete navigator.getGamepads')
     # RC39: locale selection, persistence, real English intro, then restore Spanish for regression.
     page.select_option('#language','en')
     assert page.locator('#start').inner_text() == 'New game'
