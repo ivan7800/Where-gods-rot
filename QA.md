@@ -2,7 +2,7 @@
 - 216/216 pruebas Node (210 anteriores, tres ampliadas para diez especies, seis nuevas); sintaxis JS/Python y build de 51 módulos correctos. Dos shaders GLES compilados y enlazados.
 - Cuatro renderizados reales Mesa, 109.881 triángulos estáticos sin cambios. Ajuste visual de brillo y placas tras revisión.
 - Rutas cerradas y transitables, nodos alejados de indicios, suministros, refugios y patrullas existentes. La IA sigue usando navegación local y colisiones circulares. No se ha medido dificultad de una partida real.
-- RC35: Pages correcto, Quality and GitHub Pages aún en ejecución en la comprobación inicial. RC36 pendiente de CI. Sin nueva prueba local de navegador ni validación física.
+- RC35: Pages y Quality correctos; Browser falló en la línea 470 al devolver el método nativo Storage.prototype.setItem desde page.evaluate (Illegal invocation). RC36 restaura el método dentro de una función sin valor de retorno; smoke pendiente de CI. Sin nueva prueba local de navegador ni validación física.
 - Diez de 16 especies, dos de cinco jefes. No se certifica GOLD.
 
 # RC35 — verificación local

@@ -467,7 +467,7 @@ with sync_playwright() as p:
     page.click('#save')
     assert 'no disponible' in page.locator('#saveStatus').inner_text()
     page.click('#exit')
-    page.evaluate('Storage.prototype.setItem=window.originalSetItem')
+    page.evaluate('() => {Storage.prototype.setItem=window.originalSetItem; delete window.originalSetItem;}')
     assert page.evaluate("""async () => {const {SAVE_KEY}=await import('./src/game.js');return [localStorage.getItem(SAVE_KEY),localStorage.getItem(SAVE_KEY+'.refuge')];}""")==slots
     page.click('#resume')
     assert page.locator('#endingTitle').inner_text() == 'La despedida'
