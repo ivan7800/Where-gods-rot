@@ -1,15 +1,18 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.15 — Los pacientes de nadie** · Capítulos I–IV con 29 objetivos; campaña en desarrollo.
+**0.1.0-rc.16 — Bajo el agua negra** · Capítulos I–V con 34 objetivos; campaña en desarrollo.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
 
+## RC16 — Bajo el agua negra
+Embalse al este de Vall Negra, orilla y pasarela de madera, agua no transitable, dos compuertas secuenciales, una campana sumergida, El Hundido (encuentro de orilla), dos recursos y cinco objetivos. La radio requiere completar el sanatorio, leer los cuatro indicios y activar ambas compuertas; 103.1 MHz revela La Carne. No hay natación, inmersión, simulación hidráulica ni interiores inundados.
+
 ## RC15 — Los pacientes de nadie
-Dos pabellones del sanatorio de Santa Llúcia conectados por carretera, mobiliario clínico, un encuentro adicional con El Oyente, dos recursos y refugio. El registro del paciente 17 identifica la cinta; tras los capítulos I–III y tres indicios, la señal de 96.3 MHz permite concluir el capítulo IV. La siguiente región será el pantano. No incluye sótanos ni especie nueva.
+Dos pabellones del sanatorio de Santa Llúcia conectados por carretera, mobiliario clínico, un encuentro adicional con El Oyente, dos recursos y refugio. El registro del paciente 17 identifica la cinta; tras los capítulos I–III y tres indicios, la señal de 96.3 MHz permite concluir el capítulo IV. La siguiente región es el pantano. No incluye sótanos ni especie nueva.
 
 ### Publicación web
-[GitHub Pages](https://ivan7800.github.io/Where-gods-rot/). Si aparece 404, habilitar en [Settings → Pages](https://github.com/ivan7800/Where-gods-rot/settings/pages) la fuente **GitHub Actions**. La ejecución RC14 47060621741 superó quality y browser, pero configure-pages falló porque no encontró un sitio Pages configurado. No se debe omitir el control de calidad para publicar.
+[GitHub Pages](https://ivan7800.github.io/Where-gods-rot/). Si aparece 404, habilitar en [Settings → Pages](https://github.com/ivan7800/Where-gods-rot/settings/pages) la fuente **GitHub Actions**. La ejecución RC14 47060621741 superó quality y browser, pero configure-pages falló porque no encontró un sitio Pages configurado. RC15: ejecución 47062272101 completó quality, browser y deploy. No se debe omitir el control de calidad para publicar.
 
 ## Ejecutar
 Windows: descomprime el ZIP, abre `START-WINDOWS.bat` y visita http://127.0.0.1:8080. Requiere Python 3 y un navegador compatible con WebGL2. Linux: `sh start-linux.sh`. También `npm run serve` si Python está disponible. No abrir index.html mediante file:// (módulos ES).

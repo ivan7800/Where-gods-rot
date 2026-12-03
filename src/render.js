@@ -26,6 +26,7 @@ if(mat==45)c*=.6+.32*noise(pix*3.);
 if(mat==51){vec2 b=pix*vec2(2.4,3.8);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b+vec2((detail-.5)*.11,(patina-.5)*.09));float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float slab=hash(floor(b));c=mix(c*.43,c*(.78+.36*slab+.18*detail),smoothstep(.06,.12,e));c=mix(c,c*vec3(.69,.82,.59),smoothstep(.55,.82,noise(pix*1.7))*.55);}
 if(mat==52){c=tint*(.48+.38*patina+.19*detail+.13*grain);c=mix(c,c*vec3(.75,.49,.43),smoothstep(.55,.82,noise(pix*8.))*.65);}
 if(mat==53){float fibers=noise(vec2(pix.x*21.,pix.y*2.));c=tint*(.30+.55*fibers+.25*detail+.14*grain);}
+if(mat==55){float wave=sin(pix.x*2.7+sin(pix.y*1.3)*2.1)*.5+.5;c=tint*(.63+.32*wave+.15*grain);}
 if(mat==54){c=tint*(.62+.30*patina+.14*detail+.10*grain);}
 if(mat==50)c=tint; // Character detail is baked in model-space geometry colours.
 // Local interior lighting; exterior moon and lamps are reduced under the roof.

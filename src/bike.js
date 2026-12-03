@@ -1,3 +1,4 @@
+import {onPier} from './lake.js';
 import {creatureBodyBlocked} from './creatures.js';
 import {bikeInteriorBlocked,roomAt} from './interiors.js';
 // RC04: original arcade motorcycle integration, inherited drivetrain and grip.
@@ -7,7 +8,7 @@ import {blocked,height,surfaceAt} from './world.js';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const axis=v=>Number.isFinite(v)?clamp(v,-1,1):0;
 export const bikeDefaults=()=>({bike:{x:-2,z:2,yaw:0},mounted:false,speed:0,throttle:0,fuel:1,rpm:900,lean:0,pitch:0,wheelPhase:0,...drivetrainDefaults(),...suspensionDefaults()});
-export function bikeBlocked(x,z,yaw){return [-.74,0,.74].some(d=>(bikeInteriorBlocked(x+Math.sin(yaw)*d,z+Math.cos(yaw)*d,.48)||blocked(x+Math.sin(yaw)*d,z+Math.cos(yaw)*d,.48)));}
+export function bikeBlocked(x,z,yaw){return [-.74,0,.74].some(d=>(onPier(x+Math.sin(yaw)*d,z+Math.cos(yaw)*d,-.48)||bikeInteriorBlocked(x+Math.sin(yaw)*d,z+Math.cos(yaw)*d,.48)||blocked(x+Math.sin(yaw)*d,z+Math.cos(yaw)*d,.48)));}
 export const nearBike=s=>Math.hypot(s.x-s.bike.x,s.z-s.bike.z)<2.15;
 export function toggleBike(s){if(s.mounted){if(Math.abs(s.speed)>.35)return 'Detén la motocicleta antes de bajar.';for(const [side,back] of [[1,0],[-1,0],[1,-.7],[-1,-.7],[0,-1.7]]){const x=s.x+Math.cos(s.yaw)*side*1.15+Math.sin(s.yaw)*back,z=s.z-Math.sin(s.yaw)*side*1.15+Math.cos(s.yaw)*back;if(!roomAt(x,z)&&!blocked(x,z,.29,s.doors)&&!s.creatures?.some(a=>a.hp>0&&Math.hypot(x-a.x,z-a.z)<.65)){s.mounted=false;s.x=x;s.z=z;s.speed=0;s.walkForward=s.walkSide=s.walkSpeed=0;s.lean=0;return 'Motocicleta aparcada.';}}return 'No hay espacio para bajar.';}
  if(roomAt(s.x,s.z))return 'Sal del edificio antes de montar.';if(!nearBike(s))return 'Acércate a la motocicleta.';if(bikeBlocked(s.bike.x,s.bike.z,s.bike.yaw))return 'No hay espacio para montar.';Object.assign(s,{x:s.bike.x,z:s.bike.z,yaw:s.bike.yaw,mounted:true,speed:0,walkForward:0,walkSide:0,walkSpeed:0,cameraDistance:undefined});return 'Motocicleta en marcha.';}

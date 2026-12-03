@@ -6,6 +6,7 @@ export const species=Object.freeze({
  forgotten:{name:'Desrecordado',hp:75,radius:.30,vision:13,hearing:8,walk:.65,run:2.05,damage:16,reach:1.15,windup:.8,memory:5},
  rooted:{name:'Enraizado',hp:105,radius:.32,vision:7,hearing:17,walk:.48,run:2.8,damage:22,reach:1.4,windup:1.05,memory:8},
  listener:{name:'El Oyente',hp:90,radius:.30,vision:0,hearing:23,walk:.60,run:2.60,damage:19,reach:1.2,windup:1.1,memory:10},
+ drowned:{name:'El Hundido',hp:115,radius:.34,vision:9,hearing:19,walk:.54,run:2.9,damage:24,reach:1.45,windup:1.2,memory:9},
  sacristan:{name:'Sacristán',hp:145,radius:.31,vision:17,hearing:11,walk:.88,run:2.35,damage:28,reach:1.35,windup:1.25,memory:12}
 });
 export const encounters=[
@@ -16,6 +17,7 @@ export const encounters=[
  {id:'sacristan-church',type:'sacristan',route:[[-10,76],[-10,78],[-10,76]],yaw:Math.PI},
  {id:'forgotten-roure',type:'forgotten',route:[[18,154],[22,155],[26,155]],yaw:Math.PI/2},
  {id:'rooted-freixe',type:'rooted',route:[[-12,169],[-20,172.6],[-25,174.7]],yaw:-Math.PI/2},
+ {id:'lake-drowned',type:'drowned',route:[[45,78],[45,88],[45,94],[45,88]],yaw:0},
  {id:'hospital-listener',type:'listener',route:[[58,163],[60,172],[65,177],[60,172]],yaw:0},
  {id:'listener-ritual',type:'listener',route:[[-66,108],[-67,119],[-61,126],[-67,119]],yaw:0}
 ];

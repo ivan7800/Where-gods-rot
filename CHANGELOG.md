@@ -1,3 +1,8 @@
+# RC16 — Bajo el agua negra
+- Capítulo V, cinco objetivos, embalse y embarcadero, dos compuertas secuenciales, nuevo eco 103.1 MHz, El Hundido y dos recursos.
+- Agua con colisión; pasarela solo a pie; mapa y pasos sobre tablones, guardado y migración RC15.
+- 119/119 pruebas Node locales, 99.320 triángulos, dos shaders compilados y build de 32 módulos. Smoke Chromium ampliado, pendiente de CI.
+
 # RC15 — Los pacientes de nadie
 - Capítulo IV, cinco objetivos, dos pabellones explorables, ruta, registro y cinta clínica, eco 96.3 MHz, un Oyente, dos recursos y refugio.
 - Migración RC14 y guardado de progreso, mapa y textos de interfaz actualizados; presupuesto estático 99.828 triángulos.

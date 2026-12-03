@@ -1,3 +1,9 @@
+# RC16 — verificación local
+- 119/119 pruebas Node, incluidas 114 regresiones y cinco nuevas de agua, compuertas, progresión, guardados y datos inválidos.
+- 99.320 triángulos estáticos, sintaxis JS correcta, shaders GLES 2/2 y build estático 32 módulos. 48 vistas GLES (44 anteriores y cuatro del nuevo sector) generadas.
+- Se amplió la prueba Playwright del capítulo V con guardado de prueba; pendiente de CI. No constituye una partida completa. No se certifica natación, simulación hidráulica, rendimiento físico o acabado artístico definitivo.
+- RC15 superó Quality, Browser y Deploy en GitHub (47062272101).
+
 # RC15 — verificación local
 - 114/114 pruebas Node (incluidas las regresiones de RC14 y cinco nuevas de sanatorio).
 - 99.828 triángulos estáticos. Reducción de caras en follaje y hojarasca; pabellones con fachadas industriales. No se certifica rendimiento físico ni calidad artística.
