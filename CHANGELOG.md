@@ -1,3 +1,9 @@
+## 0.1.0-rc.28 — Living Nightmare
+
+- Cinco perfiles de marcha, búsqueda, emboscada y recuperación. Ataques direccionales con orientación bloqueada durante la preparación, esquiva lateral y animación progresiva.
+- Búsqueda acotada alrededor del último indicio, pausas de emboscada para Enraizado y Hundido; deformación animada de ambos custodios sin modificar sus zonas de daño.
+- 177/177 pruebas locales, sintaxis y build de 44 módulos, shaders GLES 2/2. Sin cambios en guardados, especies ni campaña.
+
 ## 0.1.0-rc.27 — Creatures of the Hollow
 
 - Daniel: costuras, facetas faciales, detalles de ropa; cinco diseños diferenciados con siluetas y materiales por faceta.

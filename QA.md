@@ -1,3 +1,8 @@
+# RC28 — verificación local
+- 177/177 pruebas Node (170 regresiones y 7 nuevas): esquiva direccional, daño frontal, recuperación, poses, custodios, guardados, búsqueda y emboscada. Sintaxis JS/Python y build de 44 módulos correctos; shaders GLES 2/2 en Mesa llvmpipe.
+- RC27: Quality correcto, Browser cancelado, despliegue por rama correcto. RC28 amplía el límite del trabajo Browser a 20 minutos sin eliminar aserciones; CI pendiente. Chromium local bloqueado al acceder al servidor HTTP (ERR_BLOCKED_BY_ADMINISTRATOR); no se certifica el smoke local.
+- Las cinco especies y dos jefes se conservan; animación procedural y navegación local, no animación esquelética ni nuevos enemigos. No se certifican FPS ni equilibrio en una partida íntegra.
+
 # RC27 — verificación local
 - 170/170 pruebas Node (167 regresiones y 3 nuevas), sintaxis JS/Python y build de 44 módulos correctos. Shaders GLES 2/2 en Mesa llvmpipe y 8 vistas del motor.
 - Geometría finita y presupuesto por actor, poses y guardianes activos/resueltos; 109.881 triángulos estáticos sin cambios. No hay medición de FPS en GPU física.

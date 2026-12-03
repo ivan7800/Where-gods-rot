@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newGame,serialize,restore} from '../src/game.js';
+import {species,tactics,attackPose,tickCreatures,encounters} from '../src/creatures.js';
+import {Mesh,color} from '../src/mesh.js';
+import {dressCreatures} from '../src/creature-art.js';
+import {dressMother} from '../src/mother.js';
+import {dressWitness} from '../src/primordial.js';
+const sim=type=>{const s=newGame(),a=s.creatures.find(v=>v.type===type);Object.assign(a,{x:0,z:30,yaw:0,mode:'attack',timer:.01});s.creatures=[a];Object.assign(s,{x:0,z:31,yaw:0});return {s,a};};
+test('locked attacks can be sidestepped even inside range',()=>{for(const type of Object.keys(species)){const {s,a}=sim(type);s.x=1;s.z=30;tickCreatures(s,.05);assert.equal(s.health,100,type);assert.equal(a.timer,tactics[type].recover);}});
+test('frontal attacks still hit and each species has distinct recovery',()=>{const times=new Set();for(const type of Object.keys(species)){const {s,a}=sim(type);tickCreatures(s,.05);assert.equal(s.health,100-species[type].damage,type);times.add(a.timer);}assert.equal(times.size,5);});
+test('windup and recovery animate continuously for all species',()=>{for(const type of Object.keys(species)){const {s,a}=sim(type),frames=[];for(const fraction of [1,.5,0]){a.timer=species[type].windup*fraction;const m=new Mesh();dressCreatures(m,s,Mesh,color);assert.ok(m.a.every(Number.isFinite));frames.push(m.a);}assert.notDeepEqual(frames[0],frames[1]);assert.notDeepEqual(frames[1],frames[2]);a.mode='recover';a.timer=tactics[type].recover/2;assert.equal(attackPose(a),.25);}});
+test('guardian warning poses progress independently of fixed damage zones',()=>{for(const [key,x,z,draw] of [['mother',-62,156,dressMother],['witness',-61,182,dressWitness]]){const s=newGame();Object.assign(s,{x,z:z-4});Object.assign(s[key],{started:true,mode:'warn',timer:1,target:{x,z:z-3}});const a=new Mesh();draw(a,s,color);s[key].timer=.1;const b=new Mesh();draw(b,s,color);assert.ok(b.a.every(Number.isFinite));assert.equal(a.a.length,b.a.length);assert.notDeepEqual(a.a,b.a);}});
+test('new transient tactics require no save migration',()=>{const s=newGame();const r=restore(serialize(s));assert.ok(r);assert.deepEqual(r.creatures,s.creatures);});
+test('listener sweeps around last known position; rooted scans without wandering',()=>{for(const type of ['listener','rooted']){const {s,a}=sim(type);Object.assign(a,{mode:'search',timer:0,memory:species[type].memory,target:[0,30]});s.z=100;for(let i=0;i<60;i++)tickCreatures(s,.05);assert.equal(a.mode,'search');assert.deepEqual(a.target,[0,30]);assert.equal(a.searching,true);if(type==='listener')assert.ok(Math.hypot(a.x,a.z-30)>.5);else assert.deepEqual([a.x,a.z],[0,30]);}});
+test('ambush pauses at authored patrol nodes but responds to fresh noise',()=>{for(const type of ['rooted','drowned']){const {s,a}=sim(type),def=encounters.find(e=>e.id===a.id);Object.assign(a,{mode:'patrol',timer:0,x:def.route[1][0],z:def.route[1][1],node:1});Object.assign(s,{x:a.x+3,z:a.z,walkSpeed:0,crouched:true,torch:false});a.yaw=-Math.PI/2;tickCreatures(s,.05);assert.equal(a.mode,'patrol');assert.equal(a.timer,tactics[type].ambush);s.walkSpeed=4;tickCreatures(s,.05);assert.equal(a.mode,'chase');}});

@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.27 — Creatures of the Hollow** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.28 — Living Nightmare** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC28 — Living Nightmare
+
+Ataques direccionales con preparación y recuperación animadas, ritmos de búsqueda y marcha por especie, deformación visual de los custodios. Sin cambios de guardado.
 
 ## RC27 — Creatures of the Hollow
 
