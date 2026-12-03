@@ -1,0 +1,25 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+PSX Premium : compile + link OK
+Flashlight depth : compile + link OK
+Static vertices: 275886
+plaza render OK
+queviures render OK
+bar-del-pont render OK
+cementerio render OK
+ayuntamiento render OK
+rectoria render OK
+carretera render OK
+gasolinera render OK
+bosque-viejo render OK
+oratorio render OK
+mirador render OK
+motocicleta render OK
+moto-detalle render OK
+vall-negra render OK
+iglesia render OK
+Torch on/off changes pixels
+Shadow depth pass changes pixels versus empty map
+daniel-frontal render OK
+daniel-carrera render OK
+daniel-investigacion render OK

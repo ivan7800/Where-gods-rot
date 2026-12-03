@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Render actual game geometry and shader passes via Mesa GLES; not a browser screenshot. Requires Pillow."""
+import runpy, sys, tempfile
+from pathlib import Path
+from PIL import Image, ImageChops
+from array import array
+ns=runpy.run_path(str(Path(__file__).with_name('check-shaders.py')))
+gl=lambda n,r,*a:ns['bind'](None,'gl'+n,r,*a)
+C=ns['C']; I=ns['I']; U=ns['U']; P=ns['P']; B=ns['B']; F=C.c_float; Z=C.c_ssize_t; Bool=C.c_ubyte
+root=ns['root']; out=Path(sys.argv[1] if len(sys.argv)>1 else root/'previews');out.mkdir(parents=True,exist_ok=True)
+import subprocess,json
+with tempfile.TemporaryDirectory() as tmp:
+ code="""import fs from 'node:fs'; import {createWorldMesh,sceneActorMesh,doorMesh} from './src/mesh.js'; import {newGame} from './src/game.js'; import {frameData,look,multiply,projection} from './src/render.js'; import {lamps,profiles} from './src/art.js';const dir=process.argv[1];const write=(name,data)=>fs.writeFileSync(dir+'/'+name,Buffer.from(new Float32Array(data).buffer));write('world',createWorldMesh().a);const views=[{name:"forest-tablet",x:-49,z:96,yaw:0,first:true},{name:"forest-altar",x:-61,z:131.5,yaw:0,first:true,ritual:3},{name:"forest-memory",x:-61,z:131.5,yaw:0,first:true,ritual:3,realm:1},{name:"listener",x:-66,z:104.5,yaw:0,first:true},{name:"can-roure",x:32,z:151,yaw:0,first:true},{name:"cal-freixe",x:-32,z:173,yaw:0,first:true},{name:"cal-freixe-interior",x:-32,z:180.1,yaw:0,first:true,doors:["masia-freixe"]},{name:"memoria-masia",x:-30.5,z:184.0,yaw:0,first:true,doors:["masia-freixe"],realm:1},{name:"vigilia-bosque",x:-39,z:38,yaw:0,first:true,realm:0},{name:"memoria-bosque",x:-39,z:38,yaw:0,first:true,realm:1},{name:"carne-iglesia",x:-10,z:83,yaw:0,first:true,realm:2,doors:["church"]},{name:"daniel-palanca",x:0,z:9,yaw:0,first:false,close:true,weapon:"bar",cooldown:.35},{name:"daniel-revolver",x:0,z:9,yaw:0,first:false,close:true,weapon:"revolver",cooldown:.35},{name:"daniel-sigilo",x:0,z:9,yaw:0,first:false,close:true,crouched:true},{name:"desrecordado",x:0,z:42,yaw:0,first:true},{name:"enraizado",x:-26,z:31,yaw:-.927,first:true},{name:"sacristan",x:-10,z:72,yaw:0,first:true},{name:'pilas-carretera',x:1.1,z:2.8,yaw:0,first:true,pickup:true},{name:'casa-vilar',x:-8.5,z:49.1,yaw:-.15,first:true,doors:['house-a']},{name:'casa-maestra',x:10,z:52.6,yaw:0,first:true,doors:['house-b']},{name:'iglesia-interior',x:-10,z:81.8,yaw:0,first:true,doors:['church']},{name:'gasolinera-interior',x:32,z:30.3,yaw:.5,first:true,doors:['station']},{name:'queviures-interior',x:23,z:50.4,yaw:0,first:true,doors:['shop']},{name:'bar-interior',x:23,z:70.3,yaw:0,first:true,doors:['bar']},{name:'rectoria-interior',x:-23,z:100.8,yaw:0,first:true,doors:['rectory']},{name:'puerta-abierta',x:23,z:47.9,yaw:0,first:true,doors:['shop']},{name:'plaza',x:21,z:56.9,yaw:.12,first:true},{name:'queviures',x:23,z:45,yaw:0,first:true},{name:'bar-del-pont',x:23,z:65,yaw:0,first:true},{name:'cementerio',x:-23,z:80,yaw:0,first:true},{name:'ayuntamiento',x:27,z:82,yaw:0,first:true},{name:'rectoria',x:-23,z:98,yaw:0,first:true},{name:'carretera',x:0,z:9,yaw:0,first:false},{name:'gasolinera',x:32,z:22,yaw:0,first:true},{name:'bosque-viejo',x:-35,z:37,yaw:-.75,first:false},{name:'oratorio',x:-52,z:80,yaw:0,first:true},{name:'mirador',x:38,z:133,yaw:1,first:false},{name:'motocicleta',x:0,z:12,yaw:0,first:false,mounted:true,bike:{x:0,z:12,yaw:0}},{name:'moto-detalle',x:0,z:9,yaw:0,first:false,close:true,mounted:true,bike:{x:0,z:9,yaw:0}},{name:'vall-negra',x:0,z:44,yaw:-.22,first:true},{name:'iglesia',x:-9,z:76,yaw:0,first:true},{name:'daniel-frontal',x:0,z:9,yaw:0,first:false,close:true},{name:'daniel-carrera',x:0,z:9,yaw:0,first:false,close:true,walkPhase:3.9,walkSpeed:4.5,walkForward:4.5,poseBlend:1},{name:'daniel-investigacion',x:0,z:9,yaw:0,first:false,close:true,inspect:1}]; console.log(JSON.stringify({lamps:lamps.flat(),profiles,views:views.map(v=>{const s={...newGame(),...v};write(v.name,sceneActorMesh(s,v.first).a);write(v.name+'-doors',doorMesh(s).a);const f=frameData(s,640,480);if(v.pickup){f.eye=[1.6,.65,2.7];f.vp=multiply(projection(640/480,48),look(f.eye,[1.1,.10,4]));}if(v.close){f.eye=v.name==='daniel-carrera'?[2.1,1.35,10.15]:[.64,1.32,11.55];f.vp=multiply(projection(640/480,44),look(f.eye,[0,.98,9]));}return {...v,...Object.fromEntries(Object.entries(f).map(([k,a])=>[k,Array.from(a)]))};})}));"""
+ data=json.loads(subprocess.check_output(['node','--input-type=module','-e',code,tmp],cwd=root))
+ def mesh(name):
+  raw=Path(tmp,name).read_bytes();vao=U();buf=U();gl('GenVertexArrays',None,I,P)(1,C.byref(vao));gl('BindVertexArray',None,U)(vao);gl('GenBuffers',None,I,P)(1,C.byref(buf));gl('BindBuffer',None,U,U)(0x8892,buf);gl('BufferData',None,U,Z,P,U)(0x8892,len(raw),raw,0x88E4)
+  for i in range(4):gl('EnableVertexAttribArray',None,U)(i);gl('VertexAttribPointer',None,U,I,U,Bool,I,P)(i,1 if i==3 else 3,0x1406,0,40,P(i*12))
+  return vao,len(raw)//40
+ world=mesh('world'); actors={v['name']:mesh(v['name']) for v in data['views']};doors={v['name']:mesh(v['name']+'-doors') for v in data['views']}
+ print('Static vertices:',world[1]); main,shadow=ns['programs']; tex=U(); fbo=U(); gl('GenTextures',None,I,P)(1,C.byref(tex));gl('BindTexture',None,U,U)(0x0DE1,tex);gl('TexImage2D',None,U,I,I,I,I,I,U,U,P)(0x0DE1,0,0x81A6,1024,1024,0,0x1902,0x1405,None)
+ for k,v in [(0x2801,0x2600),(0x2800,0x2600),(0x2802,0x812F),(0x2803,0x812F)]:gl('TexParameteri',None,U,U,I)(0x0DE1,k,v)
+ gl('GenFramebuffers',None,I,P)(1,C.byref(fbo));bind=gl('BindFramebuffer',None,U,U);bind(0x8D40,fbo);gl('FramebufferTexture2D',None,U,U,U,U,I)(0x8D40,0x8D00,0x0DE1,tex,0);gl('DrawBuffers',None,I,P)(1,(U*1)(0));gl('ReadBuffer',None,U)(0);assert gl('CheckFramebufferStatus',U,U)(0x8D40)==0x8CD5
+ gl('Enable',None,U)(0x0B71);gl('ClearColor',None,F,F,F,F)(.147,.186,.187,1);use=gl('UseProgram',None,U);loc=gl('GetUniformLocation',I,U,B);viewport=gl('Viewport',None,I,I,I,I);clear=gl('Clear',None,U)
+ def matrix(p,key,val):gl('UniformMatrix4fv',None,I,I,Bool,P)(loc(p,key.encode()),1,0,(F*16)(*val))
+ def vec(key,val):gl('Uniform3fv',None,I,I,P)(loc(main,key.encode()),len(val)//3,(F*len(val))(*val))
+ def draw(m):gl('BindVertexArray',None,U)(m[0]);gl('DrawArrays',None,U,I,I)(4,0,m[1])
+ def render(v,torch=True,profile='premium',occluders=True):
+  bind(0x8D40,fbo);viewport(0,0,1024,1024);clear(0x100);use(shadow);matrix(shadow,'vp',v['lightVP']);
+  if occluders:draw(world);draw(doors[v['name']])
+  bind(0x8D40,0);viewport(0,0,640,480);clear(0x4100);use(main);matrix(main,'vp',v['vp']);matrix(main,'lightVP',v['lightVP']);gl('Uniform2f',None,I,F,F)(loc(main,b'res'),640,480)
+  for k in ['snap','dither']:gl('Uniform1f',None,I,F)(loc(main,k.encode()),data['profiles'][profile][k])
+  for k in ['eye','torchPos','torchDir']:vec(k,v[k])
+  gl('Uniform1i',None,I,I)(loc(main,b'realm'),v.get('realm',0));vec('lamps[0]',data['lamps']);gl('Uniform1i',None,I,I)(loc(main,b'torch'),int(torch));gl('ActiveTexture',None,U)(0x84C0);gl('BindTexture',None,U,U)(0x0DE1,tex);gl('Uniform1i',None,I,I)(loc(main,b'shadowTex'),0);draw(world)
+  draw(doors[v['name']]);draw(actors[v['name']])
+  raw=(C.c_ubyte*(640*480*4))();gl('ReadPixels',None,I,I,I,I,U,U,P)(0,0,640,480,0x1908,0x1401,raw);err=gl('GetError',U)();assert err==0,hex(err);return Image.frombytes('RGBA',(640,480),bytes(raw)).transpose(Image.Transpose.FLIP_TOP_BOTTOM).convert('RGB')
+ for v in data['views']:
+  img=render(v);assert len(img.getcolors(640*480))>100;img.save(out/(v['name']+'.png'));print(v['name'],'render OK')
+  if v['name']=='iglesia':
+   off=render(v,False);assert ImageChops.difference(img,off).getbbox();off.save(out/'iglesia-sin-linterna.png');print('Torch on/off changes pixels');no_shadow=render(v,occluders=False);assert ImageChops.difference(img,no_shadow).getbbox();print('Shadow depth pass changes pixels versus empty map')

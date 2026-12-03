@@ -1,0 +1,30 @@
+// RC08: authored encounters, deterministic perception and bounded navigation.
+import {blocked} from './world.js';
+import {clearSegment,planLocalPath} from './engine/navigation.js';
+import {damage} from './survival.js';
+export const species=Object.freeze({
+ forgotten:{name:'Desrecordado',hp:75,radius:.30,vision:13,hearing:8,walk:.65,run:2.05,damage:16,reach:1.15,windup:.8,memory:5},
+ rooted:{name:'Enraizado',hp:105,radius:.32,vision:7,hearing:17,walk:.48,run:2.8,damage:22,reach:1.4,windup:1.05,memory:8},
+ listener:{name:'El Oyente',hp:90,radius:.30,vision:0,hearing:23,walk:.60,run:2.60,damage:19,reach:1.2,windup:1.1,memory:10},
+ sacristan:{name:'Sacristán',hp:145,radius:.31,vision:17,hearing:11,walk:.88,run:2.35,damage:28,reach:1.35,windup:1.25,memory:12}
+});
+export const encounters=[
+ {id:'forgotten-road',type:'forgotten',route:[[0,45],[0,51],[1,58]],yaw:Math.PI},
+ {id:'rooted-forest',type:'rooted',route:[[-30,34],[-36,39],[-43,47]],yaw:1.9},
+ {id:'rooted-shrine',type:'rooted',route:[[-52,78],[-53,81],[-49,83]],yaw:Math.PI},
+ {id:'forgotten-bar',type:'forgotten',route:[[23,64],[19,65],[18,62],[19,65]],yaw:Math.PI},
+ {id:'sacristan-church',type:'sacristan',route:[[-10,76],[-10,78],[-10,76]],yaw:Math.PI},
+ {id:'forgotten-roure',type:'forgotten',route:[[18,154],[22,155],[26,155]],yaw:Math.PI/2},
+ {id:'rooted-freixe',type:'rooted',route:[[-12,169],[-20,172.6],[-25,174.7]],yaw:-Math.PI/2},
+ {id:'listener-ritual',type:'listener',route:[[-66,108],[-67,119],[-61,126],[-67,119]],yaw:0}
+];
+export const creatureDefaults=()=>encounters.map(d=>({id:d.id,type:d.type,hp:species[d.type].hp,x:d.route[0][0],z:d.route[0][1],yaw:d.yaw,mode:'patrol',node:1,memory:0,target:null,timer:0,phase:0,speed:0,replan:0,path:[]}));
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z), angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
+export const lineOfSight=(a,b,doors)=>clearSegment([a.x,a.z],[b.x,b.z],(x,z)=>blocked(x,z,.035,doors));
+export function perceive(a,s){const t=species[a.type],d=dist(a,s),bearing=Math.atan2(s.x-a.x,s.z-a.z),face=Math.cos(angle(bearing-a.yaw));const visible=d<t.vision*(s.crouched?(s.torch?.72:.42):1)&&(d<2.1||face>.24)&&lineOfSight(a,s,s.doors);const noise=s.mounted?(Math.abs(s.speed||0)>.2?1:.18):s.walkSpeed>3?.95:s.walkSpeed>.3?(s.crouched?.10:.36):0;const heard=noise>0&&d<t.hearing*noise&&(lineOfSight(a,s,s.doors)||d<t.hearing*noise*.36);const watched=a.type==='forgotten'&&d<16&&Math.cos(angle(Math.atan2(a.x-s.x,a.z-s.z)-s.yaw))>.72&&lineOfSight(a,s,s.doors);return {visible,heard,watched};}
+function move(a,goal,s,dt,speed){const t=species[a.type],solid=(x,z)=>blocked(x,z,t.radius,s.doors);a.replan=Math.max(0,a.replan-dt);const from=[a.x,a.z];let p=goal;if(!clearSegment(from,goal,solid)){if(a.replan===0){a.path=planLocalPath(from,goal,solid)||[];a.replan=1.2;}while(a.path.length&&Math.hypot(a.x-a.path[0][0],a.z-a.path[0][1])<.16)a.path.shift();p=a.path[0];if(!p||!clearSegment(from,p,solid)){a.speed=0;return;}}else a.path=[];const dx=p[0]-a.x,dz=p[1]-a.z,d=Math.hypot(dx,dz);if(d<.05){a.speed=0;return;}const yaw=Math.atan2(dx,dz);a.yaw=angle(a.yaw+Math.max(-dt*5,Math.min(dt*5,angle(yaw-a.yaw))));const n=Math.min(d,speed*dt),x=a.x+dx/d*n,z=a.z+dz/d*n;if(!solid(x,z)&&Math.hypot(x-s.x,z-s.z)>=Math.min(dist(a,s),t.radius+(s.mounted?.52:.29))-.0001&&!s.creatures.some(b=>b!==a&&b.hp>0&&Math.hypot(b.x-x,b.z-z)<t.radius+species[b.type].radius)){a.x=x;a.z=z;a.speed=n/dt;a.phase=(a.phase+n*5)%(Math.PI*2);}else a.speed=0;}
+export function tickCreatures(s,dt){if(!Number.isFinite(dt)||dt<=0||s.health<=0)return;dt=Math.min(.05,dt);for(const a of s.creatures){const t=species[a.type],d=dist(a,s),def=encounters.find(e=>e.id===a.id);a.speed=0;if(a.hp<=0){a.mode='dead';continue;}if(d>34&&a.mode==='patrol')continue;const p=perceive(a,s);a.timer=Math.max(0,a.timer-dt);if(a.mode==='stagger'&&a.timer>0)continue;if(a.mode==='attack'){if(a.timer===0){if(d<=t.reach&&lineOfSight(a,s,s.doors)&&!p.watched)damage(s,t.damage);a.mode='recover';a.timer=1.3;}continue;}if(a.mode==='recover'&&a.timer>0)continue;if(p.visible||p.heard){a.target=[s.x,s.z];a.memory=t.memory;a.mode='chase';}else if(s.noise&&Math.hypot(a.x-s.noise.x,a.z-s.noise.z)<s.noise.radius&& (lineOfSight(a,s.noise,s.doors)||Math.hypot(a.x-s.noise.x,a.z-s.noise.z)<s.noise.radius*.40)){a.target=[s.noise.x,s.noise.z];a.memory=t.memory;a.mode='search';}else if(a.memory>0){a.memory=Math.max(0,a.memory-dt);a.mode='search';}else{a.target=null;a.mode='patrol';}if(p.watched){a.mode='stare';continue;}if(a.mode==='chase'&&d<=t.reach&&lineOfSight(a,s,s.doors)){a.mode='attack';a.timer=t.windup;a.yaw=Math.atan2(s.x-a.x,s.z-a.z);continue;}if(a.target){move(a,a.target,s,dt,a.mode==='chase'?t.run:t.walk);if(a.mode==='search'&&Math.hypot(a.x-a.target[0],a.z-a.target[1])<.3){a.yaw=angle(a.yaw+dt*1.1);}}else{const goal=def.route[a.node];if(Math.hypot(a.x-goal[0],a.z-goal[1])<.35)a.node=(a.node+1)%def.route.length;move(a,def.route[a.node],s,dt,t.walk);}}}
+export const threat=s=>s.creatures.some(a=>a.hp>0&&dist(a,s)<12&&['chase','attack','stare','search'].includes(a.mode));
+
+// Do not trap a restored player already overlapping an authored encounter.
+export function creatureBodyBlocked(s,x,z,r=.29,oldX=s.x,oldZ=s.z){return s.creatures.some(a=>{if(a.hp<=0)return false;const gap=r+species[a.type].radius;return Math.hypot(x-a.x,z-a.z)<gap&&Math.hypot(x-a.x,z-a.z)<Math.hypot(oldX-a.x,oldZ-a.z)-.00001;});}

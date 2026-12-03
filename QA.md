@@ -1,0 +1,83 @@
+# QA RC14 — La voz entre los árboles
+- 109/109 pruebas Node: 103 regresiones (recuentos y transición de capítulo actualizados) y 6 pruebas nuevas. Puzle, ruido, radio, modelo, accesibilidad, guardado y migración de RC13. Las interacciones se simulan posicionando al protagonista.
+- Corregidos senderos que atravesaban el oratorio y un monumento; densidad de hojarasca y geometría optimizadas. 99.824 triángulos estáticos, 426 árboles.
+- 44 vistas Mesa llvmpipe y dos programas GLES compilados y enlazados. Sintaxis correcta, build Pages 30 módulos. Chromium ERR_BLOCKED_BY_ADMINISTRATOR antes de cargar; no se acredita partida completa, hardware físico ni nota 9,5.
+- Las ruinas son low poly procedurales y el puzle se resuelve por interacción con signos. No se ha implementado aún geometría alternativa, audio hablado, ni capítulos IV–XIV.
+
+# QA RC13 — Los ausentes
+- Fuente: copia independiente RC12; AFTERLIGHT y ZIP RC12 intactos.
+- 103/103 pruebas Node: 97 anteriores (recuentos actualizados para el mundo ampliado) y 6 nuevas. Comprobaciones de progresión, interacción real con puertas, documentos y radio, migración RC12, guardado inválido, geometría y sintonización. La prueba narrativa posiciona directamente al jugador; no acredita una partida de principio a fin.
+- Se detectó y corrigió un exceso de geometría estática mediante simplificación de los árboles. Se añadió persistencia de capítulos completados para evitar que un cambio de realidad haga retroceder la campaña. 99.584 triángulos estáticos.
+- Mesa llvmpipe: 40 renderizados (cuatro vistas nuevas), dos programas GLES compilados y enlazados. Sintaxis JS correcta y build Pages de 29 módulos. Las vistas son renderizados reales del motor, no capturas de navegador.
+- Chromium: ERR_BLOCKED_BY_ADMINISTRATOR antes de cargar el servidor local. Sin prueba de navegador, hardware físico, rendimiento, escucha ni despliegue.
+- Decisiones: ampliación rectangular del sector norte, dos masías conectadas sin cargas, tres recursos y un refugio adicional; se reutilizan especies existentes, sin nuevo bestiario. Limitaciones: viviendas de una sola planta, arte geométrico provisional, nuevo eco textual y sin cinemáticas, mapa semiabierto todavía pequeño, capítulos III–XIV sin implementar. No se acredita 9,5/10.
+
+# QA RC12 — La llegada
+- 97/97 Node (91 regresiones, 6 nuevas). Recorrido narrativo simulado invoca interacciones reales, pero posiciona al jugador directamente; no acredita recorrido físico ni combate completo. Sintaxis, build 28 módulos y dos shaders correctos. Chromium: ERR_BLOCKED_BY_ADMINISTRATOR. Sin prueba física, capturas nuevas ni publicación.
+- Introducción y cierre textuales, objetivos derivados del guardado existente. Descarte irreversible con confirmación; herramientas esenciales protegidas. Sin nuevos mapas, criaturas ni cinemáticas.
+
+# QA RC11 — The Sound of Fear
+- Copia del ZIP RC10, original intacto. 91/91 pruebas Node: 84 regresiones y 7 pruebas de lógica de audio. Sintaxis JS y build Pages 27 módulos correctos. Dos shaders GLES compilados.
+- Chromium del sistema: ERR_BLOCKED_BY_ADMINISTRATOR al navegar al servidor local (ver registro); el binario Playwright tampoco estaba disponible. No se acredita escucha real, rendimiento, hardware ni publicación.
+- Audio procedimental, sin voz grabada, reverberación física ni música orquestada; requiere escucha y mezcla artística. Opciones iniciales 25% música, 45% efectos, silencio. No se asigna nota 9,5.
+
+# QA RC09 — Fight or Hide
+- Fuente: ZIP RC08 extraído en directorio independiente. Original sin modificar.
+- Node 75/75: 66 regresiones (se amplía la comprobación de accesibilidad a los nuevos objetos) y 9 pruebas nuevas de armas, munición, impactos, obstáculos, sigilo, distracción, persistencia y migración. Registro docs/QA-RC09-tests.txt.
+- Se recolocó station-ammo-b tras una prueba de colisión fallida; posición final válida y accesible en simulación.
+- Mesa llvmpipe: 33 vistas de geometría real, dos shaders compilados y enlazados. Tres vistas nuevas: daniel-palanca, daniel-revolver, daniel-sigilo. No son capturas de navegador.
+- Sintaxis JS correcta y build Pages de 25 módulos.
+- Chromium: ERR_BLOCKED_BY_ADMINISTRATOR antes de cargar. El smoke incluye ahora equipamiento, recarga, impacto y sigilo, pero no se ha podido ejecutar ese recorrido.
+- Limitaciones: apuntado por cono frontal, sin audio audible, animaciones de combate provisionales, sin escondites interactivos, sin sombras dinámicas de criaturas; patrullas intactas se reinician al cargar. Balance, hardware y UI real pendientes. No publicación ni calificación 9,5 acreditada.
+
+# QA RC08 — The Forgotten Ones
+- Fuente: copia independiente del ZIP RC07; AFTERLIGHT y RC07 no modificados.
+- Node: 66/66 (57 anteriores, una adaptada para aislar la moto de los nuevos actores; 9 nuevas). Ver docs/QA-RC08-tests.txt.
+- Pruebas nuevas: patrullas completas, observación, ruido, puerta cerrada, daño y recuperación, pérdida de objetivo, persecución y colisión, muerte y reinicio de encuentros, mallas. Se corrigió el retorno del Desrecordado del bar tras detectar un segmento obstruido.
+- Mesa llvmpipe GLES 3.2: dos programas compilan y enlazan; 30 vistas reales de mallas y shaders. No son capturas de navegador. Materiales revisados tras detectar iluminación excesivamente clara.
+- Build Pages: 24 módulos, sintaxis JS comprobada.
+- Chromium: intento real bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR antes de cargar la página; script de smoke ampliado con muerte y recuperación, no ejecutado hasta esa fase. No se acredita GPU, mando, FPS, prueba de usuario o calidad artística final.
+- Pendientes: animaciones con mayor expresividad y modelos detallados, sombras dinámicas de criaturas, audio, combate, sigilo avanzado, persistencia de enemigos, campaña, balance real, navegador y hardware. No publicación en GitHub.
+
+# QA RC07 — Survival
+- 57/57 pruebas Node (47 regresiones, una expectativa de malla adaptada para aislar la moto de los nuevos objetos, diez pruebas de supervivencia). Se comprueba accesibilidad en cuadrícula desde el inicio, proximidad, no duplicación, desaparición de malla, límites, agotamiento, batería, curación, migración y validación de guardado.
+- Sintaxis JavaScript correcta; build Pages: 22 módulos. Dos shaders GLES compilados y enlazados; 27 vistas de mallas y shaders reales, incluida inspección de pilas en carretera. No son capturas de navegador. Ver docs/QA-RC07-*.txt.
+- Chromium real: ERR_BLOCKED_BY_ADMINISTRATOR al navegar al servidor local; no se ha ejecutado la prueba interactiva de UI. El smoke incluye inventario, mapa, diario, recogida y uso de batería para CI. No se ha medido FPS ni probado mando físico. Pages no publicado.
+- Decisiones: ocho unidades de capacidad, límites por tipo, 15 min de carga nominal, tres refugios con ranura separada; conserva guardado habitual. Sin enemigos ni daño causado por el mundo, pantalla de muerte, uso de llave/multímetro ni balance de campaña. Arte geométrico y materiales procedurales siguen pendientes de refinamiento. No se acredita 9,5/10.
+
+# QA RC05 — Vall Negra
+- 39/39 pruebas Node (33 previas, con expectativa de farolas actualizada de 3 a 6; seis nuevas). Incluyen seis hallazgos, accesibilidad desde el inicio en cuadrícula de 0,5 m, entrada y pasillo de cementerio, colisiones y pavimento, reversa a pie, tipografía y migración de partidas RC04 a pie/en moto. El ensayo inicial detectó que el test de reversa usaba throttle negativo en lugar de brake positivo, corregido según la API existente; el control no se cambió.
+- Sintaxis JS correcta. Build Pages: 19 módulos. 275.886 vértices estáticos (91.962 triángulos); 349 árboles. Los 93 árboles retirados liberan el casco urbano. El límite anterior de 300.000 vértices sigue cumpliéndose. No se ha medido FPS.
+- Mesa llvmpipe GLES 3.2: dos programas compilados/enlazados, 18 vistas renderizadas; diferencias de luz y mapa de sombras comprobadas. Vistas de plaza y cementerio inspeccionadas visualmente; se corrigió el patrón de adoquín repetitivo y se reforzó contraste de rótulos. Son renderizados reales de mallas/shaders, no capturas del navegador.
+- Chromium / Playwright: ERR_BLOCKED_BY_ADMINISTRATOR al navegar a http://127.0.0.1:8080/. No se ha comprobado interacción real en navegador, FPS ni mando físico. Pages no publicado; CI exige navegador.
+- Limitaciones: fachadas sólidas y cerradas, interiores para RC06; mallas facetadas y materiales procedurales todavía requieren refinamiento artístico; pequeños salientes decorativos y vegetación no tienen colisión individual. No NPC, audio, enemigos, combate ni campaña. No se acredita 9,5/10.
+
+# QA RC03 — evidencia local
+- 24/24 pruebas Node: 17 regresiones y 7 pruebas de articulación, locomoción, transición de investigación, posición de linterna, malla, cámara y compatibilidad de guardado. Sintaxis JS y build Pages comprobados.
+- Modelo Daniel: 1.703 triángulos; entorno conservado: 83.188 triángulos estáticos. No son mediciones de FPS.
+- Mesa llvmpipe GLES 3.2: dos programas compilados y enlazados, seis vistas renderizadas (carretera, pueblo, iglesia y tres poses del protagonista), variación de linterna y mapa de sombras comprobada. Las vistas de inspección usan cámaras de QA distintas de la cámara jugable. Ver docs/QA-RC03-render.txt y docs/previews.
+- Chromium: intento real con servidor local en puerto 8765, bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR. No se ha comprobado el navegador completo, la fluidez de las animaciones en pantalla ni el mando o GPU física. El workflow de Pages sigue exigiendo pruebas de navegador. No se ha publicado en GitHub.
+- Limitaciones: personaje construido con piezas articuladas rígidas, colores facetados y detalles de geometría, sin piel deformable, UV pintadas a mano ni animación facial. No hay animación de giro sobre el sitio dedicada ni apoyo de pies validado manualmente; posible deslizamiento visual. Cámara usa colisiones 2D existentes, conservadoras con muros bajos; no cubre obstáculos 3D futuros. La linterna se representa en mano en tercera persona, no hay modelo de brazos en primera persona. El mapa de sombras sigue excluyendo al personaje. Investigación es un gesto, no una animación específica de cada objeto. El mundo es aún el prólogo técnico, sin audio, motocicleta, enemigos, interiores ni combate. No se acredita 9,5/10.
+
+# QA RC02 — evidencia local
+- 17/17 pruebas Node, incluidas las 13 regresiones RC01, perfiles, matrices, señalética y geometría. Sintaxis JS correcta. Build Pages: 16 módulos.
+- 249564 vértices estáticos (83188 triángulos); malla determinista. No equivale a una medición de rendimiento.
+- Mesa llvmpipe GLES 3.2: compilación/enlace de los dos programas, framebuffer de profundidad 1024² completo, tres escenas reales renderizadas sin errores GL. Diferencias de píxeles verificadas al apagar linterna y al vaciar el mapa de sombras. Ver docs/previews y docs/QA-RC02-render.txt. El script reproduce el pipeline mediante GLES, no ejecuta la interfaz WebGL del navegador.
+- Chromium: ERR_BLOCKED_BY_ADMINISTRATOR al navegar a localhost (registro adjunto). El smoke de GitHub incluye selección de perfiles, movimiento, cámara, linterna y guardado, no ejecutado en GitHub. No se ha publicado ni probado GPU o mando físicos; FPS sin medir.
+- Limitaciones: materiales procedurales, no texturas pintadas a mano; protagonista provisional; arquitectura exterior cerrada y repetitiva; las sombras corresponden a linterna sobre geometría estática, no a farolas ni personaje; sin postprocesado CRT en las capturas GLES. Algunos elementos decorativos pequeños no tienen colisión. Escena de prólogo técnico con cuatro pistas, sin combate, enemigos, moto ni audio. El criterio artístico 9,5/10 aún no se acredita. RC03 debe mejorar anatomía, silueta, animaciones y cámara.
+
+## RC04 — The Old Forest
+- 33 pruebas Node previstas/ejecutadas (resultado exacto en docs/QA-RC04-tests.txt), incluidas las 24 anteriores, 9 nuevas de moto, rutas, guardado y hallazgos. El primer ensayo detectó final de sendero dentro del collider del oratorio, corregido antes de repetir.
+- Mesa llvmpipe: 2 programas compilados y enlazados, 12 vistas reales renderizadas, prueba diferencial de luz y mapa de sombras. 286.584 vértices estáticos (95.528 triángulos), modelo moto 1.074 triángulos. Evidencia en docs/QA-RC04-render.txt y docs/previews. No son FPS ni capturas de navegador.
+- Chromium: intento real de Playwright falla en navegación por ERR_BLOCKED_BY_ADMINISTRATOR; no se ha verificado el gameplay en navegador. Smoke actualizado para montar, acelerar, frenar y desmontar. El workflow de Pages requiere dicho smoke.
+- Pendientes: evaluación física GPU/mando, calidad artística (modelos aún geométricos, exteriores no transitables por dentro), mezcla de audio, daños, combustible, pendientes pronunciadas/barrancos, campaña y publicación. No se considera versión final ni se otorga nota 9,5.
+
+## RC06 — 0.1.0-rc.6
+- `npm test`: 47/47 (39 regresiones adaptadas a la nueva topología y 8 nuevas). Se comprueba acceso desde inicio a las siete entradas, apertura/cierre, prevención de solapamiento, navegación a los siete indicios, pasillo de iglesia, guardado interior incluso con puerta cerrada, rechazo de datos inválidos y limitación de la moto. Se actualizó una expectativa de cantidad de indicios y el centro de iglesia libre. Registro `docs/QA-RC06-tests.txt`.
+- Sintaxis: `node --check` sobre src y tests, correcta. Build: 20 módulos, correcto. Geometría estática: 291966 vértices (97322 triángulos), sin contar puertas/actores.
+- Mesa llvmpipe GLES 3.2: 2 shaders compilados/enlazados, 26 vistas base, comprobaciones adicionales de linterna y sombra. `docs/QA-RC06-render.txt`. No son capturas de navegador.
+- Chromium: intento real local 8766 bloqueado por política `ERR_BLOCKED_BY_ADMINISTRATOR`, antes de cargar el juego. `docs/QA-RC06-browser.txt`. Se amplía el smoke para abrir una puerta y restaurar el progreso en CI. No se ha ejecutado CI ni publicado.
+- Limitaciones: puertas deslizantes instantáneas (no animadas), plantas bajas solamente, materiales/muebles originales procedurales sencillos, aliasing residual de sombras y texturas, sin audio, enemigos, combate ni campaña completa. Pruebas de rendimiento y mando físico pendientes. 9,5/10 es objetivo, no nota verificada.
+
+## RC10
+84/84 pruebas Node; dos programas GLES compilados. Ver registros QA-RC10. La prueba navegador no se considera aprobada salvo registro exitoso. No se han probado GPU ni mando físicos.

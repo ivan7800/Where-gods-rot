@@ -1,0 +1,248 @@
+
+> where-gods-rot-404@0.1.0-rc.5 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: four visual profiles, safe fallback and bounded framebuffers
+ok 1 - four visual profiles, safe fallback and bounded framebuffers
+  ---
+  duration_ms: 2.468418
+  type: 'test'
+  ...
+# Subtest: camera and light projection are finite, both perspectives
+ok 2 - camera and light projection are finite, both perspectives
+  ---
+  duration_ms: 23.432786
+  type: 'test'
+  ...
+# Subtest: lamp geometry positions and original pixel lettering
+ok 3 - lamp geometry positions and original pixel lettering
+  ---
+  duration_ms: 7.422409
+  type: 'test'
+  ...
+# Subtest: geometry budget and normal validity
+ok 4 - geometry budget and normal validity
+  ---
+  duration_ms: 1252.799713
+  type: 'test'
+  ...
+# Subtest: bike can be mounted only nearby, dismount requires a stop and preserves parked location
+ok 5 - bike can be mounted only nearby, dismount requires a stop and preserves parked location
+  ---
+  duration_ms: 49.012539
+  type: 'test'
+  ...
+# Subtest: automatic drivetrain, speed, suspension and finite headlight on asphalt
+ok 6 - automatic drivetrain, speed, suspension and finite headlight on asphalt
+  ---
+  duration_ms: 31.627212
+  type: 'test'
+  ...
+# Subtest: bike collides safely at playable limits and does not tunnel
+ok 7 - bike collides safely at playable limits and does not tunnel
+  ---
+  duration_ms: 4.420662
+  type: 'test'
+  ...
+# Subtest: gravel, asphalt and forest surfaces have different speed caps
+ok 8 - gravel, asphalt and forest surfaces have different speed caps
+  ---
+  duration_ms: 32.849656
+  type: 'test'
+  ...
+# Subtest: save round trip supports parked and mounted bike, rejects invalid position, accepts RC03
+ok 9 - save round trip supports parked and mounted bike, rejects invalid position, accepts RC03
+  ---
+  duration_ms: 11.123851
+  type: 'test'
+  ...
+# Subtest: every authored route center is walkable and every new clue is accessible
+ok 10 - every authored route center is walkable and every new clue is accessible
+  ---
+  duration_ms: 548.770533
+  type: 'test'
+  ...
+# Subtest: optional discoveries do not change the original chapter goal
+ok 11 - optional discoveries do not change the original chapter goal
+  ---
+  duration_ms: 0.905078
+  type: 'test'
+  ...
+# Subtest: original motorcycle mesh finite with animated spokes, and scene has valid budget
+ok 12 - original motorcycle mesh finite with animated spokes, and scene has valid budget
+  ---
+  duration_ms: 704.92671
+  type: 'test'
+  ...
+# Subtest: legacy save inside new station relocates to a safe point without losing clues
+ok 13 - legacy save inside new station relocates to a safe point without losing clues
+  ---
+  duration_ms: 1.10499
+  type: 'test'
+  ...
+# Subtest: analytic knee preserves segment lengths, including unreachable and lateral goals
+ok 14 - analytic knee preserves segment lengths, including unreachable and lateral goals
+  ---
+  duration_ms: 1.18841
+  type: 'test'
+  ...
+# Subtest: walk, sprint, backpedal and strafe have finite articulated poses
+ok 15 - walk, sprint, backpedal and strafe have finite articulated poses
+  ---
+  duration_ms: 20.546527
+  type: 'test'
+  ...
+# Subtest: walking pose and investigation blend, stopping does not keep feet cycling
+ok 16 - walking pose and investigation blend, stopping does not keep feet cycling
+  ---
+  duration_ms: 79.04188
+  type: 'test'
+  ...
+# Subtest: torch originates at actual lens, follows yaw and lowers smoothly
+ok 17 - torch originates at actual lens, follows yaw and lowers smoothly
+  ---
+  duration_ms: 5.849296
+  type: 'test'
+  ...
+# Subtest: character mesh is detailed, bounded, and normal data finite
+ok 18 - character mesh is detailed, bounded, and normal data finite
+  ---
+  duration_ms: 34.923587
+  type: 'test'
+  ...
+# Subtest: camera checks the full path and retracts immediately beside obstacles
+ok 19 - camera checks the full path and retracts immediately beside obstacles
+  ---
+  duration_ms: 31.111186
+  type: 'test'
+  ...
+# Subtest: transient animation and camera data do not leak into v1 save
+ok 20 - transient animation and camera data do not leak into v1 save
+  ---
+  duration_ms: 11.911061
+  type: 'test'
+  ...
+# Subtest: safe spawn, no investigation until near a point
+ok 21 - safe spawn, no investigation until near a point
+  ---
+  duration_ms: 5.714599
+  type: 'test'
+  ...
+# Subtest: movement and sprint with inherited locomotion
+ok 22 - movement and sprint with inherited locomotion
+  ---
+  duration_ms: 23.288199
+  type: 'test'
+  ...
+# Subtest: diagonal target is normalized, stop immediately
+ok 23 - diagonal target is normalized, stop immediately
+  ---
+  duration_ms: 1.823389
+  type: 'test'
+  ...
+# Subtest: turn and camera gait
+ok 24 - turn and camera gait
+  ---
+  duration_ms: 5.201974
+  type: 'test'
+  ...
+# Subtest: invalid dt and inputs cannot corrupt state
+ok 25 - invalid dt and inputs cannot corrupt state
+  ---
+  duration_ms: 0.578598
+  type: 'test'
+  ...
+# Subtest: buildings, tree trunks, low walls and boundaries block
+ok 26 - buildings, tree trunks, low walls and boundaries block
+  ---
+  duration_ms: 16.265899
+  type: 'test'
+  ...
+# Subtest: repeated walking cannot penetrate wall
+ok 27 - repeated walking cannot penetrate wall
+  ---
+  duration_ms: 5.315248
+  type: 'test'
+  ...
+# Subtest: each clue reachable from spawn on a half-metre navigation grid
+ok 28 - each clue reachable from spawn on a half-metre navigation grid
+  ---
+  duration_ms: 2902.130915
+  type: 'test'
+  ...
+# Subtest: clues unique and completion requires all four
+ok 29 - clues unique and completion requires all four
+  ---
+  duration_ms: 0.578143
+  type: 'test'
+  ...
+# Subtest: save round trip, separate namespace
+ok 30 - save round trip, separate namespace
+  ---
+  duration_ms: 1.164889
+  type: 'test'
+  ...
+# Subtest: invalid saves and unknown clues rejected
+ok 31 - invalid saves and unknown clues rejected
+  ---
+  duration_ms: 0.402511
+  type: 'test'
+  ...
+# Subtest: inherited navigation plans a safe deterministic detour
+ok 32 - inherited navigation plans a safe deterministic detour
+  ---
+  duration_ms: 1.570657
+  type: 'test'
+  ...
+# Subtest: geometry is finite, triangle aligned and deterministic
+ok 33 - geometry is finite, triangle aligned and deterministic
+  ---
+  duration_ms: 1068.475508
+  type: 'test'
+  ...
+# Subtest: unique village ids, flat building foundations, colliders and no trees through village
+ok 34 - unique village ids, flat building foundations, colliders and no trees through village
+  ---
+  duration_ms: 2.365539
+  type: 'test'
+  ...
+# Subtest: village clues have reachable exact approaches from spawn, cemetery gate is open
+ok 35 - village clues have reachable exact approaches from spawn, cemetery gate is open
+  ---
+  duration_ms: 2000.764349
+  type: 'test'
+  ...
+# Subtest: all six village discoveries persist and remain optional
+ok 36 - all six village discoveries persist and remain optional
+  ---
+  duration_ms: 2.199246
+  type: 'test'
+  ...
+# Subtest: RC04 parked and mounted saves inside new buildings migrate safely; RC05 rejects invalid geometry
+ok 37 - RC04 parked and mounted saves inside new buildings migrate safely; RC05 rejects invalid geometry
+  ---
+  duration_ms: 1.786489
+  type: 'test'
+  ...
+# Subtest: plaza surfaces, solid fountain and grave collisions, reversing on foot
+ok 38 - plaza surfaces, solid fountain and grave collisions, reversing on foot
+  ---
+  duration_ms: 5.848221
+  type: 'test'
+  ...
+# Subtest: all sign glyphs have geometry and all three new streetlights have solid poles
+ok 39 - all sign glyphs have geometry and all three new streetlights have solid poles
+  ---
+  duration_ms: 9.737613
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4690.106499

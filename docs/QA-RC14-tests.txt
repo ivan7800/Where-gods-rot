@@ -1,0 +1,668 @@
+
+> where-gods-rot-404@0.1.0-rc.14 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: four visual profiles, safe fallback and bounded framebuffers
+ok 1 - four visual profiles, safe fallback and bounded framebuffers
+  ---
+  duration_ms: 1.697269
+  type: 'test'
+  ...
+# Subtest: camera and light projection are finite, both perspectives
+ok 2 - camera and light projection are finite, both perspectives
+  ---
+  duration_ms: 20.73216
+  type: 'test'
+  ...
+# Subtest: lamp geometry positions and original pixel lettering
+ok 3 - lamp geometry positions and original pixel lettering
+  ---
+  duration_ms: 2.425044
+  type: 'test'
+  ...
+# Subtest: geometry budget and normal validity
+ok 4 - geometry budget and normal validity
+  ---
+  duration_ms: 636.20702
+  type: 'test'
+  ...
+# Subtest: audio defaults and malformed settings
+ok 5 - audio defaults and malformed settings
+  ---
+  duration_ms: 1.907033
+  type: 'test'
+  ...
+# Subtest: mix responds to modes, realms and motorcycle
+ok 6 - mix responds to modes, realms and motorcycle
+  ---
+  duration_ms: 0.789236
+  type: 'test'
+  ...
+# Subtest: threat adds tension
+ok 7 - threat adds tension
+  ---
+  duration_ms: 0.290423
+  type: 'test'
+  ...
+# Subtest: spatial panning and attenuation
+ok 8 - spatial panning and attenuation
+  ---
+  duration_ms: 0.311164
+  type: 'test'
+  ...
+# Subtest: events for impacts and attack warning without repeats
+ok 9 - events for impacts and attack warning without repeats
+  ---
+  duration_ms: 0.606043
+  type: 'test'
+  ...
+# Subtest: events for ammunition and door state
+ok 10 - events for ammunition and door state
+  ---
+  duration_ms: 0.324023
+  type: 'test'
+  ...
+# Subtest: score frequencies valid and no audio API is safe
+ok 11 - score frequencies valid and no audio API is safe
+  ---
+  duration_ms: 0.714876
+  type: 'test'
+  ...
+# Subtest: bike can be mounted only nearby, dismount requires a stop and preserves parked location
+ok 12 - bike can be mounted only nearby, dismount requires a stop and preserves parked location
+  ---
+  duration_ms: 37.702103
+  type: 'test'
+  ...
+# Subtest: automatic drivetrain, speed, suspension and finite headlight on asphalt
+ok 13 - automatic drivetrain, speed, suspension and finite headlight on asphalt
+  ---
+  duration_ms: 126.197623
+  type: 'test'
+  ...
+# Subtest: bike collides safely at playable limits and does not tunnel
+ok 14 - bike collides safely at playable limits and does not tunnel
+  ---
+  duration_ms: 30.722088
+  type: 'test'
+  ...
+# Subtest: gravel, asphalt and forest surfaces have different speed caps
+ok 15 - gravel, asphalt and forest surfaces have different speed caps
+  ---
+  duration_ms: 24.654556
+  type: 'test'
+  ...
+# Subtest: save round trip supports parked and mounted bike, rejects invalid position, accepts RC03
+ok 16 - save round trip supports parked and mounted bike, rejects invalid position, accepts RC03
+  ---
+  duration_ms: 4.765312
+  type: 'test'
+  ...
+# Subtest: every authored route center is walkable and every new clue is accessible
+ok 17 - every authored route center is walkable and every new clue is accessible
+  ---
+  duration_ms: 717.976561
+  type: 'test'
+  ...
+# Subtest: optional discoveries do not change the original chapter goal
+ok 18 - optional discoveries do not change the original chapter goal
+  ---
+  duration_ms: 0.886782
+  type: 'test'
+  ...
+# Subtest: original motorcycle mesh finite with animated spokes, and scene has valid budget
+ok 19 - original motorcycle mesh finite with animated spokes, and scene has valid budget
+  ---
+  duration_ms: 593.813682
+  type: 'test'
+  ...
+# Subtest: legacy save inside new station relocates to a safe point without losing clues
+ok 20 - legacy save inside new station relocates to a safe point without losing clues
+  ---
+  duration_ms: 1.16742
+  type: 'test'
+  ...
+# Subtest: chapter II begins only after chapter I, preserving early discoveries
+ok 21 - chapter II begins only after chapter I, preserving early discoveries
+  ---
+  duration_ms: 1.53655
+  type: 'test'
+  ...
+# Subtest: complete chapter II using real doors, interactions, radio and save roundtrip
+ok 22 - complete chapter II using real doors, interactions, radio and save roundtrip
+  ---
+  duration_ms: 3.846083
+  type: 'test'
+  ...
+# Subtest: RC12 save migration advances to chapter II and preserves radio and inventory
+ok 23 - RC12 save migration advances to chapter II and preserves radio and inventory
+  ---
+  duration_ms: 1.389551
+  type: 'test'
+  ...
+# Subtest: invalid chapter milestone rejected
+ok 24 - invalid chapter milestone rejected
+  ---
+  duration_ms: 1.967432
+  type: 'test'
+  ...
+# Subtest: expanded northern sector, foundations and vegetation clear
+ok 25 - expanded northern sector, foundations and vegetation clear
+  ---
+  duration_ms: 0.723027
+  type: 'test'
+  ...
+# Subtest: 107.9 signal requires new clue, correct band, and actual room
+ok 26 - 107.9 signal requires new clue, correct band, and actual room
+  ---
+  duration_ms: 1.188001
+  type: 'test'
+  ...
+# Subtest: all chapter evidence IDs exist in the actual world
+ok 27 - all chapter evidence IDs exist in the actual world
+  ---
+  duration_ms: 1.222331
+  type: 'test'
+  ...
+# Subtest: fresh game begins on the road
+ok 28 - fresh game begins on the road
+  ---
+  duration_ms: 0.665231
+  type: 'test'
+  ...
+# Subtest: full chapter through actual interaction functions and save recovery
+ok 29 - full chapter through actual interaction functions and save recovery
+  ---
+  duration_ms: 6.141553
+  type: 'test'
+  ...
+# Subtest: original four clues are insufficient for narrative completion
+ok 30 - original four clues are insufficient for narrative completion
+  ---
+  duration_ms: 0.297714
+  type: 'test'
+  ...
+# Subtest: out of order discoveries are credited without skipping missing clues
+ok 31 - out of order discoveries are credited without skipping missing clues
+  ---
+  duration_ms: 0.195481
+  type: 'test'
+  ...
+# Subtest: full bag can free a slot without losing essential tools
+ok 32 - full bag can free a slot without losing essential tools
+  ---
+  duration_ms: 0.961884
+  type: 'test'
+  ...
+# Subtest: requires owned equipment, no mounted attacks, equipping does not consume item
+ok 33 - requires owned equipment, no mounted attacks, equipping does not consume item
+  ---
+  duration_ms: 1.613225
+  type: 'test'
+  ...
+# Subtest: melee cooldown, damage, stagger, death and passable body
+ok 34 - melee cooldown, damage, stagger, death and passable body
+  ---
+  duration_ms: 8.234152
+  type: 'test'
+  ...
+# Subtest: revolver finite ammunition, empty trigger, no free reload and cooldown
+ok 35 - revolver finite ammunition, empty trigger, no free reload and cooldown
+  ---
+  duration_ms: 0.892631
+  type: 'test'
+  ...
+# Subtest: misses behind player and consumes finite shot; walls stop impacts
+ok 36 - misses behind player and consumes finite shot; walls stop impacts
+  ---
+  duration_ms: 0.441147
+  type: 'test'
+  ...
+# Subtest: crouch reduces noise, speed, model height and eye height
+ok 37 - crouch reduces noise, speed, model height and eye height
+  ---
+  duration_ms: 7.502342
+  type: 'test'
+  ...
+# Subtest: crouched and dark decreases sight range but close detection remains
+ok 38 - crouched and dark decreases sight range but close detection remains
+  ---
+  duration_ms: 5.262894
+  type: 'test'
+  ...
+# Subtest: distraction consumes stone and attracts creature to impact, then expires
+ok 39 - distraction consumes stone and attracts creature to impact, then expires
+  ---
+  duration_ms: 4.512135
+  type: 'test'
+  ...
+# Subtest: wounds, loaded ammo and equipment persist; malformed combat data rejected
+ok 40 - wounds, loaded ammo and equipment persist; malformed combat data rejected
+  ---
+  duration_ms: 3.584292
+  type: 'test'
+  ...
+# Subtest: RC08 save migrates to unarmed state without changing old resources
+ok 41 - RC08 save migrates to unarmed state without changing old resources
+  ---
+  duration_ms: 0.870457
+  type: 'test'
+  ...
+# Subtest: eight authored encounters and every patrol segment clear including loop
+ok 42 - eight authored encounters and every patrol segment clear including loop
+  ---
+  duration_ms: 40.200106
+  type: 'test'
+  ...
+# Subtest: forgotten freezes while watched, advances when player turns
+ok 43 - forgotten freezes while watched, advances when player turns
+  ---
+  duration_ms: 31.385868
+  type: 'test'
+  ...
+# Subtest: rooted hears sprint beyond visual range and quiet player is undetected
+ok 44 - rooted hears sprint beyond visual range and quiet player is undetected
+  ---
+  duration_ms: 22.963465
+  type: 'test'
+  ...
+# Subtest: closed church door blocks line of sight; open door admits it
+ok 45 - closed church door blocks line of sight; open door admits it
+  ---
+  duration_ms: 1.482941
+  type: 'test'
+  ...
+# Subtest: attack telegraph, avoid damage by stepping away, hit and recovery
+ok 46 - attack telegraph, avoid damage by stepping away, hit and recovery
+  ---
+  duration_ms: 22.957857
+  type: 'test'
+  ...
+# Subtest: lost target becomes search and then patrol, not omniscient pursuit
+ok 47 - lost target becomes search and then patrol, not omniscient pursuit
+  ---
+  duration_ms: 47.425935
+  type: 'test'
+  ...
+# Subtest: creature collision and finite state over prolonged chase
+ok 48 - creature collision and finite state over prolonged chase
+  ---
+  duration_ms: 142.586073
+  type: 'test'
+  ...
+# Subtest: lethal attack stops simulation; state persistence retains health and resets encounters
+ok 49 - lethal attack stops simulation; state persistence retains health and resets encounters
+  ---
+  duration_ms: 4.370163
+  type: 'test'
+  ...
+# Subtest: four creature models distinct, finite, animate; actors visible in first person
+ok 50 - four creature models distinct, finite, animate; actors visible in first person
+  ---
+  duration_ms: 164.044855
+  type: 'test'
+  ...
+# Subtest: analytic knee preserves segment lengths, including unreachable and lateral goals
+ok 51 - analytic knee preserves segment lengths, including unreachable and lateral goals
+  ---
+  duration_ms: 1.125868
+  type: 'test'
+  ...
+# Subtest: walk, sprint, backpedal and strafe have finite articulated poses
+ok 52 - walk, sprint, backpedal and strafe have finite articulated poses
+  ---
+  duration_ms: 15.939727
+  type: 'test'
+  ...
+# Subtest: walking pose and investigation blend, stopping does not keep feet cycling
+ok 53 - walking pose and investigation blend, stopping does not keep feet cycling
+  ---
+  duration_ms: 21.770412
+  type: 'test'
+  ...
+# Subtest: torch originates at actual lens, follows yaw and lowers smoothly
+ok 54 - torch originates at actual lens, follows yaw and lowers smoothly
+  ---
+  duration_ms: 4.132429
+  type: 'test'
+  ...
+# Subtest: character mesh is detailed, bounded, and normal data finite
+ok 55 - character mesh is detailed, bounded, and normal data finite
+  ---
+  duration_ms: 12.905163
+  type: 'test'
+  ...
+# Subtest: camera checks the full path and retracts immediately beside obstacles
+ok 56 - camera checks the full path and retracts immediately beside obstacles
+  ---
+  duration_ms: 5.812983
+  type: 'test'
+  ...
+# Subtest: transient animation and camera data do not leak into v1 save
+ok 57 - transient animation and camera data do not leak into v1 save
+  ---
+  duration_ms: 2.976185
+  type: 'test'
+  ...
+# Subtest: ritual requires inscription, correct order and resets on wrong sign
+ok 58 - ritual requires inscription, correct order and resets on wrong sign
+  ---
+  duration_ms: 1.701736
+  type: 'test'
+  ...
+# Subtest: third chapter requires actual ritual, radio activation and return; survives save
+ok 59 - third chapter requires actual ritual, radio activation and return; survives save
+  ---
+  duration_ms: 5.605535
+  type: 'test'
+  ...
+# Subtest: old RC13 completed save migrates to chapter III with ritual reset
+ok 60 - old RC13 completed save migrates to chapter III with ritual reset
+  ---
+  duration_ms: 0.700735
+  type: 'test'
+  ...
+# Subtest: old save occupying new monument is relocated; corrupt ritual rejected
+ok 61 - old save occupying new monument is relocated; corrupt ritual rejected
+  ---
+  duration_ms: 3.651393
+  type: 'test'
+  ...
+# Subtest: the Listener is blind, hears running and emitted ritual events
+ok 62 - the Listener is blind, hears running and emitted ritual events
+  ---
+  duration_ms: 3.779733
+  type: 'test'
+  ...
+# Subtest: authored ritual sites walkable, props solid and ritual markers change actor mesh
+ok 63 - authored ritual sites walkable, props solid and ritual markers change actor mesh
+  ---
+  duration_ms: 95.672822
+  type: 'test'
+  ...
+# Subtest: safe spawn, no investigation until near a point
+ok 64 - safe spawn, no investigation until near a point
+  ---
+  duration_ms: 2.315762
+  type: 'test'
+  ...
+# Subtest: movement and sprint with inherited locomotion
+ok 65 - movement and sprint with inherited locomotion
+  ---
+  duration_ms: 10.858674
+  type: 'test'
+  ...
+# Subtest: diagonal target is normalized, stop immediately
+ok 66 - diagonal target is normalized, stop immediately
+  ---
+  duration_ms: 0.132648
+  type: 'test'
+  ...
+# Subtest: turn and camera gait
+ok 67 - turn and camera gait
+  ---
+  duration_ms: 6.820185
+  type: 'test'
+  ...
+# Subtest: invalid dt and inputs cannot corrupt state
+ok 68 - invalid dt and inputs cannot corrupt state
+  ---
+  duration_ms: 0.509579
+  type: 'test'
+  ...
+# Subtest: buildings, tree trunks, low walls and boundaries block
+ok 69 - buildings, tree trunks, low walls and boundaries block
+  ---
+  duration_ms: 23.588752
+  type: 'test'
+  ...
+# Subtest: repeated walking cannot penetrate wall
+ok 70 - repeated walking cannot penetrate wall
+  ---
+  duration_ms: 92.560324
+  type: 'test'
+  ...
+# Subtest: each clue reachable from spawn on a half-metre navigation grid
+ok 71 - each clue reachable from spawn on a half-metre navigation grid
+  ---
+  duration_ms: 2703.619039
+  type: 'test'
+  ...
+# Subtest: clues unique and completion requires all four
+ok 72 - clues unique and completion requires all four
+  ---
+  duration_ms: 0.912811
+  type: 'test'
+  ...
+# Subtest: save round trip, separate namespace
+ok 73 - save round trip, separate namespace
+  ---
+  duration_ms: 1.721858
+  type: 'test'
+  ...
+# Subtest: invalid saves and unknown clues rejected
+ok 74 - invalid saves and unknown clues rejected
+  ---
+  duration_ms: 0.411183
+  type: 'test'
+  ...
+# Subtest: inherited navigation plans a safe deterministic detour
+ok 75 - inherited navigation plans a safe deterministic detour
+  ---
+  duration_ms: 1.303474
+  type: 'test'
+  ...
+# Subtest: geometry is finite, triangle aligned and deterministic
+ok 76 - geometry is finite, triangle aligned and deterministic
+  ---
+  duration_ms: 860.592055
+  type: 'test'
+  ...
+# Subtest: nine unique rooms and clues, each exterior approach reachable from spawn with closed doors
+ok 77 - nine unique rooms and clues, each exterior approach reachable from spawn with closed doors
+  ---
+  duration_ms: 2748.128047
+  type: 'test'
+  ...
+# Subtest: closed doors stop movement, open doors allow walking in and out, cannot close on player
+ok 78 - closed doors stop movement, open doors allow walking in and out, cannot close on player
+  ---
+  duration_ms: 268.707948
+  type: 'test'
+  ...
+# Subtest: every interior clue reached through authored doors and furnishings, no clue through walls
+ok 79 - every interior clue reached through authored doors and furnishings, no clue through walls
+  ---
+  duration_ms: 230.173537
+  type: 'test'
+  ...
+# Subtest: door geometry changes and remains finite; no new geometry budget regression
+ok 80 - door geometry changes and remains finite; no new geometry budget regression
+  ---
+  duration_ms: 489.118735
+  type: 'test'
+  ...
+# Subtest: RC05 valid external saves migrate; malformed door state and old impossible interior saves rejected
+ok 81 - RC05 valid external saves migrate; malformed door state and old impossible interior saves rejected
+  ---
+  duration_ms: 0.79097
+  type: 'test'
+  ...
+# Subtest: mounted player cannot operate doors; nearby outside notes still accessible
+ok 82 - mounted player cannot operate doors; nearby outside notes still accessible
+  ---
+  duration_ms: 0.191366
+  type: 'test'
+  ...
+# Subtest: church central aisle remains unobstructed; a closed door can be reopened from within after restore
+ok 83 - church central aisle remains unobstructed; a closed door can be reopened from within after restore
+  ---
+  duration_ms: 1.14004
+  type: 'test'
+  ...
+# Subtest: door cannot be opened onto the player standing in the sliding panel destination
+ok 84 - door cannot be opened onto the player standing in the sliding panel destination
+  ---
+  duration_ms: 0.271365
+  type: 'test'
+  ...
+# Subtest: receiver wraps five frequencies and ignores invalid input
+ok 85 - receiver wraps five frequencies and ignores invalid input
+  ---
+  duration_ms: 1.189302
+  type: 'test'
+  ...
+# Subtest: memory requires location, clue and correct frequency
+ok 86 - memory requires location, clue and correct frequency
+  ---
+  duration_ms: 3.057587
+  type: 'test'
+  ...
+# Subtest: relay requires location, tools, evidence and correct answer
+ok 87 - relay requires location, tools, evidence and correct answer
+  ---
+  duration_ms: 1.085328
+  type: 'test'
+  ...
+# Subtest: flesh locked until relay calibrated
+ok 88 - flesh locked until relay calibrated
+  ---
+  duration_ms: 0.653113
+  type: 'test'
+  ...
+# Subtest: exposure forces return, cooldown prevents immediate reentry
+ok 89 - exposure forces return, cooldown prevents immediate reentry
+  ---
+  duration_ms: 1.862956
+  type: 'test'
+  ...
+# Subtest: radio save roundtrip and RC09 migration
+ok 90 - radio save roundtrip and RC09 migration
+  ---
+  duration_ms: 1.833312
+  type: 'test'
+  ...
+# Subtest: invalid radio saves rejected
+ok 91 - invalid radio saves rejected
+  ---
+  duration_ms: 1.396221
+  type: 'test'
+  ...
+# Subtest: radio anchors stand on traversable geometry
+ok 92 - radio anchors stand on traversable geometry
+  ---
+  duration_ms: 0.286026
+  type: 'test'
+  ...
+# Subtest: simulation updates exposure only during play
+ok 93 - simulation updates exposure only during play
+  ---
+  duration_ms: 6.278878
+  type: 'test'
+  ...
+# Subtest: all authored pickups and safe sites occupy walkable, correct room positions
+ok 94 - all authored pickups and safe sites occupy walkable, correct room positions
+  ---
+  duration_ms: 11.817152
+  type: 'test'
+  ...
+# Subtest: pickups reachable through authored world navigation including doors
+ok 95 - pickups reachable through authored world navigation including doors
+  ---
+  duration_ms: 2802.02288
+  type: 'test'
+  ...
+# Subtest: pickup once only; geometry vanishes; resources and collected IDs persist
+ok 96 - pickup once only; geometry vanishes; resources and collected IDs persist
+  ---
+  duration_ms: 28.955816
+  type: 'test'
+  ...
+# Subtest: full bag or stack rejects pickup without destroying it
+ok 97 - full bag or stack rejects pickup without destroying it
+  ---
+  duration_ms: 0.430442
+  type: 'test'
+  ...
+# Subtest: no loot through walls or when mounted
+ok 98 - no loot through walls or when mounted
+  ---
+  duration_ms: 0.157074
+  type: 'test'
+  ...
+# Subtest: battery drains only with handheld torch on; depletion, recharge, no wasted full battery
+ok 99 - battery drains only with handheld torch on; depletion, recharge, no wasted full battery
+  ---
+  duration_ms: 0.300469
+  type: 'test'
+  ...
+# Subtest: sprint uses actual movement; exhaustion prevents running until recovered
+ok 100 - sprint uses actual movement; exhaustion prevents running until recovered
+  ---
+  duration_ms: 4.516005
+  type: 'test'
+  ...
+# Subtest: healing and water cap stats, consume only on successful use; key and tool not consumed
+ok 101 - healing and water cap stats, consume only on successful use; key and tool not consumed
+  ---
+  duration_ms: 0.392636
+  type: 'test'
+  ...
+# Subtest: RC06 saves migrate; reject corrupted survival state and duplicate pickups
+ok 102 - RC06 saves migrate; reject corrupted survival state and duplicate pickups
+  ---
+  duration_ms: 0.949145
+  type: 'test'
+  ...
+# Subtest: safe checkpoint requires location and on-foot state
+ok 103 - safe checkpoint requires location and on-foot state
+  ---
+  duration_ms: 0.521858
+  type: 'test'
+  ...
+# Subtest: unique village ids, flat building foundations, colliders and no trees through village
+ok 104 - unique village ids, flat building foundations, colliders and no trees through village
+  ---
+  duration_ms: 2.258639
+  type: 'test'
+  ...
+# Subtest: village clues have reachable exact approaches from spawn, cemetery gate is open
+ok 105 - village clues have reachable exact approaches from spawn, cemetery gate is open
+  ---
+  duration_ms: 2492.991055
+  type: 'test'
+  ...
+# Subtest: all six village discoveries persist and remain optional
+ok 106 - all six village discoveries persist and remain optional
+  ---
+  duration_ms: 2.881027
+  type: 'test'
+  ...
+# Subtest: RC04 parked and mounted saves inside new buildings migrate safely; RC05 rejects invalid geometry
+ok 107 - RC04 parked and mounted saves inside new buildings migrate safely; RC05 rejects invalid geometry
+  ---
+  duration_ms: 1.319478
+  type: 'test'
+  ...
+# Subtest: plaza surfaces, solid fountain and grave collisions, reversing on foot
+ok 108 - plaza surfaces, solid fountain and grave collisions, reversing on foot
+  ---
+  duration_ms: 122.063398
+  type: 'test'
+  ...
+# Subtest: all sign glyphs have geometry and all three new streetlights have solid poles
+ok 109 - all sign glyphs have geometry and all three new streetlights have solid poles
+  ---
+  duration_ms: 5.52494
+  type: 'test'
+  ...
+1..109
+# tests 109
+# suites 0
+# pass 109
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7435.653167

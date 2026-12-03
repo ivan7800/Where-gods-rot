@@ -1,0 +1,2 @@
+# Desarrollo WHERE GODS ROT
+Preservar AFTERLIGHT. Trabajar en este proyecto independiente. Mantener la biblia viva y la identidad PS1 Premium. No sobrescribir guardados sin consentimiento. En cada RC ejecutar npm test, sintaxis, build; cuando sea posible, shaders y navegador. No falsear pruebas, capturas, FPS, publicación ni nota artística. Documentar limitaciones y resultados en QA y CHANGELOG. Usar recursos originales o compatibles con licencia; no copiar marcas ni activos de otros juegos. No hacer force push. El despliegue depende de quality y browser.

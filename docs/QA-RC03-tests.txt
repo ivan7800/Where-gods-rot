@@ -1,0 +1,158 @@
+
+> where-gods-rot-404@0.1.0-rc.3 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: four visual profiles, safe fallback and bounded framebuffers
+ok 1 - four visual profiles, safe fallback and bounded framebuffers
+  ---
+  duration_ms: 2.293489
+  type: 'test'
+  ...
+# Subtest: camera and light projection are finite, both perspectives
+ok 2 - camera and light projection are finite, both perspectives
+  ---
+  duration_ms: 19.816716
+  type: 'test'
+  ...
+# Subtest: lamp geometry positions and original pixel lettering
+ok 3 - lamp geometry positions and original pixel lettering
+  ---
+  duration_ms: 2.461606
+  type: 'test'
+  ...
+# Subtest: geometry budget and normal validity
+ok 4 - geometry budget and normal validity
+  ---
+  duration_ms: 534.080862
+  type: 'test'
+  ...
+# Subtest: analytic knee preserves segment lengths, including unreachable and lateral goals
+ok 5 - analytic knee preserves segment lengths, including unreachable and lateral goals
+  ---
+  duration_ms: 1.406859
+  type: 'test'
+  ...
+# Subtest: walk, sprint, backpedal and strafe have finite articulated poses
+ok 6 - walk, sprint, backpedal and strafe have finite articulated poses
+  ---
+  duration_ms: 13.96195
+  type: 'test'
+  ...
+# Subtest: walking pose and investigation blend, stopping does not keep feet cycling
+ok 7 - walking pose and investigation blend, stopping does not keep feet cycling
+  ---
+  duration_ms: 26.489248
+  type: 'test'
+  ...
+# Subtest: torch originates at actual lens, follows yaw and lowers smoothly
+ok 8 - torch originates at actual lens, follows yaw and lowers smoothly
+  ---
+  duration_ms: 2.692241
+  type: 'test'
+  ...
+# Subtest: character mesh is detailed, bounded, and normal data finite
+ok 9 - character mesh is detailed, bounded, and normal data finite
+  ---
+  duration_ms: 16.215582
+  type: 'test'
+  ...
+# Subtest: camera checks the full path and retracts immediately beside obstacles
+ok 10 - camera checks the full path and retracts immediately beside obstacles
+  ---
+  duration_ms: 8.890434
+  type: 'test'
+  ...
+# Subtest: transient animation and camera data do not leak into v1 save
+ok 11 - transient animation and camera data do not leak into v1 save
+  ---
+  duration_ms: 1.965176
+  type: 'test'
+  ...
+# Subtest: safe spawn, no investigation until near a point
+ok 12 - safe spawn, no investigation until near a point
+  ---
+  duration_ms: 1.797745
+  type: 'test'
+  ...
+# Subtest: movement and sprint with inherited locomotion
+ok 13 - movement and sprint with inherited locomotion
+  ---
+  duration_ms: 8.468483
+  type: 'test'
+  ...
+# Subtest: diagonal target is normalized, stop immediately
+ok 14 - diagonal target is normalized, stop immediately
+  ---
+  duration_ms: 0.241291
+  type: 'test'
+  ...
+# Subtest: turn and camera gait
+ok 15 - turn and camera gait
+  ---
+  duration_ms: 3.300494
+  type: 'test'
+  ...
+# Subtest: invalid dt and inputs cannot corrupt state
+ok 16 - invalid dt and inputs cannot corrupt state
+  ---
+  duration_ms: 0.450814
+  type: 'test'
+  ...
+# Subtest: buildings, tree trunks, low walls and boundaries block
+ok 17 - buildings, tree trunks, low walls and boundaries block
+  ---
+  duration_ms: 7.072041
+  type: 'test'
+  ...
+# Subtest: repeated walking cannot penetrate wall
+ok 18 - repeated walking cannot penetrate wall
+  ---
+  duration_ms: 5.895044
+  type: 'test'
+  ...
+# Subtest: each clue reachable from spawn on a half-metre navigation grid
+ok 19 - each clue reachable from spawn on a half-metre navigation grid
+  ---
+  duration_ms: 1100.493264
+  type: 'test'
+  ...
+# Subtest: clues unique and completion requires all four
+ok 20 - clues unique and completion requires all four
+  ---
+  duration_ms: 0.534543
+  type: 'test'
+  ...
+# Subtest: save round trip, separate namespace
+ok 21 - save round trip, separate namespace
+  ---
+  duration_ms: 0.717262
+  type: 'test'
+  ...
+# Subtest: invalid saves and unknown clues rejected
+ok 22 - invalid saves and unknown clues rejected
+  ---
+  duration_ms: 0.344237
+  type: 'test'
+  ...
+# Subtest: inherited navigation plans a safe deterministic detour
+ok 23 - inherited navigation plans a safe deterministic detour
+  ---
+  duration_ms: 1.633689
+  type: 'test'
+  ...
+# Subtest: geometry is finite, triangle aligned and deterministic
+ok 24 - geometry is finite, triangle aligned and deterministic
+  ---
+  duration_ms: 697.245432
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1951.025184

@@ -1,0 +1,87 @@
+# RC14 — La voz entre los árboles
+- Capítulo III: cinco objetivos, puzle ritual persistente y eco a 88.1 MHz. Dos senderos, nueve elementos arquitectónicos, cinco indicios, dos recursos y El Oyente, criatura ciega.
+- Optimización de geometría, migración de guardados RC13, marcadores de signos y mapa.
+- 109/109 Node; 44 renderizados GLES, shaders 2/2; build 30 módulos. Chromium bloqueado.
+
+# RC13 — Los ausentes
+- Capítulo II: seis objetivos, transición desde capítulo I, nuevo eco de radio y cierre narrativo. Progreso persistente sin regresión por cambios de realidad; migración de guardados anteriores.
+- Sector norte ampliado 48 m, Can Roure y Cal Freixe con interiores, buzón, pozo, dos rutas, dos encuentros y tres recursos nuevos; un refugio adicional.
+- Presupuesto estático conservado al simplificar la geometría de árboles: 99.584 triángulos.
+- 103/103 Node, 40 renderizados GLES, shaders 2/2, build 29 módulos. Chromium bloqueado.
+
+# RC12 — La llegada
+- Capítulo I: 13 objetivos enlazados, introducción y cierre narrativos, progreso en HUD, descarte de objetos no esenciales, compatibilidad con partidas previas. Prueba browser adaptada a la introducción.
+
+# RC11 — The Sound of Fear
+- Música sintetizada original por capas, cuatro frases y efectos ambientales y de acción.
+- Paneo, atenuación, filtrado por obstáculos y opciones persistentes.
+- 91/91 pruebas Node; dos shaders compilados; build 27 módulos.
+
+# RC10 — The Other Side
+- Radio de cinco frecuencias, dos ecos, tres estados visuales y exposición con retorno automático.
+- Puzle ficticio de calibración con llave, multímetro e indicios.
+- Guardado revisión 9 y migración RC09.
+- 84/84 pruebas Node y dos shaders compilados.
+
+# RC09 — Fight or Hide
+- Palanca y revólver equipables, cartuchos finitos, impactos con alcance y visibilidad, recuperación, muerte persistente de criaturas.
+- Sigilo con postura agachada, reducción de ruido y de visibilidad en oscuridad, piedras consumibles para distraer.
+- Siete recogibles nuevos, modelos 3D de armas, pose y cámara agachadas; estado de combate en HUD.
+- Guardado revisión 8 compatible con RC01–08, conserva heridas y derrota; patrullas intactas se reinician.
+- Cartucho de gasolinera recolocado tras detectar colisión. 75/75 pruebas, 33 renderizados GLES, 2 shaders, 25 módulos. Chromium bloqueado.
+
+# RC08 — The Forgotten Ones
+- Tres especies, cinco encuentros y patrullas manuales; percepción, memoria, navegación, ataques y recuperación.
+- Modelos originales articulados y materiales específicos; HUD de peligro y pantalla de muerte con refugio.
+- Colisiones de cuerpos y bloqueo de puertas ocupadas. Se conserva el formato de guardado y se reinician los encuentros al cargar.
+- Corregido el tramo de retorno de la patrulla del bar. 66/66 pruebas; 30 vistas GLES y dos shaders. Chromium bloqueado.
+
+# RC07 — Survival
+- Inventario de ocho espacios, cinco tipos de objeto y nueve recogibles 3D con persistencia.
+- Salud, resistencia con agotamiento y recuperación, pilas de linterna, consumibles y HUD.
+- Diario de indicios, mapa del mundo y tres refugios con ranura de recuperación independiente.
+- Guardados anteriores migrados; validación del estado nuevo; controles de campo y navegación de paneles.
+- 57/57 pruebas Node, 27 vistas GLES, shaders 2/2, build 22 módulos; Chromium bloqueado. Sin combate ni muerte jugable todavía.
+
+# RC06 — Behind Closed Doors
+- Siete interiores continuos, geometría hueca, mobiliario original con colisiones, pistas y luz local.
+- Puertas deslizantes F/RB con bloqueo coherente, persistencia y sombras actualizadas.
+- Cámara y motocicleta adaptadas a umbrales; preservación de objetivos y guardados anteriores.
+- 47/47 pruebas, shaders 2/2, 26 vistas GLES y build estático; navegador bloqueado por política.
+
+# RC05 — Vall Negra
+- Cinco edificios exteriores diferenciados, plaza, fuente, bancos, dos vehículos, cementerio con diez tumbas y entrada abierta; caminos pavimentados manuales.
+- Seis pistas opcionales nuevas; cuatro principales sin cambios, cuatro opcionales RC04 conservadas.
+- Adoquines irregulares con musgo, señalética catalana original, luces cálidas: seis fuentes (tres nuevas).
+- Colisiones de elementos sólidos, despeje de vegetación del casco urbano, migración de posiciones previas de jugador y motocicleta sin cambiar la clave de guardado.
+- 39 pruebas Node, 18 vistas GLES, build estático correcto; navegador bloqueado por política. No se acredita 9,5/10.
+
+# RC03 — Daniel Vilar
+- Modelo original facetado de 1.703 triángulos con anatomía articulada, rostro, ropa, bolsa y linterna; colores locales de la malla.
+- Cinemática inversa de piernas, marcha, carrera, retroceso, desplazamiento lateral, respiración y transición de investigación.
+- Haz y mapa de sombras vinculados a la lente, transición del brazo y caché de sombras con umbral de movimiento.
+- Cámara sobre el hombro con comprobación del brazo completo, contracción y recuperación gradual; vista próxima de emergencia.
+- Conserva cuatro perfiles, cuatro pistas, controles y formato de guardado de RC01/02.
+- Siete pruebas nuevas, seis vistas GLES. Chromium bloqueado por política de navegación local.
+
+# RC02 — PSX Premium
+- Cuatro perfiles gráficos persistentes; PS1 Premium por defecto.
+- Materiales procedurales diferenciados, tejados de pizarra, variantes de fachada, balcones, arco románico, señalética pixel y teléfono.
+- Niebla por altura, luces cálidas de farolas, sombras de linterna de geometría estática, dithering ordenado.
+- Siluetas de pinos variadas, ramaje, hojarasca, grietas y cresta montañosa.
+- Corrige normales de tejados y sentido de giro/desplazamiento lateral de controles respecto a cámara. Conserva clave y formato de guardado RC01.
+- 17 pruebas Node; dos programas GLES enlazados; render Mesa comprobado. Browser bloqueado por política.
+
+# Cambios
+## 0.1.0-rc.1 — The Arrival
+- Proyecto independiente; extracción de diez módulos originales y nuevo mundo/estado/UI/renderizador.
+- Carretera, siete edificios, 408 árboles, muros bajos, cuatro pistas, linterna y dos cámaras.
+- Shader preliminar con grano por material, piedra y madera procedurales, fog, cuantización de color, ajuste de vértices a rejilla y resolución interna reducida.
+- Progreso local y menú de pausa; movimiento y colisión; soporte básico de mando en partida.
+- QA automatizado, build estático y workflow de CI con navegador obligatorio.
+- No incluye campaña completa, enemigos, combate, interiores navegables, moto, sombras proyectadas, audio, texturas pintadas ni modelos finales. Ver QA.
+
+## 0.1.0-rc.4 — The Old Forest
+- Cuatro rutas diseñadas a mano y cuatro localizaciones exteriores con indicios opcionales; terreno ampliado, nuevos detalles y arbolado determinista.
+- Motocicleta propia con modelo low poly, piloto sentado, ruedas, faro, transmisión automática, adherencia y suspensión heredadas; montar/aparcar, colisiones y guardado.
+- Migración de guardados anteriores y HUD de conducción; pruebas nuevas de recorridos, moto, pistas y migración. Smoke del navegador ampliado.

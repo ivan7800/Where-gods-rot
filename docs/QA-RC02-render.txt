@@ -1,0 +1,10 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+PSX Premium : compile + link OK
+Flashlight depth : compile + link OK
+Static vertices: 249564
+carretera render OK
+vall-negra render OK
+iglesia render OK
+Torch on/off changes pixels
+Shadow depth pass changes pixels versus empty map

@@ -1,13 +1,77 @@
 # WHERE GODS ROT
-
 *Antes de los hombres, algo ya rezaba aquí.*
 
-Survival horror PS1 Premium ambientado en el Pirineo catalán, 1996.
+**0.1.0-rc.14 — La voz entre los árboles** · Capítulos I–III con 24 objetivos; campaña en desarrollo.
 
-## Estado de la migración
+Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
 
-Repositorio oficial de desarrollo. La importación íntegra de RC13 (Los ausentes) está pendiente. Este commit inicial no contiene todavía el juego ejecutable.
+## Ejecutar
+Windows: descomprime el ZIP, abre `START-WINDOWS.bat` y visita http://127.0.0.1:8080. Requiere Python 3 y un navegador compatible con WebGL2. Linux: `sh start-linux.sh`. También `npm run serve` si Python está disponible. No abrir index.html mediante file:// (módulos ES).
 
-La rama `main` será la base de desarrollo. El despliegue de GitHub Pages deberá superar las pruebas de calidad y navegador incluidas en la entrega RC13.
+WASD/arriba-abajo: caminar; flechas izquierda/derecha: girar; Mayús: correr; E: investigar; F: puertas; L: linterna; C: cámara; Escape: pausa. Mando durante partida: stick izquierdo, stick derecho horizontal, LB correr, A investigar, RB puertas, Y linterna, X cámara, Start pausa. El menú principal necesita ratón/teclado; los paneles de pausa, inventario, mapa y diario admiten navegación por cruceta y A/B. No se ha verificado mando físico.
 
-Próxima fase tras la importación: RC14 — La voz entre los árboles.
+El capítulo I enlaza indicios de carretera, casa familiar, bosque, rectoría e iglesia con la radio y el cuadro de servicio. El HUD indica el siguiente objetivo pendiente; los indicios descubiertos fuera de orden cuentan. El progreso se guarda localmente con una clave nueva, no compatible con AFTERLIGHT. Para reiniciar, Nueva partida solicita confirmación si existe guardado.
+
+## Dirección artística RC02
+PS1 Premium (480 líneas) por defecto, PS1 clásico (240), retro limpio (720) y CRT (480). Preferencia guardada aparte de la partida. Materiales originales procedurales por superficie, farolas cálidas, niebla por altura y sombras de linterna del mundo estático mediante mapa de profundidad 1024². Las capturas de `docs/previews/` se renderizaron con Mesa GLES y las mallas/shaders reales, no son capturas de navegador. Para reproducirlas: `pip install pillow` y `python tools/render-preview.py docs/previews` en Linux con EGL/Mesa.
+
+## Protagonista RC03
+Modelo original de 1.703 triángulos, construido por superficies facetadas con colores locales, rostro, chaqueta, bolsillos, cremallera, bolsa de herramientas, botas y linterna. Piernas articuladas por cinemática inversa de dos segmentos; desplazamiento hacia delante, atrás y lateral, carrera, respiración en reposo y gesto de investigación. El haz sigue la posición real de la lente, y el brazo cambia gradualmente de postura. La cámara elevada sobre el hombro examina el recorrido completo hasta el jugador, se retrae inmediatamente ante obstáculos y recupera distancia gradualmente. Si no cabe, usa una vista próxima a primera persona sin dibujar el cuerpo. Los guardados RC01/02 siguen siendo compatibles: el estado de animación es transitorio. Las vistas de Daniel de `docs/previews/` son renderizados GLES con cámaras de inspección, no capturas del navegador.
+
+## Arquitectura
+Sin dependencias JS ni recursos remotos. `src/engine` conserva 10 módulos independientes de AFTERLIGHT RC45. La locomoción, arquitectura y el ciclo de pies de rig.js están conectados al runtime; la navegación se prueba para futuras criaturas; drivetrain y traction se conectan en RC04; los otros módulos se reservan para integración posterior. El mundo, renderizador WebGL2, narrativa, estado, UI y guardado de WGR son nuevos. No se ha portado el renderizador PBR original ni su mapa o campaña.
+
+## Pruebas y publicación
+`npm test` con Node 18+. `python tools/build-site.py site` (directorio vacío). En Linux con EGL/Mesa: `python tools/check-shaders.py`. Para navegador: `pip install playwright`, `python -m playwright install chromium`, iniciar servidor y ejecutar `python tools/browser-smoke.py`. GitHub Pages: crear repositorio independiente, subir archivos, configurar Settings > Pages > Source: GitHub Actions. El workflow exige quality y browser antes de desplegar.
+
+Ver QA.md, CHANGELOG.md, docs/ROADMAP.md y docs/PROVENANCE.md. El nombre comercial aún no ha sido comprobado jurídicamente.
+
+## RC04 — The Old Forest
+Área jugable de 152 × 162 m (límites rectangulares, no superficie de campaña final). 442 árboles; cuatro ramales trazados a mano (unos 203 m en total), gasolinera, cruz del bosque, oratorio y mirador con cuatro hallazgos opcionales. Se preserva el objetivo principal de cuatro indicios. Los edificios de RC04 son exteriores; los interiores se abordarán en RC06.
+
+La motocicleta espera en el arcén cerca del inicio. Acércate y pulsa B (teclado o mando); W/S o stick adelante/atrás aceleran/frenan, flechas o stick giran. B desmonta únicamente con la moto casi parada y si hay espacio libre. E/A investiga a pie. El indicador muestra velocidad, marcha y superficie. Reutiliza drivetrain.js y traction.js de AFTERLIGHT, con marchas automáticas, adherencia, suspensión y colisión por pasos cortos. Modelo original de 1.074 triángulos, piloto sentado, inclinación, ruedas y faro. Física arcade, no simulación real; sin combustible consumible, audio del motor ni daños todavía. La moto se guarda en su posición, con restauración detenida. Los guardados antiguos reciben una motocicleta nueva y, si un nuevo objeto ocupa su posición, se reubican cerca. El esquema original sigue en versión 1. Las decoraciones dispersas son deterministas; topología y puntos de interés son manuales.
+
+## RC05 — Vall Negra
+El pueblo se amplía con cinco edificios originales (Queviures, Bar del Pont, Ajuntament, granero y rectoría), plaza con fuente y bancos, cementerio visitable con diez sepulturas y entrada abierta, dos vehículos de época y seis nuevos indicios narrativos opcionales. El prólogo conserva los cuatro indicios principales y las cuatro pistas de RC04: 14 investigaciones en total. Las rutas pavimentadas se trazan a mano; seis farolas aportan iluminación cálida (tres nuevas). Material de adoquín irregular con musgo, rótulos propios y fachadas diferenciadas. Se despeja el casco urbano: 349 árboles en el mundo frente a 442 de RC04. La extensión del área jugable no cambia. Los modelos y materiales son procedurales artesanales en código, no modelos UV pintados a mano.
+
+La clave de guardado y esquema 1 se conservan; RC05 añade worldRevision:5. Las partidas RC01–04 sin revisión se reubican cerca si una construcción de RC05 ocupa la posición previa, tanto a pie como en moto (aparcada o montada). Un guardado de RC05 con posición inválida se rechaza. Los interiores siguen cerrados. No hay NPC, criaturas, audio, combate ni campaña completa. Las pruebas de navegador y hardware físico siguen pendientes; ver QA.md.
+
+## RC06 — Behind Closed Doors
+Siete plantas bajas explorables sin carga ni teletransporte: casas de los Vilar y de la maestra, iglesia, gasolinera, Queviures, Bar del Pont y rectoría. F/RB abre o cierra la hoja deslizante de la puerta próxima; E/A lee la pista. Los interiores tienen paredes y muebles sólidos, luz local, niebla reducida y siete nuevos hallazgos (21 investigaciones en total, 4 principales y 17 opcionales). Las puertas cambian instantáneamente y se incluyen en el mapa de sombras; no hay animación de giro. La moto permanece fuera. Las plantas altas y otros edificios no están habilitados. Los guardados RC01–05 válidos migran a revisión 6 con puertas cerradas; la posición interior y las puertas se conservan a partir de RC06. Los muebles son geometría original simplificada; todavía no son assets de acabado premium, y algunas superficies presentan aliasing de sombras/texturas. No hay combate ni audio aún.
+
+## Supervivencia RC07
+Q recoge objetos cercanos, I abre la bolsa, J el diario, M el mapa, G guarda un refugio. En mando: cruceta arriba recoge, abajo guarda refugio, izquierda diario, derecha mapa, View abre bolsa; cruceta y A/B navegan paneles. Ocho espacios de inventario por unidad, límites por tipo. Daniel empieza con multímetro y pilas de repuesto. Nueve objetos colocados a mano (4 pares de pilas, 2 botiquines, 2 cantimploras, 1 llave). Los objetos recogidos desaparecen y no reaparecen al cargar. La linterna consume una carga cada 15 minutos de simulación encendida a pie; el faro de la moto no consume pilas. La carrera consume resistencia si hay desplazamiento real; recupera al caminar o descansar. Botiquín +45 salud, cantimplora +60 resistencia; no se desperdician al máximo. Salud preparada para combate pero todavía no hay amenazas que causen daño ni flujo de muerte. Llave y multímetro reservados para puzles posteriores.
+
+El diario conserva los 21 indicios ya disponibles, el mapa representa carreteras, edificios, posición y moto a partir de las coordenadas del mundo. Tres refugios (arcén, casa de los Vilar, gasolinera): G guarda una copia independiente; Recuperar refugio en menú pide confirmación antes de sustituir el progreso normal. Se mantiene el guardado manual y automático anterior. RC06 y anteriores migran a los valores iniciales de supervivencia.
+
+Pruebas: 57/57 Node, dos shaders compilados, 27 renderizados GLES, build 22 módulos. Chromium bloqueado por política; no hay captura real del inventario ni verificación física de mando. La interfaz es funcional en código, pendiente de validar en navegador. No se acredita 9,5/10.
+
+## RC08 — The Forgotten Ones
+Cinco encuentros colocados a mano: dos Desrecordados (carretera y bar), dos Enraizados (bosque y oratorio) y el Sacristán (exterior de la iglesia). Patrullas cíclicas, visión direccional y línea de visión, ruido de paso/carrera/moto simulado, memoria de última posición, búsqueda y navegación local A* heredada. Los Desrecordados se inmovilizan al ser observados; los Enraizados tienen audición y velocidad superiores; el Sacristán retiene el objetivo durante más tiempo. Ataques con preparación (0,8–1,25 s), daño y recuperación. Muros, puertas y cuerpos bloquean el desplazamiento; se impide mover puertas sobre criaturas. La percepción acústica es una aproximación, no audio real; el observador se calcula según orientación de Daniel, no profundidad real de la cámara. No hay armas todavía. Evita las amenazas corriendo, rompiendo contacto visual o cerrando puertas.
+
+Al morir, aparece una pantalla con recuperación explícita del último refugio o regreso al menú; no se sobrescribe el guardado con salud cero. Los guardados RC01–07 siguen siendo compatibles y el esquema RC07 se mantiene: los enemigos y su memoria son transitorios y vuelven a sus posiciones iniciales al cargar. El progreso del protagonista se conserva. Los refugios no ofrecen inmunidad automática; deben usarse antes de una persecución. Los modelos y animaciones geométricas originales tienen materiales específicos de tejido, corteza y piel, pero son una primera iteración, no activos artísticos definitivos. Las criaturas no proyectan sombras dinámicas propias en el mapa de sombras estático; no hay audio, armas, muerte de enemigos ni sigilo avanzado.
+
+QA: 66/66 Node, dos programas de shaders compilados, 30 vistas GLES, build 24 módulos. Chromium bloqueado por política; recuperación y UI de muerte sin verificación interactiva. No se acredita 9,5/10.
+
+## RC09 — Fight or Hide
+Recoge la palanca junto al arcén y el revólver en la gasolinera. Hay tres cartuchos individuales y dos piedras adicionales repartidos manualmente. Selecciona un arma en la bolsa para equiparla o guardarla. Espacio / RT: ataque; R / L3: recargar un cartucho; Ctrl / LT: agacharse o levantarse; T / R3: lanzar una piedra si hay espacio. El ataque se resuelve mediante orientación, alcance y línea de visión, con tiempo de recuperación; los impactos interrumpen brevemente a las criaturas, que tienen salud individual. Las derrotadas quedan tendidas y no bloquean la navegación. No hay disparos a través de muros ni munición infinita.
+
+Agacharse reduce velocidad, ruido y altura del modelo/cámara. Apagar la linterna estando agachado reduce el alcance visual de las criaturas; el contacto cercano sigue siendo peligroso. El ruido de piedras y ataques es un evento de simulación para la IA, no sonido audible. Las piedras se consumen y desvían la búsqueda cuando no se ha localizado al jugador. La colisión y la visibilidad de las puertas se mantienen. No hay todavía escondites interactivos dedicados.
+
+Guardados: worldRevision 8 conserva equipamiento, cartuchos cargados y heridas/muerte y posición de los enemigos heridos o derrotados. Las patrullas intactas y los estados de búsqueda se reinician al cargar. Los guardados RC01–08 migran; se mantiene la clave anterior. Las posturas, ruido y enfriamiento son transitorios. Los modelos de armas y las poses son originales pero geométricos y provisionales; no hay apuntado libre, animación de recarga completa, sonido audible ni sombras dinámicas de los actores. El inventario sigue teniendo ocho espacios.
+
+QA: 75/75 pruebas Node, 33 renderizados GLES, shaders 2/2, build 25 módulos. Chromium bloqueado antes de cargar la página por política del entorno. No se acredita prueba interactiva, rendimiento físico o nota artística final.
+
+## RC10 — Radio y realidades
+U o botón Radio del HUD abre el receptor; cinco frecuencias, dos ecos, interferencia y retorno automático. Investiga la cruz del bosque y el libro de difuntos para conocer sus frecuencias. Para la segunda señal, recoge la llave en la rectoría, lee el aviso de mantenimiento y diario del rector, y calibra el cuadro ficticio con la hora de la orden. El multímetro inicial es obligatorio. La activación genera ruido para la IA. La Memoria y La Carne cambian la iluminación, niebla y añaden geometría espectral no sólida; no hay todavía mapas alternativos ni rutas desbloqueadas. Los ecos se muestran como texto y no tienen voz ni audio. Guardado revisión 9, compatible con RC09 y anteriores.
+
+## Audio RC11
+Web Audio sintetizado original: cuatro frases armónicas de 12 segundos, cinco voces, tensión por peligro y estado paranormal, viento, motor, estática, pasos según terreno y efectos de combate/interacción. Paneo estéreo relativo al jugador, caída por distancia y filtrado por obstáculos para efectos puntuales. Música 25 %, efectos 45 %, silencio configurable en el menú, preferencias locales independientes del guardado. Requiere interacción para desbloquear audio. Sin voces grabadas ni reverberación física; mezcla y calidad auditiva pendientes de escucha real.
+
+## RC12 y RC13 — Campaña
+El capítulo I ofrece 13 objetivos y la transición narrativa a Los ausentes. El capítulo II añade seis objetivos: buzón del camino, carta de Mercè en Can Roure, pozo, cuaderno de Cal Freixe, eco a 107.9 MHz y regreso a Vigilia. Las dos masías son accesibles por rutas diseñadas a mano al norte de Vall Negra, sin teletransporte. El mapa se amplía de 24.624 a 31.920 m² de superficie delimitada. Hay 9 interiores, 25 indicios, 7 encuentros de las 3 especies existentes, 19 objetos recogibles y 4 refugios. Se añaden 83 árboles al sector norte y se simplifica la geometría de todos los árboles para preservar el presupuesto de 100.000 triángulos estáticos (99.584 medidos).
+
+El progreso de campaña queda persistido en la revisión 10 del guardado y se deriva de las evidencias anteriores al migrar. Los cambios de realidad ya no invalidan capítulos cerrados. Los encuentros y la exploración anticipada son libres; no se exige combatir. El capítulo II termina con texto narrativo, no una cinemática. Las voces se presentan por escrito. Los modelos de masías y la vegetación son originales pero todavía provisionales. Pruebas: 103/103 Node, 40 renderizados Mesa GLES, shaders 2/2, build 29 módulos. Chromium bloqueado por política; sin partida completa ni publicación en GitHub.
+
+## RC14 — La voz entre los árboles
+El tercer capítulo incorpora cinco objetivos, dos senderos rituales, cinco lugares de investigación y nueve elementos de ruinas con colisiones. El puzle exige leer la inscripción, activar raíz, hueso y campana en orden y usar la radio a 88.1 MHz en el altar. Los errores reinician los signos y generan ruido. El Oyente es ciego y se guía por sonidos. Dos recursos nuevos. Revisión 11 de guardados, con migración desde RC13. 109 pruebas Node y build de 30 módulos; navegador pendiente.

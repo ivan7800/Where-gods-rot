@@ -1,0 +1,92 @@
+
+> where-gods-rot-404@0.1.0-rc.1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: safe spawn, no investigation until near a point
+ok 1 - safe spawn, no investigation until near a point
+  ---
+  duration_ms: 1.84927
+  type: 'test'
+  ...
+# Subtest: movement and sprint with inherited locomotion
+ok 2 - movement and sprint with inherited locomotion
+  ---
+  duration_ms: 5.806467
+  type: 'test'
+  ...
+# Subtest: diagonal target is normalized, stop immediately
+ok 3 - diagonal target is normalized, stop immediately
+  ---
+  duration_ms: 0.181399
+  type: 'test'
+  ...
+# Subtest: turn and camera gait
+ok 4 - turn and camera gait
+  ---
+  duration_ms: 2.946028
+  type: 'test'
+  ...
+# Subtest: invalid dt and inputs cannot corrupt state
+ok 5 - invalid dt and inputs cannot corrupt state
+  ---
+  duration_ms: 0.296074
+  type: 'test'
+  ...
+# Subtest: buildings, tree trunks, low walls and boundaries block
+ok 6 - buildings, tree trunks, low walls and boundaries block
+  ---
+  duration_ms: 5.3442
+  type: 'test'
+  ...
+# Subtest: repeated walking cannot penetrate wall
+ok 7 - repeated walking cannot penetrate wall
+  ---
+  duration_ms: 3.912508
+  type: 'test'
+  ...
+# Subtest: each clue reachable from spawn on a half-metre navigation grid
+ok 8 - each clue reachable from spawn on a half-metre navigation grid
+  ---
+  duration_ms: 943.867963
+  type: 'test'
+  ...
+# Subtest: clues unique and completion requires all four
+ok 9 - clues unique and completion requires all four
+  ---
+  duration_ms: 0.72763
+  type: 'test'
+  ...
+# Subtest: save round trip, separate namespace
+ok 10 - save round trip, separate namespace
+  ---
+  duration_ms: 1.044963
+  type: 'test'
+  ...
+# Subtest: invalid saves and unknown clues rejected
+ok 11 - invalid saves and unknown clues rejected
+  ---
+  duration_ms: 0.995951
+  type: 'test'
+  ...
+# Subtest: inherited navigation plans a safe deterministic detour
+ok 12 - inherited navigation plans a safe deterministic detour
+  ---
+  duration_ms: 1.821412
+  type: 'test'
+  ...
+# Subtest: geometry is finite, triangle aligned and deterministic
+ok 13 - geometry is finite, triangle aligned and deterministic
+  ---
+  duration_ms: 486.735082
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1568.21324
