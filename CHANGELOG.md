@@ -1,3 +1,8 @@
+## 0.1.0-rc.22 — La madre de las raíces
+
+- Capítulo XI, santuario natural, primer jefe original de dos fases, ataques anunciados, ventana de vulnerabilidad y resolución ritual alternativa.
+- Guardado compatible con RC21 y persistencia de resultado; marcador de mapa y HUD.
+
 # RC21 — El corazón de la montaña
 - Cámara ancestral, ramal minero, tres marcas, nuevo eco, una batería y geometría orgánica original.
 - Capítulo X con cuatro objetivos y guardado rev. 18; migración de posiciones previas dentro de la cámara.

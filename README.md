@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.21 — El corazón de la montaña** · Capítulos I–X con 55 objetivos; campaña en desarrollo.
+**0.1.0-rc.22 — La madre de las raíces** · Capítulos I–XI con 58 objetivos; campaña en desarrollo.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC22 — La madre de las raíces
+
+Desde el altar de las voces, sigue el nuevo sendero al norte. Lee la inscripción y activa el umbral (E). La Madre anuncia sus ataques con un círculo de raíces. Sal del área y golpea durante la recuperación, o toca las piedras este y oeste en orden para recuperar los nombres sin destruirla. El jefe cambia a fase II al llegar a la mitad de salud. La resolución persiste.
 
 ## RC21 — El corazón de la montaña
 Cámara ancestral cubierta junto a Mina 17. Sigue el ramal, lee la inscripción, abre el umbral y activa piedra, raíz y corazón en ese orden. Sintoniza 103.1 MHz ante el corazón y vuelve a la Vigilia. Raíces poligonales, roca fracturada, manifestación exclusiva en La Carne y pilas. El espacio sigue en el plano horizontal del motor; no hay descenso vertical ni jefe nuevo.

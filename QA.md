@@ -1,3 +1,9 @@
+# RC22 — verificación local
+- 149/149 pruebas Node (144 regresiones, 5 nuevas); 106.809 triángulos estáticos, jefe 394 triángulos en descanso; shaders GLES 2/2; build 39 módulos.
+- Probadas secuencias de combate y ritual, ataques esquivables, colisión del cuerpo y persistencia de ambas resoluciones. Smoke ampliado, pendiente de ejecutar en CI.
+- Jefe estacionario con ataques de área; no hay animación esquelética ni audio exclusivo. No se ha medido FPS en GPU física.
+- RC21: Actions 47093632024 y 47093630826 correctas.
+
 # RC21 — verificación local
 - 144 pruebas Node (139 regresiones + 5 nuevas), 106.569 triángulos estáticos, shaders GLES 2/2, build 37 módulos.
 - Pruebas de ruta, colisiones y navegación continua, orden de marcas, frecuencia, retorno y guardado rev. 18. Smoke de Chromium ampliado para X; pendiente de CI.
