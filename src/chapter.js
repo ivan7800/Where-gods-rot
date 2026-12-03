@@ -8,7 +8,7 @@ export const beats=[
  {id:'forest',title:'Diecisiete cortes',hint:'Toma el sendero occidental hacia la cruz del bosque.'},
  {id:'memory',title:'La voz de tu hermano',hint:'Junto a la cruz, abre la radio (U), sintoniza 91.7 MHz y escucha.'},
  {id:'inside-rectory',title:'El secreto del rector',hint:'Investiga la rectoría, al norte de la iglesia.'},
- {id:'key',title:'La llave de servicio',hint:'Recoge la llave en la rectoría (Q). Si la bolsa está llena, usa o descarta un objeto no esencial.'},
+ {id:'key',title:'La llave de servicio',hint:'Recoge la llave en la rectoría (Q). Se guarda en el bolsillo de herramientas, incluso con la bolsa llena.'},
  {id:'relay',title:'El circuito',hint:'En la rectoría abre la radio y calibra el cuadro con la hora de la orden.'},
  {id:'church',title:'Los nombres',hint:'Examina la puerta de la iglesia.'},
  {id:'inside-church',title:'El libro de difuntos',hint:'Entra en la iglesia e investiga el altar.'},

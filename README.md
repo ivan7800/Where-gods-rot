@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.29 — Echoes of the Forgotten** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.30 — The Price of Remembering** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC30 — The Price of Remembering
+
+Pistas de investigación en el diario, ocho recursos opcionales, dos nuevos refugios y bolsillo separado para los objetos esenciales. Se conservan las secuencias, las cuatro rutas de desenlace y el formato de guardado.
 
 ## RC29 — Echoes of the Forgotten
 

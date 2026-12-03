@@ -1,4 +1,5 @@
 import {chooseEnding,endings} from './ending.js';
+import {puzzleJournal} from './puzzle-journal.js';
 import {describeLastMemory} from './last-memory.js';
 import {intro,finale} from './chapter.js';
 import {witnessActive,witnessNear,witnessPhase} from './primordial.js';
@@ -39,7 +40,7 @@ function doorAction(){tell(toggleDoor(state));save();}
 function bikeAction(){tell(toggleBike(state));if(state.mounted)state.realm=0;if(!state.mounted&&state.charge<=0)state.torch=false;save();}
 function refuge(){const p=nearSafe(state);if(!p){tell('Acércate a un refugio marcado en el mapa.');return;}tell(save(CHECKPOINT)?`Refugio guardado · ${p.name}`:'No se pudo guardar el refugio.');save();}
 function inventory(){renderInventory(state,id=>{const t=Object.hasOwn(weapons,id)?equip(state,id):useItem(state,id);$('itemStatus').textContent=t;save();inventory();$('inventoryList').querySelector(`[data-item="${id}"]`)?.focus();},id=>{if(!confirm('¿Descartar una unidad de este objeto definitivamente?'))return;$('itemStatus').textContent=discard(state,id);save();inventory();});}
-function openField(m){if(!['play','paused'].includes(mode))return;returnMode=mode;setMode(m);if(m==='inventory'){$('itemStatus').textContent='';inventory();}if(m==='journal')renderJournal(state,p=>showNote(describeLastMemory(state,p),'journal'));if(m==='map')renderMap(state);$(m).querySelector('button')?.focus();}
+function openField(m){if(!['play','paused'].includes(mode))return;returnMode=mode;setMode(m);if(m==='inventory'){$('itemStatus').textContent='';inventory();}if(m==='journal')renderJournal(state,p=>showNote(puzzleJournal(state,describeLastMemory(state,p)),'journal'));if(m==='map')renderMap(state);$(m).querySelector('button')?.focus();}
 function refreshRadio(){const a=signal(state);$('frequency').textContent=bands[state.band].toFixed(1)+' MHz';$('signal').textContent=a?'Señal localizada · '+(a.realm===1?'MEMORIA':'CARNE'):'Estática · busca indicios';$('radioRealm').textContent=['Vigilia','Memoria','Carne'][state.realm]+' · Interferencia '+Math.ceil(state.exposure)+'%';$('relayControls').hidden=!nearTerminal(state);$('radioActivate').textContent=state.realm?'Volver a la Vigilia':'Escuchar señal';}
 function openRadio(){if(mode!=='play'||state.mounted)return;returnMode='play';$('radioMessage').textContent='';setMode('radio');refreshRadio();}
 $('openRadio').onclick=openRadio;$('closeRadio').onclick=()=>setMode('play');$('freqPrev').onclick=()=>{tune(state,-1);audio.cue('radio',state);refreshRadio();save();};$('freqNext').onclick=()=>{tune(state,1);audio.cue('radio',state);refreshRadio();save();};$('radioActivate').onclick=()=>{const old=state.realm;$('radioMessage').textContent=activate(state);if(old!==state.realm)audio.cue('realm',state);refreshRadio();save();};for(const b of document.querySelectorAll('[data-setting]'))b.onclick=()=>{$('radioMessage').textContent=calibrate(state,Number(b.dataset.setting));refreshRadio();save();};

@@ -1,3 +1,10 @@
+## 0.1.0-rc.30 — The Price of Remembering
+
+- Ocho suministros opcionales distribuidos desde el embalse al santuario primordial; dos refugios nuevos en los caminos de la mina y los custodios.
+- Llave y multímetro en bolsillo esencial separado de los ocho espacios ordinarios, sin cambiar el formato de guardado.
+- Cinco objetivos de puzles revisados, dos inscripciones deductivas y diario que distingue seis mecanismos visitados de los resueltos; campana y piedras de guardianes sin revelaciones prematuras.
+- 189/189 pruebas locales, sintaxis JS y build de 46 módulos, shaders GLES 2/2. Sin cambios en la campaña, finales ni parámetros de daño.
+
 ## 0.1.0-rc.29 — Echoes of the Forgotten
 
 - Diez motivos musicales regionales, cinco voces, variaciones por realidad y peligro, silencios y transiciones suaves.

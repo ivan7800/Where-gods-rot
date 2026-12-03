@@ -1,3 +1,9 @@
+# RC30 — verificación local
+- 189/189 pruebas Node (182 regresiones, dos adaptadas al nuevo bolsillo, y siete nuevas). Sintaxis JS correcta, build Pages de 46 módulos y shaders GLES 2/2 en Mesa llvmpipe.
+- Todas las posiciones de suministros y refugios son accesibles en las comprobaciones; la prueba de navegación con puertas abiertas sigue pasando. Los ocho suministros nuevos son finitos, cuatro son cartuchos. Dos refugios de guardado manual fuera de las arenas de los jefes; no son zonas de inmunidad.
+- El diario oculta resultados no confirmados de seis secuencias, campana y cuatro piedras rituales; los indicios visitados conservan sus IDs para no romper guardados ni detección de radio. No se altera el orden de las secuencias.
+- RC29: Quality y publicación por rama correctos; Browser en ejecución en la última comprobación. RC30: pendiente de CI. No se certifica el equilibrio de una partida real de 14 capítulos, ni se añaden nuevos enemigos o niveles de dificultad.
+
 # RC29 — verificación local
 - 182/182 pruebas Node (177 regresiones y 5 nuevas); sintaxis JS y build de 45 módulos. Pruebas de zonas, motivos, acústica, eventos de jefes y grafo Web Audio simulado.
 - RC28: Quality y Browser correctos, publicación por rama correcta; el deploy duplicado falló al buscar el artefacto github-pages. RC29 pendiente de CI.
