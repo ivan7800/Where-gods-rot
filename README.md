@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.30 — The Price of Remembering** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.31 — Definitive Interface** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC31 — Definitive Interface
+
+Menús y ajustes navegables mediante mando estándar: cruceta o stick izquierdo, A aceptar, B volver, izquierda/derecha para controles deslizantes y listas. LB + X abre la radio. Ajustes desde pausa, texto ampliado, contraste, filtros reducidos y zona muerta persistentes. Las confirmaciones destructivas son internas y empiezan en Cancelar. Los guardados mantienen su esquema.
 
 ## RC30 — The Price of Remembering
 

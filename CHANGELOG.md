@@ -1,3 +1,9 @@
+## 0.1.0-rc.31 — Definitive Interface
+
+- Navegación con mando en menú y paneles, cruceta/stick, ajustes de listas y deslizadores, LB + X radio. Confirmaciones internas con cancelación segura.
+- Ajustes desde pausa, texto ampliado, alto contraste, reducción de filtros de pantalla y zona muerta persistentes; presentación de menú, HUD, mapa y epílogo.
+- 194/194 pruebas locales; 47 módulos, shaders GLES 2/2; prueba de navegador ampliada, pendiente de CI.
+
 ## 0.1.0-rc.30 — The Price of Remembering
 
 - Ocho suministros opcionales distribuidos desde el embalse al santuario primordial; dos refugios nuevos en los caminos de la mina y los custodios.

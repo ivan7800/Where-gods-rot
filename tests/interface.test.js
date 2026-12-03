@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readUI,defaultUI,axis,menuDirection,nextFocus,adjustValue,padIntent} from '../src/interface.js';
+test('UI preferences are independent, validated and recover from invalid storage',()=>{assert.deepEqual(readUI('{'),defaultUI);assert.deepEqual(readUI('{"largeText":true,"contrast":"yes","reduceFilters":true,"deadzone":9}'),{largeText:true,contrast:false,reduceFilters:true,deadzone:.4});assert.equal(readUI({deadzone:0}).deadzone,.1);});
+test('adjustable deadzone clamps unsafe axes',()=>{assert.equal(axis(.18),0);assert.equal(axis(.35,.4),0);assert.equal(axis(-.6,.4),-.6);assert.equal(axis(Infinity),0);assert.equal(axis(2),1);});
+test('menu stick hysteresis only triggers on a new direction',()=>{const none=()=>false;let p=padIntent(none,[0,-.8],[0,0]);assert.equal(p.vertical,-1);p=padIntent(none,[0,-.5],p.next);assert.equal(p.vertical,0);p=padIntent(none,[0,.1],p.next);assert.deepEqual(p.next,[0,0]);p=padIntent(none,[0,-.8],p.next);assert.equal(p.vertical,-1);assert.deepEqual(menuDirection([-.9,.9]),[-1,1]);});
+test('focus cycles, settings adjust within bounds, disabled controls excluded by caller',()=>{assert.equal(nextFocus(0,-1,1),-1);assert.equal(nextFocus(3,-1,-1),2);assert.equal(nextFocus(3,2,1),0);assert.equal(adjustValue('select',0,-1,{count:3}),0);assert.equal(adjustValue('select',1,1,{count:3}),2);assert.equal(adjustValue('range',98,1),100);assert.equal(adjustValue('range',10,-1,{min:10,max:40,step:1}),10);});
+test('D-pad, back and accept map to explicit menu intent',()=>{const p=padIntent(i=>[0,1,14].includes(i),[0,0],[0,0]);assert.equal(p.back,true);assert.equal(p.activate,true);assert.equal(p.horizontal,-1);});

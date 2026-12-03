@@ -1,3 +1,9 @@
+# RC31 — verificación local
+- 194/194 pruebas Node (189 regresiones y 5 nuevas); sintaxis JS/Python, build de 47 módulos y shaders GLES 2/2.
+- Preferencias independientes, navegación de foco, histéresis del stick, zona muerta y ajustes acotados. Smoke remoto ampliado: mando simulado, ajustes desde pausa y confirmación/cancelación sin sobrescribir guardados.
+- Chromium local bloqueado al acceder al servidor HTTP (ERR_BLOCKED_BY_ADMINISTRATOR); no se ha ejecutado smoke local. Falta prueba de mando físico, captura en navegador y validación de accesibilidad con usuarios. No se añade traducción, remapeo completo ni pantalla táctil.
+- RC30: publicación por rama correcta, Quality/Browser en curso en la última comprobación inicial. No se cambia formato de guardado, geometría ni campaña.
+
 # RC30 — verificación local
 - 189/189 pruebas Node (182 regresiones, dos adaptadas al nuevo bolsillo, y siete nuevas). Sintaxis JS correcta, build Pages de 46 módulos y shaders GLES 2/2 en Mesa llvmpipe.
 - Todas las posiciones de suministros y refugios son accesibles en las comprobaciones; la prueba de navegación con puertas abiertas sigue pasando. Los ocho suministros nuevos son finitos, cuatro son cartuchos. Dos refugios de guardado manual fuera de las arenas de los jefes; no son zonas de inmunidad.
