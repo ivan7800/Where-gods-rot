@@ -1,0 +1,8 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+PSX Premium : compile + link OK
+Flashlight depth : compile + link OK
+Static vertices: 329643
+rc37-surgeon render OK
+rc37-abbot render OK
+rc37-buried render OK

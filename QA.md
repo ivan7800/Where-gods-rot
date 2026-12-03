@@ -1,3 +1,9 @@
+# RC37 — verificación local
+- 222/222 pruebas Node (216 anteriores, tres adaptadas al nuevo contenido, seis nuevas); integración de las tres resoluciones pacíficas, tres resoluciones por combate y los cuatro finales originales, 187 restauraciones válidas. Las pruebas integradas preparan posiciones y no equivalen a partida continua.
+- Nueve sitios accesibles, alejados de indicios imprescindibles y refugios; sin nuevos bloqueos estáticos. Tres formas de daño, esquiva, dos fases, colisión circular a pie, estados y audio simulados. Las arenas se recolocaron tras comprobar iluminación, árboles y pendientes en renders GLES reales.
+- 109.881 triángulos estáticos, 54 módulos, sintaxis JS/Python y shaders GLES 2/2. Tres vistas de los modelos (Mesa llvmpipe), no capturas de navegador. Sin mediciones de FPS ni mezcla audible física. Guardado revisión 23; se mantienen los guardados anteriores y los finales.
+- RC36: publicación por rama del último commit confirmada; Quality/Browser en curso en primera consulta. RC37 pendiente de CI. Tres jefes nuevos estacionarios y opcionales, arte procedural; no se certifica GOLD ni 9,5/10.
+
 # RC36 — verificación local
 - 216/216 pruebas Node (210 anteriores, tres ampliadas para diez especies, seis nuevas); sintaxis JS/Python y build de 51 módulos correctos. Dos shaders GLES compilados y enlazados.
 - Cuatro renderizados reales Mesa, 109.881 triángulos estáticos sin cambios. Ajuste visual de brillo y placas tras revisión.

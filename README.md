@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.36 — The Things Beneath** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.37 — The Ancient Guardians** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC37 — The Ancient Guardians
+
+Tres encuentros opcionales (El Cirujano, El Abad sin Rostro y El Dios Sepultado), desbloqueados tras los capítulos IV, VI y X. Cada uno tiene dos fases, advertencias geométricas, sonido propio y una vía ritual sin gastar munición. El mapa muestra sus zonas; las notas de región indican su ubicación. Los cuatro finales originales no cambian. Revisión de guardado 23 compatible con las anteriores.
 
 ## RC36 — The Things Beneath
 

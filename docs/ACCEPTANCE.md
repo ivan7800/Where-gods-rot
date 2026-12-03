@@ -35,3 +35,6 @@ El nuevo inicio valida el snapshot antes de escribir. Web Storage solo es atómi
 
 ## Actualización RC36
 Diez de 16 especies y 19 encuentros fijos. Dos de cinco jefes. No se modifica la campaña ni el guardado. Se mantiene la aceptación manual pendiente.
+
+## Actualización RC37
+Cinco de cinco jefes previstos (tres nuevos opcionales, estacionarios y con resolución alternativa), diez de 16 especies. 222 pruebas locales y 187 restauraciones de integración. Guardado revisión 23. Faltan la validación remota y la aceptación manual, traducción inglesa, seis especies y medición de duración.

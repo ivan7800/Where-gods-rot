@@ -15,6 +15,7 @@ import {repeaterOrder} from '../src/repeater.js';
 import {mineOrder} from '../src/mine.js';
 import {cavernOrder} from '../src/cavern.js';
 import {chooseEnding} from '../src/ending.js';
+import {guardians,guardianSites} from '../src/guardian-data.js';
 import {equip,attack} from '../src/combat.js';
 function memoryStorage(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};}
 test('invalid or dead snapshots never overwrite a playable save or refuge',()=>{const store=memoryStorage(),s=newGame();for(const key of [SAVE_KEY,SAVE_KEY+'.refuge']){assert.ok(writePlayable(store,key,s));const before=store.getItem(key);for(const patch of [{health:0},{x:999},{inventory:{tool:1,battery:99}},{found:['not-a-clue']}]){assert.equal(writePlayable(store,key,{...s,...patch}),false);assert.equal(store.getItem(key),before);}assert.deepEqual(readPlayable(store,key),s);}const dead=newGame();dead.health=0;store.setItem('dead',serialize(dead));assert.equal(readPlayable(store,'dead'),null);assert.equal(readPlayable({getItem(){throw Error('denied');}},SAVE_KEY),null);assert.equal(writePlayable({setItem(){throw Error('quota');}},SAVE_KEY,s),false);});
@@ -41,9 +42,14 @@ test('complete campaign from a new game with real interactions and save round-tr
  visit('mine-board');for(const id of mineOrder)visit(id);echo('mine-echo');cleared(9);
  visit('cavern-board');for(const id of cavernOrder)visit(id);echo('cavern-echo');cleared(10);
  const base=serialize(s),results=new Set();
+ for(const d of guardians){const p=guardianSites.filter(p=>p.guardian===d.id);visit(p[0].id);visit(p[1].id);visit(p[2].id);assert.equal(s.guardians[d.id].outcome,'remembered');cleared(10);}
+ s=restore(base);
+ for(const d of guardians){visit(`guardian-${d.id}-start`);Object.assign(s,{x:d.x,z:d.z-d.radius-.4,yaw:0});for(let i=0;i<9&&!s.guardians[d.id].outcome;i++){const hp=s.guardians[d.id].hp;attack(s);assert.ok(s.guardians[d.id].hp<hp,d.id);persist();}assert.equal(s.guardians[d.id].outcome,'destroyed');cleared(10);}
+
+ const resolvedBase=serialize(s);
  function fight(key,x,z){Object.assign(s,{x,z,yaw:0});for(let i=0;i<8&&!s[key].outcome;i++){const hp=s[key].hp;attack(s);assert.ok(s[key].hp<hp,`attack ${key}`);persist();}assert.equal(s[key].hp,0);}
  for(const [mother,witness,choice,expected] of [[false,false,'leave','release'],[false,true,'leave','silence'],[true,false,'carry','debt'],[true,true,'carry','ruin']]){
-  s=restore(base);visit('mother-board');visit('mother-start');if(mother)fight('mother',-62,154.6);else{visit('mother-east');visit('mother-west');}cleared(11);
+  s=restore(resolvedBase);visit('mother-board');visit('mother-start');if(mother)fight('mother',-62,154.6);else{visit('mother-east');visit('mother-west');}cleared(11);
   visit('primordial-board');visit('witness-start');if(witness)fight('witness',-61,180.6);else{visit('witness-west');visit('witness-east');}visit('primordial-truth');cleared(12);
   visit('last-plaque');echo('last-echo',false);visit('last-roots');visit('last-name');back();cleared(13);
   visit('final-road');assert.ok(chooseEnding(s,choice));persist();cleared(14);assert.equal(s.ending.id,expected);assert.ok(campaign(s).finished);results.add(s.ending.id);

@@ -1,3 +1,9 @@
+## 0.1.0-rc.37 — The Ancient Guardians
+
+- Tres jefes opcionales originales: El Cirujano (línea de corte), El Abad sin Rostro (anillo) y El Dios Sepultado (círculo anclado al objetivo). Dos fases, ataques anunciados, núcleo vulnerable durante el descanso y dos ofrendas en orden como alternativa al combate.
+- Modelos procedurales originales, marcadores de interacción, mapa, avisos HUD, audio diferenciado y nueve indicios. Cinco jefes en total; los cuatro finales y los 69 objetivos obligatorios se conservan.
+- Guardado revisión 23, migración desde RC36 y corrección de compatibilidad de finales. 222/222 pruebas locales, 187 restauraciones en integración, tres renderizados y dos shaders correctos.
+
 ## 0.1.0-rc.36 — The Things Beneath
 
 - Cuatro especies, cuatro patrullas fijas, sonidos propios y pistas diegéticas; diez especies y 19 encuentros.
