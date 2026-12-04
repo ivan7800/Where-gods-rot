@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newGame,serialize,restore} from '../src/game.js';
 import {species,tactics,attackPose,tickCreatures,encounters} from '../src/creatures.js';
-import {Mesh,color} from '../src/mesh.js';
+import {Mesh,color,dressAtmosphere,atmosphereAnchors} from '../src/mesh.js';
+import {bossAtmosphere} from '../src/creature-detail.js';
 import {dressCreatures} from '../src/creature-art.js';
 import {dressMother} from '../src/mother.js';
 import {dressWitness} from '../src/primordial.js';
@@ -14,3 +15,6 @@ test('guardian warning poses progress independently of fixed damage zones',()=>{
 test('new transient tactics require no save migration',()=>{const s=newGame();const r=restore(serialize(s));assert.ok(r);assert.deepEqual(r.creatures,s.creatures);});
 test('listener sweeps around last known position; rooted scans without wandering',()=>{for(const type of ['listener','rooted']){const {s,a}=sim(type);Object.assign(a,{mode:'search',timer:0,memory:species[type].memory,target:[0,30]});s.z=100;for(let i=0;i<60;i++)tickCreatures(s,.05);assert.equal(a.mode,'search');assert.deepEqual(a.target,[0,30]);assert.equal(a.searching,true);if(type==='listener')assert.ok(Math.hypot(a.x,a.z-30)>.5);else assert.deepEqual([a.x,a.z],[0,30]);}});
 test('ambush pauses at authored patrol nodes but responds to fresh noise',()=>{for(const type of ['rooted','drowned']){const {s,a}=sim(type),def=encounters.find(e=>e.id===a.id);Object.assign(a,{mode:'patrol',timer:0,x:def.route[1][0],z:def.route[1][1],node:1});Object.assign(s,{x:a.x+3,z:a.z,walkSpeed:0,crouched:true,torch:false});a.yaw=-Math.PI/2;tickCreatures(s,.05);assert.equal(a.mode,'patrol');assert.equal(a.timer,tactics[type].ambush);s.walkSpeed=4;tickCreatures(s,.05);assert.equal(a.mode,'chase');}});
+
+test('five boss accent styles are deterministic, phase-specific, bounded and stop after resolution',()=>{for(const kind of ['surgeon','abbot','buried','mother','witness']){const p={x:0,y:0,z:0,kind,mode:'rest',timer:1,phase:1},a=new Mesh(),b=new Mesh(),w=new Mesh(),done=new Mesh();bossAtmosphere(a,color,p);bossAtmosphere(b,color,p);bossAtmosphere(w,color,{...p,mode:'warn',timer:.3,phase:2});bossAtmosphere(done,color,{...p,outcome:'destroyed'});assert.deepEqual(a.a,b.a);assert.ok(a.a.length>0&&a.a.length/30<200&&a.a.every(Number.isFinite));assert.notDeepEqual(a.a,w.a);assert.equal(done.a.length,0);assert.ok(w.a.every(Number.isFinite));}});
+test('environmental accents are anchored, bounded and change with time and realm',()=>{const s=newGame(),[x,z]=atmosphereAnchors[0];Object.assign(s,{x,z,animTime:0});const a=new Mesh(),b=new Mesh(),c=new Mesh(),far=new Mesh();dressAtmosphere(a,s,color);s.animTime=1;dressAtmosphere(b,s,color);s.realm=2;dressAtmosphere(c,s,color);dressAtmosphere(far,newGame(),color);assert.ok(a.a.length>0&&a.a.length/30<=atmosphereAnchors.length*16);assert.equal(a.a.length,b.a.length);assert.notDeepEqual(a.a,b.a);assert.notDeepEqual(b.a,c.a);assert.equal(far.a.length,0);assert.ok(c.a.every(Number.isFinite));});

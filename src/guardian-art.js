@@ -1,10 +1,11 @@
 import {guardians,guardianSites,guardianVisible} from './guardian-data.js';
 import {height} from './world.js';
+import {bossAtmosphere} from './creature-detail.js';
 import {dressGuardianWarnings,guardianPhase} from './guardians.js';
 // Hand-authored shapes in local coordinates; no static scene or collision changes.
 export function dressGuardians(m,s,c){for(const d of guardians){if(Math.hypot(s.x-d.x,s.z-d.z)>42)continue;const b=s.guardians?.[d.id];if(!b)continue;for(const p of guardianSites.filter(p=>p.guardian===d.id&&guardianVisible(s,p))){const y=height(p.x,p.z);m.tube([p.x,y+.02,p.z],[p.x,y+.46,p.z],.27,.20,c('625c50',56),6);m.tube([p.x,y+.46,p.z],[p.x,y+.54,p.z],.22,.16,c(s.found.includes(p.id)?'688267':'bfa074',9),6);}
 if(!b.started)continue;const y=height(d.x,d.z),h=b.outcome ? .28 : 1,u=b.mode==='warn'?1-Math.max(0,Math.min(1,b.timer/(d.windup*(guardianPhase(d,b)===2?.72:1)))):0;
-const shade=col=>Object.assign(c(col,50).map(v=>v*.49),{material:50});const pos=(x,yy,z)=>[d.x+x,y+yy*h+(height(d.x+x,d.z+z)-y)*Math.max(0,1-yy/.7),d.z+z],tube=(a,f,r,t,col,n=6)=>m.tube(pos(...a),pos(...f),r,t,shade(col),n),tri=(a,f,g,col)=>m.tri(pos(...a),pos(...f),pos(...g),shade(col));
+const shade=col=>Object.assign(c(col,50).map(v=>v*(b.outcome?.43:.69)),{material:50});const pos=(x,yy,z)=>[d.x+x,y+yy*h+(height(d.x+x,d.z+z)-y)*Math.max(0,1-yy/.7),d.z+z],tube=(a,f,r,t,col,n=6)=>m.tube(pos(...a),pos(...f),r,t,shade(col),n),tri=(a,f,g,col)=>m.tri(pos(...a),pos(...f),pos(...g),shade(col));
 if(d.id==='surgeon'){
  // A folded operating theatre: a wheeled frame with four articulated blade-limbs.
  for(const a of [-1,1]){tube([a*.47,.11,-.48],[a*.47,.11,.48],.17,.17,'383e3b',8);tube([a*.47,.25,0],[a*.30,1.35,0],.10,.19,'535d57');tube([a*.30,1.35,0],[a*.55,2.1,0],.19,.25,'8c8272');tri([a*.45,1.65,-.13],[a*.20,.65,-.30],[a*.03,1.7,-.34],'736c60');for(const off of [-.35,.35]){const elbow=[a*(.98+u*.36),2.25+off,-.27],tip=[a*(.88+u*.70),1.25+off,-.92-u*.38];tube([a*.47,2.1+off,0],elbow,.12,.08,'676e64');tube(elbow,tip,.08,.048,'a19b83');tri(tip,[tip[0]+a*.12,tip[1]-.1,tip[2]-.1],[tip[0]+a*.32,tip[1]-.48,tip[2]-.36],'b7ac97');}}
@@ -18,5 +19,5 @@ if(d.id==='surgeon'){
  // A mineral organism, asymmetric ribs and a suspended blackened heart.
  tube([0,.12,0],[0,1.35,0],.89,.55,'463831',9);tube([0,1.35,0],[0,2.74,0],.55,.29,'59473c',9);for(let i=0;i<9;i++){const a=i*Math.PI*2/9,dx=Math.cos(a),dz=Math.sin(a),k=i%3*.25;const p=[dx*1.52,.05,dz*1.52],q=[dx*(1.12+u*.22),1.22+k,dz*(1.12+u*.22)],r=[dx*.50,2.65+k,dz*.50],t=[dx*.85,3.45+k+u*.4,dz*.85];tube(p,q,.24,.17,'66554b');tube(q,r,.17,.13,'887762');tube(r,t,.13,.025,'a08b72');tri(q,r,[dx*.60,1.5,dz*.60],'66544c');}tube([0,1.12,-.55],[0,1.69,-.69],.36,.40,b.mode==='rest'?'a9684e':'61443b',9);tube([0,1.69,-.69],[0,2.04,-.52],.40,.13,'795045',9);
  }
- if(!b.outcome){const heart=c(b.mode==='rest'?'946039':'4d352b',b.mode==='rest'?9:50);m.tube(pos(0,1.35,-.57),pos(0,1.6,-.57),.12,.16,heart,7);dressGuardianWarnings(m,d,b,c);}
+ if(!b.outcome){const heart=c(b.mode==='rest'?'946039':'4d352b',b.mode==='rest'?9:50);m.tube(pos(0,1.35,-.57),pos(0,1.6,-.57),.12,.16,heart,7);bossAtmosphere(m,c,{x:d.x,y,z:d.z,kind:d.id,mode:b.mode,timer:b.timer,phase:guardianPhase(d,b),outcome:b.outcome});dressGuardianWarnings(m,d,b,c);}
 }}

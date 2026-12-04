@@ -61,3 +61,6 @@ RC40 con corrección de brazos: Quality, Browser y Deploy superados (47309657992
 
 ## RC42 — Creature Intelligence
 RC41 Quality: 245/246, fallo de etiqueta de versión corregido sin relajar CSP. RC42: mejora navegación y recuperación de patrulla, cuatro pruebas nuevas; CI pendiente. Verificar persecuciones reales, pasos estrechos y rendimiento físico; no GOLD.
+
+## RC43 — Cinematic Horror
+RC42 Quality 250/250. RC43: acentos de los cinco jefes, material emisivo cromático y motas de escena. Dos regresiones nuevas, CI pendiente. Sin cambio en daño, hitboxes ni guardados. Revisión artística y física pendiente, no GOLD.

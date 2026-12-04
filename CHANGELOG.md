@@ -1,3 +1,8 @@
+## 0.1.0-rc.43 — Cinematic Horror
+
+- Acentos de fase de cinco jefes, partículas suspendidas y contraste de los tres custodios opcionales; motas deterministas localizadas, material de emisión cromática moderada.
+- Se preservan avisos de daño, arenas, colisiones y guardados. Dos nuevas regresiones previstas (252), CI y revisión visual pendientes.
+
 ## 0.1.0-rc.42 — Creature Intelligence
 
 - Destinos accesibles, actualización de rutas, esquiva lateral y recuperación de patrulla sin teletransporte. Se conservan perfiles, encuentros y ataques.

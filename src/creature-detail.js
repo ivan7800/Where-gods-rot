@@ -49,3 +49,38 @@ export function witnessDetail(m,x,y,z,h,c){
  // Segmented outer iris rim; no change to the original luminous target.
  for(let i=0;i<16;i++){const a=i*Math.PI/8,b=a+.26,p=t=>[x+Math.cos(t)*.67,y+2.15*h+Math.sin(t)*.67,z-.57];m.tube(p(a),p(b),.036,.022,bone,5);}
 }
+
+// RC43: bounded diegetic accents. Fixed local anchors, no hitboxes or randomness.
+// The core is readable from all sides; warning and recovery use different palettes.
+const bossPalettes={surgeon:['9ab5ad','bb8167'],abbot:['b6a879','bd7955'],buried:['b98968','ad5b49'],mother:['bd9160','b76c4c'],witness:['a9b5b4','c27158']};
+export function bossAtmosphere(m,c,{x,y,z,kind,mode,timer,phase=1,outcome=null}){
+ if(outcome||!bossPalettes[kind]||!['warn','rest'].includes(mode))return;
+ const [rest,warn]=bossPalettes[kind],warning=mode==='warn',t=Number.isFinite(timer)?timer:0;
+ const hue=warning?warn:rest,glow=c(hue,63),dim=c(hue,50),n=phase===2?12:8;
+ const pulse=.5+.5*Math.sin(t*5),rise=warning?.35:.12;
+ // Small suspended fragments, sparse enough to leave the telegraph visible.
+ for(let i=0;i<n;i++){
+  const a=i*Math.PI*2/n+(warning?-t*.25:t*.12),r=1.05+(i%3)*.22+(warning?.18*pulse:0);
+  const px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,py=y+.45+(i%4)*.43+rise*Math.sin(t*3+i);
+  const w=.026+(i%2)*.012;
+  const u=[Math.cos(a)*w,0,Math.sin(a)*w],p=[px,py+w*2,pz],q=[px,py-w*2,pz],l=[px-u[0],py,pz-u[2]],rgt=[px+u[0],py,pz+u[2]];
+  m.tri(p,l,rgt,glow);m.tri(q,rgt,l,dim);
+  m.tri(p,[px-u[2],py,pz+u[0]],[px+u[2],py,pz-u[0]],glow);
+ }
+ // Short radial ribs around the central body, not the damage boundary.
+ for(let i=0;i<6;i++){
+  const a=i*Math.PI/3,dx=Math.cos(a),dz=Math.sin(a),r=.47+(warning?.05*pulse:0);
+  m.tube([x+dx*r,y+.65,z+dz*r],[x+dx*(r+.10),y+.92+.10*pulse,z+dz*(r+.10)],.021,.009,warning?dim:glow,4);
+ }
+}
+// Deterministic anchored environmental motes, never attached to the camera.
+export function atmosphereMotes(m,c,{x,y,z,realm=0,time=0,seed=0}){
+ const tint=c(realm===2?'a15e54':realm===1?'b19a77':'82958e',63),t=Number.isFinite(time)?time:0;
+ for(let i=0;i<8;i++){
+  const a=i*2.399+seed*.71,r=.55+(i%4)*.37;
+  const px=x+Math.cos(a)*r+.19*Math.sin(t*.8+i),pz=z+Math.sin(a)*r+.13*Math.cos(t*.6+i);
+  const py=y+.35+(i%5)*.24+.09*Math.sin(t*1.1+i),w=.012+(i%3)*.006;
+  m.tri([px-w,py,pz],[px+w,py,pz],[px,py+w*2,pz],tint);
+  m.tri([px,py,pz-w],[px,py,pz+w],[px,py+w*2,pz],tint);
+ }
+}

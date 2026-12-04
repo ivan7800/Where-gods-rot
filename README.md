@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.42 — Creature Intelligence** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.43 — Cinematic Horror** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC43 — Cinematic Horror
+
+Cinco custodios con partículas y acentos cromáticos dependientes de fase y estado, mayor legibilidad de los tres opcionales y motas ambientales en anclajes fijos. Material emisivo moderado, sin luces de destello ni cambios en hitboxes, avisos de daño, geometría estática o guardados. CI y revisión visual pendientes.
 
 ## RC42 — Creature Intelligence
 

@@ -1,3 +1,7 @@
+# RC43 — Cinematic Horror
+- RC42: 250/250 en Quality (47319874122), sintaxis y build de 58 módulos; Browser pendiente al consultar. RC43 añade dos pruebas previstas, 252 en total. Sin ejecución local completa ni capturas reales; consultar Actions.
+- Partículas y acentos exclusivamente visuales, acotados, sin alteración de simulación, geometría estática ni guardados. Verificar contraste, legibilidad de avisos y rendimiento en GPU real. No GOLD.
+
 # RC42 — Creature Intelligence
 - RC41 Quality: 245/246, único fallo en release-hardening por etiqueta RC40 fija (run 47319479051). Se generaliza esa prueba sin reducir controles CSP. RC42: cuatro regresiones nuevas, 250 previstas; CI pendiente, no ejecución local completa ni aceptación física.
 - Navegación con objetivo proyectado, esquiva determinista y recuperación de patrulla. Sin alterar daño, perfiles perceptivos, encuentros, campaña ni guardados.
