@@ -37,7 +37,9 @@ with tempfile.TemporaryDirectory() as tmp:
   gl('Uniform1i',None,I,I)(loc(main,b'realm'),v.get('realm',0));vec('lamps[0]',data['lamps']);gl('Uniform1i',None,I,I)(loc(main,b'torch'),int(torch));gl('ActiveTexture',None,U)(0x84C0);gl('BindTexture',None,U,U)(0x0DE1,tex);gl('Uniform1i',None,I,I)(loc(main,b'shadowTex'),0);draw_world(v,'cameraChunks',culled)
   draw(doors[v['name']]);draw(actors[v['name']])
   raw=(C.c_ubyte*(640*480*4))();gl('ReadPixels',None,I,I,I,I,U,U,P)(0,0,640,480,0x1908,0x1401,raw);err=gl('GetError',U)();assert err==0,hex(err);return Image.frombytes('RGBA',(640,480),bytes(raw)).transpose(Image.Transpose.FLIP_TOP_BOTTOM).convert('RGB')
+ selected={n.strip() for n in os.environ.get('WGR_VIEW_FILTER','').split(',') if n.strip()}
  for v in data['views']:
+  if selected and v['name'] not in selected: continue
   img=render(v);assert len(img.getcolors(640*480))>100;img.save(out/(v['name']+'.png'));print(v['name'],'render OK')
   if partition:
    opt=render(v,culled=True);diff=ImageChops.difference(img,opt);changed=640*480-sum(n for n,rgb in diff.getcolors(640*480) if rgb==(0,0,0));c=sum(x['count'] for x in v['cameraChunks']);sh=sum(x['count'] for x in v['shadowChunks']);print(f"  camera {c}/{world[1]}, shadow {sh}/{world[1]}, changed pixels {changed}/{640*480}");opt.save(out/(v['name']+'-culled.png'))

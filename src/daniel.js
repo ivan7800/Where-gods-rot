@@ -32,6 +32,19 @@ export function buildDaniel(s,Mesh,color){const m=new Mesh(),p=characterPose(s);
  // Front zipper, lapels, breast pockets, cuffs, belt and canvas tool bag.
  const front=z+L*.6+.14;m.box(0,y+.04,front,.018,.39,.018,metal);m.box(0,y-.07,z+.118,.35,.048,.035,jacketDark);m.box(0,y-.063,z+.143,.06,.044,.019,metal);
  for(const sign of [-1,1]){const x=sign*.106;m.box(x,y+.22,front+.004,.119,.105,.025,jacketDark);m.box(x,y+.303,front+.022,.13,.03,.025,jacketLight);m.tri([sign*.024,y+.53,z+L+.087],[sign*.12,y+.47,z+L+.121],[sign*.052,y+.34,front+.028],shirt);m.box(sign*.16,y+.065,front-.01,.063,.105,.025,jacketDark);}
+ // A field technician's worn cross-body strap and split coat hem remain readable
+ // at the actual 480p presentation resolution, without adding collision geometry.
+ const canvas=c('756549'),seam=c('a18b68'),harness=c('433d34');
+ m.tube([-.172,y+.475,front+.015],[.145,y-.058,front+.018],.022,.022,canvas,6);
+ m.box(.085,y+.05,front+.051,.085,.064,.023,harness);
+ m.box(.085,y+.072,front+.068,.048,.018,.012,seam);
+ for(const sign of [-1,1]){
+  const swing=Math.sin((s.walkPhase||0)+(sign>0?Math.PI:0))*(s.poseBlend||0)*.035;
+  m.quad([sign*.018,y-.082,z+.126],[sign*.185,y-.082,z+.115],[sign*.205,y-.31,z+.082+swing],[sign*.025,y-.31,z+.10+swing],sign<0?jacketDark:jacket);
+  m.tube([sign*.18,y-.09,z+.12],[sign*.20,y-.29,z+.09+swing],.008,.008,seam,4);
+ }
+ m.box(-.135,y+.36,front+.047,.10,.082,.026,canvas);
+ m.box(-.135,y+.385,front+.065,.072,.012,.008,seam);
  rings([[0,y+.50,z+L,.105,.085],[0,y+.60,z+L,.084,.076]],[shirt,shirt,jacketDark],10);
  const bagZ=z-.177;m.box(0,y+.045,bagZ,.31,.305,.125,jacketDark);m.box(0,y+.26,bagZ-.02,.33,.10,.15,c('555b4b'));for(const sign of [-1,1]){m.box(sign*.095,y+.085,bagZ-.077,.036,.25,.016,c('81725a'));limb([sign*.14,y+.44,z+L-.09],[sign*.14,y+.10,bagZ-.045],[.026,.018],[.026,.018],[c('514c3b')],6);}m.box(.015,y+.18,bagZ-.09,.06,.035,.015,metal);
  for(const leg of p.legs){const {hip,knee,ankle}=leg;limb(hip,knee,[.114,.105],[.087,.079],[denim,denimLight,denim,denimDark]);limb(knee,ankle,[.091,.082],[.064,.061],[denim,denimDark,denim,denimLight]);rings([[...knee,.085,.081],[knee[0],knee[1]+.037,knee[2],.085,.08]],[denim,denimDark],8);const [x,ay,az]=ankle; // shaped leather boot, toe points forward

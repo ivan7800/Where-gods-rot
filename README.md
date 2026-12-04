@@ -1,15 +1,21 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.47 — Revisión de interfaz y continuidad** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.48 — Recorrido continuo y modularización** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC48 — Recorrido continuo y arquitectura
+
+`npm run test:campaign-walk` ejecuta, sin fijar coordenadas ni preparar estados de capítulo, un recorrido automatizado desde nueva partida hasta un desenlace. Mueve a Daniel con `step`, interactúa, resuelve mecanismos y confirma que se pueden serializar y restaurar guardados durante la ruta. El recorrido optimizado cubre 14 capítulos; el tiempo simulado no indica la duración humana ni valida dificultad, ritmo o comprensión de puzles. La prueba se ejecuta en Quality CI junto a las regresiones.
+
+La proyección del HUD y la navegación de menús con mando se separan de `main.js`. Daniel gana detalles de ropa y la variación de algunos materiales de piedra se suaviza; las capturas GLES comparadas son de renderizado por software. El hardware PC/Steam Deck, el mando físico y la escucha de la mezcla necesitan sesiones sobre esos dispositivos.
 
 ## RC47 — Revisión de diseño y arquitectura
 
 El HUD mejora su contraste en escenarios claros y oscuros y mantiene accesibles sus controles en pantallas estrechas o de poca altura. Reducir balanceo también elimina las transiciones de la interfaz; se respeta la preferencia del sistema para reducir movimiento. Al ocultar la pestaña se pausa la simulación y se intenta guardar. Si el guardado falla al salir, una confirmación permite permanecer en la partida; el modo voluntario sin guardado pide confirmar antes de perder el progreso de esa sesión. Las partidas existentes y la revisión 23 del guardado siguen siendo compatibles.
 
-La batería de Node, la sintaxis, los shaders Mesa y el build se verifican por separado de la prueba de navegador; ver `QA.md`. Los recorridos automatizados preparan estados y no equivalen a jugar una campaña continua.
+La batería de Node, la sintaxis, los shaders Mesa y el build se verifican por separado de la prueba de navegador; ver `QA.md`. Las pruebas de integración previas preparaban estados; el recorrido automatizado nuevo de RC48 empieza con `newGame()`.
 
 ## RC46 — Immersive First Person
 

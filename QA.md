@@ -1,3 +1,9 @@
+# RC48 — recorrido continuo y modularización
+- `npm run test:campaign-walk`: ruta automatizada sin teletransporte desde nueva partida por los 14 capítulos hasta `release`; 14.299 pasos, ~1.999 m recorridos y 715 s de tiempo de simulación. Resolución de puzles mediante APIs del juego, supervivencia con recursos recogidos, guardados serializados y restaurados; ruta óptima guiada por conocimiento del código. No equivale a partida humana, no prueba los otros tres finales en continuidad ni valida duración 12–16 h, dificultad subjetiva o ritmo narrativo.
+- Local: 260/260 pruebas Node; sintaxis JS y Python, payload Pages de 60 módulos y ambos shaders GLES Mesa llvmpipe correctos.
+- Extracción de HUD y navegación de menú con mando fuera de `main.js`; retoque visual de Daniel y materiales de piedra comparado en renderizados GLES antes/después. Sin cambio en revisión 23 del guardado ni posiciones de campaña.
+- PC/Steam Deck, GPU y mando físicos y escucha de audio: pendientes. Browser CI y Pages: verificar tras publicar. Ver `docs/ACCEPTANCE.md`.
+
 # RC47 — revisión de diseño y arquitectura
 - Base: `main` fe424ec. Revisión de la interfaz, el bucle, el guardado y la automatización. Se encontró una salida sin confirmación tras un guardado fallido; corregida y cubierta en el smoke con almacenamiento denegado y cancelación/aceptación. Se añadió pausa y guardado al ocultar la pestaña, con comprobación en el smoke. Se mejoraron contraste, respuesta en pantallas estrechas y opción de movimiento reducido.
 - Local: 260/260 pruebas Node; sintaxis JS y Python; build Pages de 58 módulos; dos shaders compilan y enlazan con GLES Mesa llvmpipe. No cambia la revisión 23 del guardado.

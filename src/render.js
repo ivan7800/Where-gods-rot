@@ -21,8 +21,8 @@ if(mat==3){float needles=hash(vec2(floor(pix.x*12.),floor(pix.y*33.)));c*=.63+.4
 if(mat==40){ // Irregular local fieldstone, staggered variable courses and damp joints.
  vec2 b=pix*vec2(2.15,3.8);b.y+=(noise(pix*1.3)-.5)*.28;float row=floor(b.y);b.x=b.x*(.84+.32*hash(vec2(row,12.)))+hash(vec2(row,8.))*2.;
  vec2 f=fract(b+vec2((noise(pix*4.)-.5)*.20,0));float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float joint=smoothstep(.025,.105,e);float block=hash(floor(b));
- vec3 rock=tint*(.72+.38*block+.18*detail+.07*grain);rock=mix(rock,rock*vec3(.69,.77,.62),smoothstep(.48,.79,noise(pix*1.6))*.47);rock*=.85+.15*smoothstep(.07,.22,f.y);
- c=mix(tint*.55,rock,joint);c*=.75+.25*smoothstep(0.,1.35,pos.y); }
+ vec3 rock=tint*(.80+.25*block+.12*detail+.045*grain);rock=mix(rock,rock*vec3(.70,.81,.65),smoothstep(.48,.79,noise(pix*1.6))*.43);rock*=.89+.11*smoothstep(.07,.22,f.y);
+ c=mix(tint*.64,rock,joint);c*=.78+.22*smoothstep(0.,1.35,pos.y); }
 if(mat==41){float damp=smoothstep(.45,.75,noise(vec2(pix.x*2.1,pix.y*.52)));c=tint*(.76+.18*patina+.12*detail+.06*grain);c=mix(c,c*vec3(.56,.64,.52),damp*(1.-smoothstep(.2,2.1,pos.y))*.65);float peel=smoothstep(.67,.77,noise(pix*3.4));c=mix(c,tint*vec3(.70,.65,.56),peel*.53);}
 if(mat==42){vec2 b=pos.xz*vec2(4.8,3.2);b.y+=mod(floor(b.x),2.)*.5;vec2 f=fract(b);float seam=smoothstep(.035,.10,min(f.x,f.y));c=tint*mix(.48,.78+.27*hash(floor(b))+.08*grain,seam);c*=.85+.15*noise(pix*.8);}
 if(mat==43)c=mix(c,c*vec3(.97,.62,.40),smoothstep(.61,.8,noise(pix*4.)));
@@ -36,7 +36,7 @@ if(mat==60){vec2 b=pix*vec2(6.,.65);b.y+=hash(vec2(floor(b.x),2.));float seam=sm
 if(mat==61){vec2 b=pos.xz*vec2(3.2,2.5);b.y+=mod(floor(b.x),2.)*.5;float v=fract(b.x);c=tint*(.73+.22*hash(floor(b))+.12*detail)*mix(.56,1.,smoothstep(.015,.10,v));}
 if(mat==62){float bark=noise(pix*vec2(16.,1.2));c=tint*(.57+.36*bark+.15*detail);}
 
-if(mat==51){vec2 b=pix*vec2(2.4,3.8);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b+vec2((detail-.5)*.11,(patina-.5)*.09));float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float slab=hash(floor(b));c=mix(tint*.56,tint*(.74+.28*slab+.12*detail+.05*grain),smoothstep(.035,.105,e));c=mix(c,c*vec3(.69,.82,.59),smoothstep(.55,.82,noise(pix*1.7))*.55);}
+if(mat==51){vec2 b=pix*vec2(2.4,3.8);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b+vec2((detail-.5)*.11,(patina-.5)*.09));float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float slab=hash(floor(b));c=mix(tint*.66,tint*(.79+.18*slab+.09*detail+.04*grain),smoothstep(.035,.105,e));c=mix(c,c*vec3(.73,.84,.64),smoothstep(.55,.82,noise(pix*1.7))*.40);}
 if(mat==52){c=tint*(.48+.38*patina+.19*detail+.13*grain);c=mix(c,c*vec3(.75,.49,.43),smoothstep(.55,.82,noise(pix*8.))*.65);}
 if(mat==53){float fibers=noise(vec2(pix.x*21.,pix.y*2.));c=tint*(.30+.55*fibers+.25*detail+.14*grain);}
 // Fractured, non-masonry rock for the mine adit; low resolution mineral veins.

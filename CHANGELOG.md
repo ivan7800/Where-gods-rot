@@ -1,3 +1,9 @@
+## 0.1.0-rc.48 — Recorrido continuo y modularización
+
+- Nueva prueba automatizada desde `newGame()` hasta un final: desplazamiento con `step`, interacción real, puzles, combate, recursos y guardados restaurados. Añadida a Quality CI. No acredita partida humana ni duración estimada.
+- HUD y navegación de menú con mando extraídos de `main.js`. Ropa de Daniel más detallada y variación de piedra menos repetitiva. Capturas GLES locales comparadas; revisión visual y hardware físico pendientes.
+- Campaña, colisiones y revisión 23 del guardado conservadas.
+
 ## 0.1.0-rc.47 — Revisión de interfaz y continuidad
 
 - Salida segura cuando falla el guardado: confirmación para descartar el progreso de la sesión, con posibilidad de cancelar. Pausa y guardado al ocultar la pestaña. Smoke de ambas rutas preparado para Browser CI.
