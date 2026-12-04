@@ -1,3 +1,9 @@
+## 0.1.0-rc.41 — Character & Combat
+
+- Acciones visuales transitorias independientes para palanca, disparo y recarga; orientación del arma y recuperación según fase. No se altera el instante de daño, munición, cooldown ni guardado.
+- Reacción de impacto mediante rotación coherente de geometría y normales; sonido de impacto espacial de jefes. Se conservan cámara y agarre de moto.
+- Cinco nuevas regresiones previstas (246 totales); CI y aceptación visual/auditiva pendientes.
+
 ### RC40 — legibilidad de Daniel
 
 - Codos y manos separados del torso al caminar, correr, agacharse, investigar y equipar armas; balanceo del brazo de la linterna cuando baja. Mangas facetadas más contrastadas, continuidad en hombros y codos y puños oscuros. Se conservan agarres de motocicleta, origen del haz ligado a la mano, cámara y guardados.

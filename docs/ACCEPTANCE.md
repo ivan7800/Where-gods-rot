@@ -55,3 +55,6 @@ RC40 superó Quality y Pages por rama (47205547965). Browser del run 47205548878
 
 ## RC40 — legibilidad de brazos de Daniel
 Parche localizado de pose y malla: codos separados del torso, puños y mangas diferenciados, continuidad de articulaciones. Se preserva la cámara, la posición de manos de la moto, la lógica de juego y la revisión de guardado. Tres nuevas regresiones; pendientes CI y comprobación visual en PC/Steam Deck (reposo, marcha, carrera, linterna, combate y moto). No GOLD.
+
+## RC41 — Character & Combat
+RC40 con corrección de brazos: Quality, Browser y Deploy superados (47309657992), 241/241. RC41 añade acciones visuales independientes y respuesta audiovisual de impactos, sin cambiar las reglas de combate ni campaña. Cinco regresiones nuevas, CI pendiente. Revisar visualmente todas las poses, primera y tercera persona, y escuchar los impactos. No GOLD.

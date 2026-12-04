@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.40 — Final Quality Assurance** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.41 — Character & Combat** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC41 — Character & Combat
+
+Poses diferenciadas para palanca, disparo y recarga, orientación geométrica del arma ligada a la mano, retroceso y recuperación visual. Las criaturas se inclinan al recibir impactos conservando normales coherentes; los custodios emiten impactos posicionales al perder salud. Daño, alcance, munición, tiempos, campaña, cámara y guardado revisión 23 conservados. CI y revisión visual/auditiva pendientes.
 
 ## RC40 — Final Quality Assurance
 
