@@ -1,5 +1,5 @@
 // RC33: validate a complete snapshot before replacing any existing save or refuge.
-import {serialize,restore} from './game.js';
+import {serialize,restore,MAX_SAVE_CHARS} from './game.js';
 export function readPlayable(storage,key){try{const s=restore(storage.getItem(key));return s&&s.health>0?s:null;}catch{return null;}}
 export function writePlayable(storage,key,s){try{if(!s||!(s.health>0))return false;const raw=serialize(s),check=restore(raw);if(!check||check.health<=0)return false;storage.setItem(key,raw);return true;}catch{return false;}}
 
@@ -18,3 +18,9 @@ export function resetPlayable(storage,key,refuge,s){
   return false;
  }
 }
+
+// Portable local JSON: no network or new save format.
+export const MAX_BACKUP_BYTES=MAX_SAVE_CHARS*4;
+export function readBackup(raw){if(typeof raw!=='string'||raw.length>MAX_SAVE_CHARS)return null;const s=restore(raw);return s&&s.health>0?s:null;}
+export function exportBackup(storage,key){try{const raw=storage.getItem(key);return readBackup(raw)?raw:null;}catch{return null;}}
+export function importBackup(storage,key,refuge,raw){const s=readBackup(raw);return !!s&&resetPlayable(storage,key,refuge,s);}

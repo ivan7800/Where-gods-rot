@@ -1,3 +1,8 @@
+## 0.1.0-rc.44 — Definitive Experience
+
+- Sensibilidad de giro a pie, reducción del balanceo, exportación de partida/refugio e importación local confirmada con validación y rollback de mejor esfuerzo. Traducción de los nuevos controles.
+- Menús limitados a 15 FPS de renderizado, con actualización inmediata de ajustes; simulación y lectura de mando sin limitación adicional. Cuatro pruebas nuevas (256 previstas) y smoke ampliado. CI pendiente.
+
 ## 0.1.0-rc.43 — Cinematic Horror
 
 - Acentos de fase de cinco jefes, partículas suspendidas y contraste de los tres custodios opcionales; motas deterministas localizadas, material de emisión cromática moderada.

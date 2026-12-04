@@ -1,3 +1,7 @@
+# RC44 — Definitive Experience
+- RC43: 252/252, Quality, Browser y Deploy superados (47321414686), build 58 módulos. RC44: cuatro regresiones nuevas, 256 previstas; smoke de ajustes e importación inválida/cancelada ampliado. CI pendiente. Sin mediciones físicas ni ejecución local completa.
+- Importación utiliza el lector real y resetPlayable, con confirmación de sustitución de ambos slots; Web Storage no ofrece transacción multiclave. No se modifica la revisión 23. Limitación de renderizado de menús no implica FPS físicos medidos. No GOLD.
+
 # RC43 — Cinematic Horror
 - RC42: 250/250 en Quality (47319874122), sintaxis y build de 58 módulos; Browser pendiente al consultar. RC43 añade dos pruebas previstas, 252 en total. Sin ejecución local completa ni capturas reales; consultar Actions.
 - Partículas y acentos exclusivamente visuales, acotados, sin alteración de simulación, geometría estática ni guardados. Verificar contraste, legibilidad de avisos y rendimiento en GPU real. No GOLD.

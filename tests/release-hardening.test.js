@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {newGame,serialize,restore,MAX_SAVE_CHARS} from '../src/game.js';
-import {readPlayable,writePlayable} from '../src/save-guard.js';
+import {newGame,step,serialize,restore,MAX_SAVE_CHARS} from '../src/game.js';
+import {readPlayable,writePlayable,exportBackup,importBackup,readBackup} from '../src/save-guard.js';
 import {readGamepad} from '../src/interface.js';
 import {t} from '../src/i18n.js';
 test('oversized and non-string save inputs are rejected while ordinary saves still round-trip',()=>{
@@ -23,3 +23,6 @@ test('release HTML restricts external code and connections and references only l
  assert.ok(!/unsafe-inline|unsafe-eval/.test(csp));assert.ok(!/\b(?:src|href)="(?:https?:|\/\/)/i.test(html));assert.ok(!/\son\w+=/i.test(html));
  const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;const rc='RC'+version.match(/-rc\.(\d+)$/)[1];assert.equal(t('Fin de la campaña · '+rc,'en'),'End of campaign · '+rc);assert.ok(html.includes('WHERE GODS ROT · '+rc));assert.ok(html.includes('Fin de la campaña · '+rc));
 });
+
+test('portable backups validate before replacing slots and retain old refuge on rejected import',()=>{const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};const s=newGame(),raw=serialize(s);storage.setItem('save',raw);storage.setItem('refuge',raw);assert.equal(exportBackup(storage,'save'),raw);assert.ok(readBackup(raw));assert.equal(importBackup(storage,'save','refuge','{}'),false);assert.equal(importBackup(storage,'save','refuge',raw+' '.repeat(MAX_SAVE_CHARS)),false);assert.equal(storage.getItem('save'),raw);s.torch=false;const next=serialize(s);assert.ok(importBackup(storage,'save','refuge',next));assert.equal(readPlayable(storage,'save').torch,false);assert.equal(readPlayable(storage,'refuge').torch,false);const deny={...storage,setItem(k,v){if(k==='refuge')throw Error('quota');storage.setItem(k,v);}};assert.equal(importBackup(deny,'save','refuge',raw),false);assert.equal(storage.getItem('save'),next);assert.equal(storage.getItem('refuge'),next);});
+test('pedestrian turn sensitivity scales yaw while defaults and save schema stay compatible',()=>{const low=newGame(),high=newGame(),base=newGame();step(low,{turn:1,turnSensitivity:.5},.05);step(high,{turn:1,turnSensitivity:1.5},.05);step(base,{turn:1},.05);assert.ok(Math.abs(low.yaw-.05)<1e-8);assert.ok(Math.abs(base.yaw-.1)<1e-8);assert.ok(Math.abs(high.yaw-.15)<1e-8);assert.ok(!serialize(high).includes('turnSensitivity'));});

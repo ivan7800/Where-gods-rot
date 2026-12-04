@@ -65,6 +65,12 @@ with sync_playwright() as p:
     page.locator('#largeText').check()
     assert page.evaluate("document.body.classList.contains('large-text')")
     page.locator('#largeText').uncheck()
+    page.locator('#turnSensitivity').fill('125')
+    page.locator('#reduceMotion').check()
+    assert page.evaluate("JSON.parse(localStorage.getItem('where-gods-rot.interface.v1')).turnSensitivity === 1.25")
+    assert page.evaluate("JSON.parse(localStorage.getItem('where-gods-rot.interface.v1')).reduceMotion === true")
+    page.locator('#turnSensitivity').fill('100')
+    page.locator('#reduceMotion').uncheck()
     page.evaluate("delete navigator.getGamepads")
     page.select_option('#language','en')
     page.click('#start')
@@ -495,6 +501,13 @@ with sync_playwright() as p:
     # RC35: a denied refuge write must not erase the finished campaign or prior refuge.
     page.click('#endingMenu')
     slots=page.evaluate("""async () => {const {SAVE_KEY}=await import('./src/game.js');return [localStorage.getItem(SAVE_KEY),localStorage.getItem(SAVE_KEY+'.refuge')];}""")
+    # RC44: invalid file rejected, valid import cancellation preserves both slots.
+    page.locator('#backupFile').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':b'{}'})
+    wait_until(page, "document.querySelector('#backupStatus').textContent.includes('inválida')")
+    page.locator('#backupFile').set_input_files({'name':'save.json','mimeType':'application/json','buffer':slots[0].encode('utf-8')})
+    wait_until(page, 'window.__wgr.mode === "confirmAction"')
+    page.click('#cancelConfirm')
+    assert page.evaluate("""async () => {const {SAVE_KEY}=await import('./src/game.js');return [localStorage.getItem(SAVE_KEY),localStorage.getItem(SAVE_KEY+'.refuge')];}""")==slots
     page.evaluate("""() => {window.originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.endsWith('.refuge'))throw new DOMException('Test quota','QuotaExceededError');return window.originalSetItem.call(this,k,v);};}""")
     page.click('#start')
     page.click('#acceptConfirm')

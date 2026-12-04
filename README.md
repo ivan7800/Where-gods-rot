@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.43 — Cinematic Horror** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.44 — Definitive Experience** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC44 — Definitive Experience
+
+Sensibilidad de giro a pie (50–150 %), reducción opcional del balanceo de cámara, copias JSON locales desde el menú principal y restauración con confirmación y validación de ambos slots. El fondo de menús se limita a 15 FPS sin limitar controles ni juego. No cambia la revisión 23 ni la campaña. CI y aceptación física pendientes.
 
 ## RC43 — Cinematic Horror
 
