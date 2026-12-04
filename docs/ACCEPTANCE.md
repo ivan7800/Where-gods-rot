@@ -1,16 +1,16 @@
-# WHERE GODS ROT — RC48 / matriz vigente de aceptación
+# WHERE GODS ROT — RC49 / matriz vigente de aceptación
 
-**Decisión: candidata técnica, no GOLD.** RC48 añade recorrido automático de principio a fin; las pruebas físicas y una partida humana siguen pendientes. Consultar `QA.md` y el workflow Quality del commit publicado.
+**Decisión: candidata técnica, no GOLD.** RC49 verifica el recorrido continuo y documenta [90 vistas comparadas](rc49/README.md); las pruebas físicas y una partida humana siguen pendientes. Consultar `QA.md` y el workflow Quality del commit publicado.
 
 | Área | Estado | Evidencia y límite |
 |---|---|---|
 | Regresiones Node | Verificación local y CI | `npm test`; revisar resultado CI del commit |
 | Campaña continua | Automatizada, un final | `npm run test:campaign-walk`: 14 capítulos desde partida nueva, solo final `release`; ruta guiada por código, no experiencia humana |
 | Integración de finales | Automatizada con posiciones preparadas | Cuatro finales y restauraciones cubiertos por pruebas previas; no cuatro recorridos continuos |
-| Arte y escenas | Parcial | Capturas GLES comparadas de Daniel y escenarios; falta inspección escena por escena en dispositivo |
+| Arte y escenas | Parcial | Comparativa GLES Premium y Classic con 16 interiores y tres hitos exteriores; falta inspección escena por escena en dispositivo |
 | GPU PC y Steam Deck | Pendiente | Sin acceso a dispositivos físicos, FPS y tiempos de fotograma no medidos |
 | Mando físico y audio | Pendiente | Browser CI simula entrada; no hay mando físico ni monitorización audible |
-| Distribución | CI por comprobar | Quality, Browser y Deploy deben completarse para RC48 |
+| Distribución | CI por comprobar | Quality, Browser y Deploy deben completarse para RC49 |
 | Licencias | Pendiente comercial | Confirmar derechos de AFTERLIGHT-404, ver `PROVENANCE.md` |
 
 ## Acta física aún pendiente

@@ -140,6 +140,8 @@ with sync_playwright() as p:
     page.click('#closeMap')
     page.keyboard.press('j')
     journal_total=page.evaluate("async () => { const {points,discoveries}=await import('./src/world.js'); return points.length+discoveries.length; }")
+    assert page.locator('#journalList h3').inner_text().strip()
+    assert page.locator('#journalList p').first.inner_text().strip()
     assert page.locator('#journalCount').inner_text() == f'0 / {journal_total} documentos recuperados'
     page.click('#closeJournal')
     page.screenshot(path='browser-smoke.png', timeout=90000)

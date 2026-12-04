@@ -10,4 +10,10 @@ export const repeaterOrder=['repeater-generator','inside-repeater-control'];
 export const repeaterProps=[{x:24,z:182,w:1,d:1.2,h:1.1},{x:25,z:190,w:2.4,d:2.4,h:.5}];
 export const repeaterReady=s=>s.campaignCleared>=6&&s.transmitter===2&&['repeater-board',...repeaterOrder].every(id=>s.found.includes(id));
 export function repeaterInteract(s,p){if(!repeaterOrder.includes(p.id))return p;if(s.campaignCleared<6||!s.found.includes('repeater-board')||!s.inventory.tool)return {...p,text:'Completa Sant Bernat, lee la orden y conserva el multímetro.'};if(s.transmitter===2)return p;if(p.id!==repeaterOrder[s.transmitter]){s.transmitter=0;return {...p,text:'El receptor pierde la señal. Vuelve al generador.'};}s.transmitter++;s.noise={x:s.x,z:s.z,radius:12,ttl:1.4};return {...p,text:p.text+` (${s.transmitter}/2)`};}
-export function dressRepeater(m,c){const metal=c('707976',43),rust=c('80614e',43),dark=c('303d3b',43);m.box(24,0,182,1,1.1,1.2,metal);m.box(24,.78,181.38,.55,.18,.05,dark);m.box(25,0,190,2.4,.5,2.4,c('82796b',40));for(const dx of [-.8,.8])for(const dz of [-.8,.8]){m.tube([25+dx,.5,190+dz],[25+dx*.2,13,190+dz*.2],.085,.06,metal,4);for(let y=1;y<12;y+=2){const f=1-y/16,g=1-(y+2)/16;m.tube([25+dx*f,y,190+dz*f],[25-dx*g,y+2,190+dz*g],.04,.04,rust,4);}}for(let y=2;y<13;y+=2){const r=.8*(1-y/16);m.box(25,y,190,r*2,.07,.07,metal);m.box(25,y,190,.07,.07,r*2,metal);}m.box(25,13,190,.12,2,.12,metal);m.box(25,14.4,190,3,.1,.1,metal);m.box(25,15,190,.22,.22,.22,c('a84634',9));}
+export function dressRepeater(m,c){const metal=c('707976',43),rust=c('80614e',43),dark=c('303d3b',43);m.box(24,0,182,1,1.1,1.2,metal);m.box(24,.78,181.38,.55,.18,.05,dark);m.box(25,0,190,2.4,.5,2.4,c('82796b',40));for(const dx of [-.8,.8])for(const dz of [-.8,.8]){m.tube([25+dx,.5,190+dz],[25+dx*.2,13,190+dz*.2],.085,.06,metal,4);for(let y=1;y<12;y+=2){const f=1-y/16,g=1-(y+2)/16;m.tube([25+dx*f,y,190+dz*f],[25-dx*g,y+2,190+dz*g],.04,.04,rust,4);}}for(let y=2;y<13;y+=2){const r=.8*(1-y/16);m.box(25,y,190,r*2,.07,.07,metal);m.box(25,y,190,.07,.07,r*2,metal);}m.box(25,13,190,.12,2,.12,metal);m.box(25,14.4,190,3,.1,.1,metal);
+ // Directional antenna above the existing mast footprint.
+ for(let i=0;i<5;i++){
+  const span=1.6-i*.22;
+  m.box(24+i*.48,14.5,190,.07,.07,span,metal);
+ }
+ m.box(25,15,190,.22,.22,.22,c('a84634',9));}

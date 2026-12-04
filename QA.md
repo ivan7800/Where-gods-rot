@@ -1,3 +1,7 @@
+## 0.1.0-rc.49 — Luz de Vall Negra
+
+262/262 pruebas Node. Campaña optimizada de 14 capítulos hasta release en 715 s simulados, 1.999 m, cero muertes, salud 100, una pila, herramienta, palanca, llave y dos botiquines. Build Pages, sintaxis y ambos shaders correctos. Comparación de 90 cámaras con y sin haz en Premium y Classic. [Matriz y capturas](docs/rc49/README.md). Los otros finales tienen cobertura con posiciones preparadas. El workflow del commit registra la prueba Chromium y el despliegue. Pendientes sesión humana, hardware y escucha.
+
 # RC48 — recorrido continuo y modularización
 - `npm run test:campaign-walk`: ruta automatizada sin teletransporte desde nueva partida por los 14 capítulos hasta `release`; 14.299 pasos, ~1.999 m recorridos y 715 s de tiempo de simulación. Resolución de puzles mediante APIs del juego, supervivencia con recursos recogidos, guardados serializados y restaurados; ruta óptima guiada por conocimiento del código. No equivale a partida humana, no prueba los otros tres finales en continuidad ni valida duración 12–16 h, dificultad subjetiva o ritmo narrativo.
 - Local: 260/260 pruebas Node; sintaxis JS y Python, payload Pages de 60 módulos y ambos shaders GLES Mesa llvmpipe correctos.

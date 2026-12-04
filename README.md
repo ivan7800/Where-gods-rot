@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.48 — Recorrido continuo y modularización** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.49 — Luz de Vall Negra** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC49 — Luz de Vall Negra
+
+La luz distingue los 16 interiores por uso. El diario reúne la pista vigente y los documentos más recientes. La plaza, el muelle y el repetidor tienen nuevos hitos. [Comparativa y matriz de escenarios](docs/rc49/README.md).
 
 ## RC48 — Recorrido continuo y arquitectura
 

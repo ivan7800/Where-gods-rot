@@ -1,3 +1,4 @@
+import {roomLight} from './room-light.js';
 import {partitionMesh,visibleChunks,nextCapacity} from './render-budget.js';
 import {rooms} from './interiors.js';
 import {cameraClearance,torchTransform,lookPitch,firstFov,firstPersonPose,firstPersonBasis} from './daniel.js';
@@ -46,7 +47,7 @@ if(mat==54){c=tint*(.62+.30*patina+.14*detail+.10*grain);}
 if(mat==50)c=tint; // Character detail is baked in model-space geometry colours.
 // Local interior lighting; exterior moon and lamps are reduced under the roof.
 float inside=0.;vec3 localLight=vec3(0.);
-${rooms.map(r=>`if(abs(pos.x-(${r.x.toFixed(2)}))<${(r.w/2-.16).toFixed(2)}&&abs(pos.z-(${r.z.toFixed(2)}))<${(r.d/2-.16).toFixed(2)}&&pos.y<${(r.ceiling+.04).toFixed(2)}){inside=1.;vec3 lv=vec3(${r.x.toFixed(2)},${(r.ceiling-.36).toFixed(2)},${r.z.toFixed(2)})-pos;float ld=length(lv);localLight=c*vec3(.70,.47,.28)*max(.12,dot(n,lv/max(ld,.01)))*1.5/(1.+ld*ld*.32);}`).join('\n')}
+${rooms.map(r=>{const lamp=roomLight(r);return `if(abs(pos.x-(${r.x.toFixed(2)}))<${(r.w/2-.16).toFixed(2)}&&abs(pos.z-(${r.z.toFixed(2)}))<${(r.d/2-.16).toFixed(2)}&&pos.y<${(r.ceiling+.04).toFixed(2)}){inside=1.;vec3 lv=vec3(${lamp.x.toFixed(2)},${lamp.y.toFixed(2)},${lamp.z.toFixed(2)})-pos;float ld=length(lv);localLight=c*vec3(${lamp.rgb.map(v=>v.toFixed(3)).join(',')})*max(.16,dot(n,lv/max(ld,.01)))*1.35/(1.+ld*ld*.23);}`}).join('\n')}
 vec3 moon=normalize(vec3(-.43,.72,-.34));float diffuse=max(0.,dot(n,moon));vec3 light=c*(vec3(.32,.43,.48)+vec3(.38,.44,.49)*diffuse);light=light*mix(1.,.24,inside)+localLight;vec3 delta=pos-torchPos;float d=length(delta);vec3 l=-delta/max(d,.001);float cone=smoothstep(.73,.96,dot(-l,torchDir));if(torch&&cone>.001&&d<45.){float beam=cone*max(.10,dot(n,l))*3.3/(1.+d*d*.045);light+=c*vec3(1.,.79,.52)*beam*shadow(n,l);}
 for(int i=0;i<6;i++){vec3 v=lamps[i]-pos;float r=length(v);float a=max(.06,dot(n,v/max(r,.001)))*2.1/(1.+r*r*.37);light+=c*vec3(1.,.64,.30)*a*(1.-inside*.9);}
 if(mat==64)light+=tint*.48; // camera-local equipment readability

@@ -108,3 +108,4 @@ supply('rc30-witness-medkit');visit('primordial-board');visit('witness-start');v
 visit('last-plaque');echo('last-echo',false);visit('last-roots');visit('last-name');back();chapter(13);
 visit('final-road');assert.ok(chooseEnding(state,'leave'));persist('ending');chapter(14);
 console.log(`FINISHED ${state.ending.id}, ${Math.round(metres)} metres, ${Math.round(ticks*dt)} seconds simulation, ${ticks} ticks, HP ${state.health}`);
+console.log('Final inventory', JSON.stringify(state.inventory), 'deaths 0 (a death aborts this run)');

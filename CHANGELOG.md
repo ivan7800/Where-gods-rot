@@ -1,3 +1,7 @@
+## 0.1.0-rc.49 — Luz de Vall Negra
+
+Luminarias compartidas entre geometría y shader, tres hitos exteriores y diario de investigación ordenado por recencia. Entrada de movimiento y transiciones de capítulo extraídas del bucle. Guardado revisión 23.
+
 ## 0.1.0-rc.48 — Recorrido continuo y modularización
 
 - Nueva prueba automatizada desde `newGame()` hasta un final: desplazamiento con `step`, interacción real, puzles, combate, recursos y guardados restaurados. Añadida a Quality CI. No acredita partida humana ni duración estimada.

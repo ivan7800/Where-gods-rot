@@ -1,3 +1,4 @@
+import {roomLight} from './room-light.js';
 // RC06: seven ground-floor interiors, authored in world coordinates. No portals.
 // Local offsets for furniture are relative to the centre of each building.
 import {cavernRoomDefs,cavernObstacles} from './cavern.js';
@@ -49,7 +50,8 @@ export function dressInteriors(m,c){const wood=c('66513e',44),dark=c('332d26',44
   if(!['mine','cavern'].includes(kind))for(const a of [-1,1]){box(x+a*(w/2-.23),.10,z,.07,.17,d-.45,wood);box(x+a*(w/2-.24),1.02,z,.045,.065,d-.5,wood);}
   if(!['mine','cavern'].includes(kind))for(let i=0;i<3;i++)box(x+(i-1)*w*.27,ceiling-.15,z,.14,.15,d-.42,wood);
   if(kind==='cavern')continue;
-  box(x,ceiling-.28,z,.09,.28,.09,iron);box(x,ceiling-.36,z,.45,.12,.34,c(kind==='church'?'b3a078':'a79d76',9));
+  const lamp = roomLight(r);
+  box(lamp.x, lamp.y, lamp.z, lamp.width, ceiling-lamp.y, lamp.depth, c(lamp.tint, 63));
   if(!['mine','cavern'].includes(kind))for(const a of [-1,1]){const xx=x+a*w*.27;box(xx,1.35,back-.28,.85,.66,.07,wood);box(xx,1.42,back-.33,.70,.51,.025,c('777966',41));box(xx-.13,1.47,back-.35,.20,.32,.018,c('3f4138',50));box(xx+.14,1.48,back-.35,.18,.28,.018,c('98816b',50));}
   for(const f of r.furniture){const {x,z,w,d,type}=f;
    if(['table','desk','pew'].includes(type)){const h=type==='pew'?.47:.74;for(const a of [-1,1])for(const b of [-1,1])box(x+a*(w/2-.10),.045,z+b*(d/2-.09),.11,h-.04,.11,wood);box(x,h,z,w,.085,d,wood);if(type==='pew')box(x,h+.08,z+d/2-.075,w,.32,.11,dark);else{box(x-.18,h+.09,z,.32,.035,.23,paper);box(x+.28,h+.09,z-.12,.13,.11,.13,iron);}}
