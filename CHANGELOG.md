@@ -1,3 +1,8 @@
+### RC40 — legibilidad de Daniel
+
+- Codos y manos separados del torso al caminar, correr, agacharse, investigar y equipar armas; balanceo del brazo de la linterna cuando baja. Mangas facetadas más contrastadas, continuidad en hombros y codos y puños oscuros. Se conservan agarres de motocicleta, origen del haz ligado a la mano, cámara y guardados.
+- Tres regresiones de pose, agarre y geometría. Validación CI y aceptación visual en navegador pendientes; no se declara GOLD.
+
 ### RC40 — corrección de validación remota
 
 - RC40: Quality y publicación por rama correctos; Browser falló en `wait_for_function` por CSP sin `unsafe-eval`. Se mantienen la CSP y los 87 predicados de espera; ahora se consultan directamente mediante Playwright. La sonda comprueba una violación CSP real y dos lecturas del mando denegado desde el bucle. No cambia el juego ni su versión. Validación remota del parche pendiente.

@@ -52,3 +52,6 @@ RC39 (commit 41fef16b35fd811fe20b5b964c01f6b0defac418): Quality, Browser y Pages
 
 ## RC40 — corrección del smoke bajo CSP
 RC40 superó Quality y Pages por rama (47205547965). Browser del run 47205548878 falló con EvalError en `wait_for_function`; el parche conserva la CSP y sustituye las esperas por sondeo directo. 238 pruebas locales, build y dos shaders correctos; la nueva prueba remota queda pendiente. No hay cambios en el runtime ni en el alcance de la aceptación. No GOLD hasta completar los criterios pendientes.
+
+## RC40 — legibilidad de brazos de Daniel
+Parche localizado de pose y malla: codos separados del torso, puños y mangas diferenciados, continuidad de articulaciones. Se preserva la cámara, la posición de manos de la moto, la lógica de juego y la revisión de guardado. Tres nuevas regresiones; pendientes CI y comprobación visual en PC/Steam Deck (reposo, marcha, carrera, linterna, combate y moto). No GOLD.
