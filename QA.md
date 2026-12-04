@@ -1,3 +1,7 @@
+# RC45 — Final Acceptance
+- RC44 (47325168617): 256/256, 0 fallos, 0 omitidas; 187 restauraciones y cuatro finales; build de 58 módulos; Quality, Browser y Deploy correctos. RC45 añade una regresión de cámara y smoke de descargas/importación confirmada. CI de RC45 pendiente. No ejecución local completa, GPU física ni partida continua.
+- Actualizada matriz de aceptación vigente; conserva historial. Se corrige documentación obsoleta de mando y navegación. Sin cambios de campaña ni esquema. No GOLD ni 9,5/10 acreditado.
+
 # RC44 — Definitive Experience
 - RC43: 252/252, Quality, Browser y Deploy superados (47321414686), build 58 módulos. RC44: cuatro regresiones nuevas, 256 previstas; smoke de ajustes e importación inválida/cancelada ampliado. CI pendiente. Sin mediciones físicas ni ejecución local completa.
 - Importación utiliza el lector real y resetPlayable, con confirmación de sustitución de ambos slots; Web Storage no ofrece transacción multiclave. No se modifica la revisión 23. Limitación de renderizado de menús no implica FPS físicos medidos. No GOLD.

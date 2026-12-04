@@ -1,3 +1,8 @@
+## 0.1.0-rc.45 — Final Acceptance
+
+- Manejo de errores de exportación, prueba de cámara reducida y smoke de descarga real e importación confirmada en navegador aislado. Matriz de aceptación vigente y documentación de mando actualizada.
+- RC44: 256/256, 187 restauraciones, cuatro finales, Quality, Browser y Deploy correctos. RC45: 257 previstas, CI pendiente. Sin cambio de campaña, reglas de combate o esquema de guardado. No GOLD.
+
 ## 0.1.0-rc.44 — Definitive Experience
 
 - Sensibilidad de giro a pie, reducción del balanceo, exportación de partida/refugio e importación local confirmada con validación y rollback de mejor esfuerzo. Traducción de los nuevos controles.

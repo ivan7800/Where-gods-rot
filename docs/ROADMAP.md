@@ -53,3 +53,6 @@ Dieciséis especies, 25 encuentros fijos, cinco jefes, 82 indicios y 45 suminist
 
 ## RC39 — International Edition
 Español e inglés seleccionables; traducción del contenido narrativo principal y presentación. Catálogo con retorno al español para mensajes no catalogados, señalización diegética conservada. Validación de ambos idiomas pendiente de navegador y recorrido real.
+
+## RC45 — Final Acceptance
+Alcance cuantitativo completo: 14 capítulos, 69 objetivos, 16 especies, cinco jefes, cuatro finales, diez motivos musicales, dos idiomas seleccionables. RC44 verificado en CI con 256 pruebas; RC45 candidata de cierre técnico, no GOLD. La aceptación física y comercial queda registrada en ACCEPTANCE.md. No se añade contenido para inflar las cifras.

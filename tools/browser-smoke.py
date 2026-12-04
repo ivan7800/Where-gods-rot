@@ -2,6 +2,7 @@
 """Real browser smoke; run after starting the local HTTP server."""
 import os
 from time import monotonic
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 def wait_until(page, expression, timeout=30000):
     """Poll a trusted test predicate via Playwright's direct evaluation.
@@ -528,6 +529,26 @@ with sync_playwright() as p:
     page.evaluate('() => {Storage.prototype.setItem=window.originalSetItem; delete window.originalSetItem;}')
     assert page.evaluate("""async () => {const {SAVE_KEY}=await import('./src/game.js');return [localStorage.getItem(SAVE_KEY),localStorage.getItem(SAVE_KEY+'.refuge')];}""")==slots
     page.click('#resume')
+    assert page.locator('#endingTitle').inner_text() == 'La despedida'
+    # RC45: actual downloads and confirmed import in this isolated browser profile.
+    page.click('#endingMenu')
+    for button,name,raw in [('#exportSave','where-gods-rot-save.json',slots[0]),('#exportRefuge','where-gods-rot-refuge.json',slots[1])]:
+        with page.expect_download(timeout=30000) as event:
+            page.click(button)
+        downloaded=event.value
+        assert downloaded.suggested_filename == name
+        assert Path(downloaded.path()).read_bytes() == raw.encode('utf-8')
+    page.locator('#backupFile').set_input_files({'name':'refuge.json','mimeType':'application/json','buffer':slots[1].encode('utf-8')})
+    wait_until(page, 'window.__wgr.mode === "confirmAction"')
+    page.click('#acceptConfirm')
+    wait_until(page, "document.querySelector('#backupStatus').textContent === 'Copia importada.'")
+    assert page.evaluate("""async () => {const {SAVE_KEY,restore}=await import('./src/game.js');const a=localStorage.getItem(SAVE_KEY),b=localStorage.getItem(SAVE_KEY+'.refuge');return a===b && !!restore(a);}""")
+    page.locator('#backupFile').set_input_files({'name':'completed.json','mimeType':'application/json','buffer':slots[0].encode('utf-8')})
+    wait_until(page, 'window.__wgr.mode === "confirmAction"')
+    page.click('#acceptConfirm')
+    wait_until(page, 'window.__wgr.mode === "menu"')
+    page.click('#resume')
+    wait_until(page, 'window.__wgr.mode === "ending"')
     assert page.locator('#endingTitle').inner_text() == 'La despedida'
     # Synthetic context-loss event: no physical GPU failure is implied.
     page.evaluate("document.querySelector('#scene').dispatchEvent(new Event('webglcontextlost',{cancelable:true}))")

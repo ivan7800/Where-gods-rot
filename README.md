@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.44 — Definitive Experience** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.45 — Final Acceptance** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC45 — Final Acceptance
+
+Candidata de aceptación técnica, no GOLD. RC44: 256/256, 187 restauraciones y cuatro finales mediante integración; Quality, Browser y Deploy superados. RC45 refuerza el manejo de errores de exportación, añade una regresión de cámara y amplía Chromium con descargas reales y confirmación de importación en perfil aislado. Consultar [matriz actual](docs/ACCEPTANCE.md). Pendientes partida continua, hardware, mando físico, escucha, revisión visual/lingüística y derechos de reutilización comercial.
 
 ## RC44 — Definitive Experience
 
@@ -124,7 +128,7 @@ Dos pabellones del sanatorio de Santa Llúcia conectados por carretera, mobiliar
 ## Ejecutar
 Windows: descomprime el ZIP, abre `START-WINDOWS.bat` y visita http://127.0.0.1:8080. Requiere Python 3 y un navegador compatible con WebGL2. Linux: `sh start-linux.sh`. También `npm run serve` si Python está disponible. No abrir index.html mediante file:// (módulos ES).
 
-WASD/arriba-abajo: caminar; flechas izquierda/derecha: girar; Mayús: correr; E: investigar; F: puertas; L: linterna; C: cámara; Escape: pausa. Mando durante partida: stick izquierdo, stick derecho horizontal, LB correr, A investigar, RB puertas, Y linterna, X cámara, Start pausa. El menú principal necesita ratón/teclado; los paneles de pausa, inventario, mapa y diario admiten navegación por cruceta y A/B. No se ha verificado mando físico.
+WASD/arriba-abajo: caminar; flechas izquierda/derecha: girar; Mayús: correr; E: investigar; F: puertas; L: linterna; C: cámara; Escape: pausa. Mando durante partida: stick izquierdo, stick derecho horizontal, LB correr, A investigar, RB puertas, Y linterna, X cámara, Start pausa. Desde RC31, el menú principal y los paneles admiten navegación por cruceta o stick, A/B; el selector de archivos de importación depende del navegador/sistema. No se ha verificado mando físico.
 
 El capítulo I enlaza indicios de carretera, casa familiar, bosque, rectoría e iglesia con la radio y el cuadro de servicio. El HUD indica el siguiente objetivo pendiente; los indicios descubiertos fuera de orden cuentan. El progreso se guarda localmente con una clave nueva, no compatible con AFTERLIGHT. Para reiniciar, Nueva partida solicita confirmación si existe guardado.
 
@@ -135,7 +139,7 @@ PS1 Premium (480 líneas) por defecto, PS1 clásico (240), retro limpio (720) y 
 Modelo original de 1.703 triángulos, construido por superficies facetadas con colores locales, rostro, chaqueta, bolsillos, cremallera, bolsa de herramientas, botas y linterna. Piernas articuladas por cinemática inversa de dos segmentos; desplazamiento hacia delante, atrás y lateral, carrera, respiración en reposo y gesto de investigación. El haz sigue la posición real de la lente, y el brazo cambia gradualmente de postura. La cámara elevada sobre el hombro examina el recorrido completo hasta el jugador, se retrae inmediatamente ante obstáculos y recupera distancia gradualmente. Si no cabe, usa una vista próxima a primera persona sin dibujar el cuerpo. Los guardados RC01/02 siguen siendo compatibles: el estado de animación es transitorio. Las vistas de Daniel de `docs/previews/` son renderizados GLES con cámaras de inspección, no capturas del navegador.
 
 ## Arquitectura
-Sin dependencias JS ni recursos remotos. `src/engine` conserva 10 módulos independientes de AFTERLIGHT RC45. La locomoción, arquitectura y el ciclo de pies de rig.js están conectados al runtime; la navegación se prueba para futuras criaturas; drivetrain y traction se conectan en RC04; los otros módulos se reservan para integración posterior. El mundo, renderizador WebGL2, narrativa, estado, UI y guardado de WGR son nuevos. No se ha portado el renderizador PBR original ni su mapa o campaña.
+Sin dependencias JS ni recursos remotos. `src/engine` conserva 10 módulos independientes de AFTERLIGHT RC45. La locomoción, arquitectura y el ciclo de pies de rig.js están conectados al runtime; la navegación local se usa en las criaturas y NPC; drivetrain y traction se conectan en RC04; los otros módulos se reservan para integración posterior. El mundo, renderizador WebGL2, narrativa, estado, UI y guardado de WGR son nuevos. No se ha portado el renderizador PBR original ni su mapa o campaña.
 
 ## Pruebas y publicación
 `npm test` con Node 18+. `python tools/build-site.py site` (directorio vacío). En Linux con EGL/Mesa: `python tools/check-shaders.py`. Para navegador: `pip install playwright`, `python -m playwright install chromium`, iniciar servidor y ejecutar `python tools/browser-smoke.py`. GitHub Pages: crear repositorio independiente, subir archivos, configurar Settings > Pages > Source: GitHub Actions. El workflow exige quality y browser antes de desplegar.

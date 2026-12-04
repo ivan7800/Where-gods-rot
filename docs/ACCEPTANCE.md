@@ -1,3 +1,35 @@
+# WHERE GODS ROT — RC45 / matriz vigente de aceptación
+
+**Decisión: candidata de aceptación técnica, no GOLD.** Base comprobada RC44 `1e91b499f9449b736a6913e560be0a2477f7722f`, [run 47325168617](https://github.com/ivan7800/Where-gods-rot/actions/runs/47325168617). Quality, Browser y Deploy correctos. La nueva RC45 requiere su propio CI.
+
+| Área | Estado | Evidencia y límite |
+|---|---|---|
+| Regresiones Node | RC44 superado | 256/256, 0 fallos, 0 omitidas; RC45 añade una prueba (257 previstas) |
+| Campaña | Integración superada | 14 capítulos, 69 objetivos, 187 restauraciones, cuatro finales; posiciones preparadas |
+| Bestiario y jefes | Regresiones superadas | 16 especies, 25 patrullas, cinco jefes; tres opcionales estacionarios |
+| Mundo | Regresiones superadas | 16 interiores, colisiones y rutas; no recorrido humano continuo |
+| Renderizado | Browser RC44 superado | Chromium software, no GPU física ni FPS acreditados |
+| Controles y accesibilidad | Automatizado parcial | Mando simulado, teclado, ajustes persistentes; mando físico y reasignación completa pendientes |
+| Guardados | Automatizado | Revisión 23, rechazo de datos inválidos y cancelación de importación; RC45 añade descarga e importación confirmada en navegador |
+| Audio | Automatizado parcial | Diez temas y eventos; mezcla audible pendiente |
+| Idiomas | Automatizado parcial | Español/inglés, cobertura de 69 objetivos, 82 documentos y cuatro finales; cadenas residuales y maquetación pendientes |
+| Seguridad | Regresión superada | CSP local, límites de guardado y tolerancia a Gamepad API bloqueada; no auditoría de penetración |
+| Distribución | RC44 superado | Pages publicado, 58 módulos |
+| Licencias | Pendiente comercial | Confirmar derechos de AFTERLIGHT-404, ver PROVENANCE.md |
+
+## Acta de aceptación física (rellenar con evidencia)
+
+- [ ] Partida continua desde nueva partida: fecha, versión, perfil, duración, muertes, obstáculos, resultado.
+- [ ] PC: CPU/GPU, resolución, perfil, FPS y tiempos de fotograma en carretera, interiores, mina, jefes.
+- [ ] Steam Deck: modo y perfil, FPS y estabilidad prolongada; mando físico, desconexión y reconexión.
+- [ ] Audio: auriculares/altavoces, música, avisos, pasos, equilibrio y saturación.
+- [ ] Arte y traducción: siluetas de Daniel, todas las criaturas, cinco jefes, escenas, legibilidad de interfaz ES/EN.
+- [ ] Derechos y licencia si se comercializa.
+
+Objetivo 12–16 h y 9,5/10 no acreditados. No confundir número de pruebas con calidad artística ni ausencia absoluta de bugs. Los hallazgos críticos reproducibles impiden GOLD. El historial siguiente conserva las decisiones anteriores, aunque sus pendientes y cifras son históricos.
+
+---
+
 # WHERE GODS ROT — RC35 / matriz de aceptación
 
 Candidata de aceptación, no versión GOLD. Base RC34 `a3ea2e41de7a2fc9330ff6473358c3bfca945d3e`.
