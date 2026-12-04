@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.45 — Final Acceptance** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.46 — Immersive First Person** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC46 — Immersive First Person
+
+C / X cambia de perspectiva; en primera persona clic en el escenario captura el ratón (Esc libera), stick derecho vertical mira arriba/abajo. Campo de visión vertical 65–100°, manos, linterna, armas y cabina de moto originales en pase de profundidad independiente. La linterna a pie sigue la mirada; en moto el faro sigue la dirección del vehículo. El ratón no altera la dirección de la moto. Combate conserva alcance y cono horizontal: mirar arriba/abajo no introduce puntería balística vertical. Preferencias locales y guardado revisión 23 conservados; CI y revisión visual/física pendientes.
 
 ## RC45 — Final Acceptance
 

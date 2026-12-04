@@ -1,3 +1,6 @@
+# RC46 — Immersive First Person
+- RC45: 257/257, Quality, Browser, Deploy correctos (47329844009). RC46: tres regresiones nuevas, 260 previstas, CI pendiente. Verificar encuadre, iluminación, manos, controles de ratón/mando y FPS en GPU real. Sin nuevas colisiones, cambios de campaña, balística vertical o migración. No GOLD.
+
 # RC45 — Final Acceptance
 - RC44 (47325168617): 256/256, 0 fallos, 0 omitidas; 187 restauraciones y cuatro finales; build de 58 módulos; Quality, Browser y Deploy correctos. RC45 añade una regresión de cámara y smoke de descargas/importación confirmada. CI de RC45 pendiente. No ejecución local completa, GPU física ni partida continua.
 - Actualizada matriz de aceptación vigente; conserva historial. Se corrige documentación obsoleta de mando y navegación. Sin cambios de campaña ni esquema. No GOLD ni 9,5/10 acreditado.

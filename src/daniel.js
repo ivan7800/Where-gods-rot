@@ -54,3 +54,33 @@ export function buildDaniel(s,Mesh,color){const m=new Mesh(),p=characterPose(s);
  // Transform position and normals once; mesh layout remains compatible with RC02.
  const a=m.a,cos=Math.cos(s.yaw),sin=Math.sin(s.yaw),gy=height(s.x,s.z);for(let i=0;i<a.length;i+=10){const x=a[i],z=a[i+2],nx=a[i+3],nz=a[i+5];a[i]=s.x+cos*x+sin*z;a[i+1]+=gy;a[i+2]=s.z-sin*x+cos*z;a[i+3]=cos*nx+sin*nz;a[i+5]=-sin*nx+cos*nz;}return m;
 }
+
+ // RC46: camera-relative foreground equipment, independent of world collision.
+ // Coordinates: +X screen right, +Y up, +Z forward. All dimensions in metres.
+ export const lookPitch=s=>Number.isFinite(s.lookPitch)?clamp(s.lookPitch,-.85,.85):0;
+ export const firstFov=s=>Number.isFinite(s.firstFov)?clamp(s.firstFov,65,100):75;
+ export function firstPersonPose(s){
+  const reduced=s.reduceMotion===true,mounted=s.mounted===true,p=s.walkPhase||0,blend=clamp(s.poseBlend||0,0,1),t=s.animTime||0;
+  const bob=reduced?0:Math.sin(p*2)*.018*blend+Math.sin(t*2.1)*.007, sway=reduced?0:Math.sin(p)*.024*blend;
+  const a=weaponMotion(s),raised=clamp(s.torchRaise??(s.torch?1:0),0,1);
+  const torchHand=[-.24+sway,-.32+.065*raised+bob,.57],torchDir=unit([0,-.045,1]),torchTip=add(torchHand,mul(torchDir,.19));
+  const weaponHand=[.23+sway-.13*a.follow,-.30+bob+.12*a.strike+.035*a.recoil-.09*a.reload,.56+.13*a.strike-.10*a.recoil-.08*a.reload];
+  const dir=s.weapon==='bar'?unit([-.65*a.follow,.90*(1-a.strike)+.12,.24+.85*a.strike]):unit([0,.42*a.recoil-.5*a.reload,1]);
+  const grips=[[-.29,-.29+bob,.65],[.29,-.29+bob,.65]];
+  return {mounted,bob,sway,torchHand,torchDir,torchTip,weaponHand,dir,grips};
+ }
+ // Shared transform for camera-facing equipment and its light source.
+ export function firstPersonBasis(s,eye){const y=s.yaw,p=lookPitch(s)-(s.mounted?.14:0),cp=Math.cos(p),sp=Math.sin(p),sy=Math.sin(y),cy=Math.cos(y),right=[-cy,0,sy],up=[-sy*sp,cp,-cy*sp],forward=[sy*cp,sp,cy*cp];const vector=v=>[0,1,2].map(i=>right[i]*v[0]+up[i]*v[1]+forward[i]*v[2]);return {vector,point:v=>add(eye,vector(v)),forward};}
+ export function buildFirstPerson(s,Mesh,color,eye){
+  const m=new Mesh();if(!s.first)return m;const p=firstPersonPose(s),c=h=>color(h,64);
+  const fabric=c('796b57'),shadow=c('51483c'),cuff=c('403b34'),skin=c('b59075'),skinDark=c('916c58'),metal=c('a4a29a'),rubber=c('292d29');
+  const tube=(a,b,r,t,col,n=8)=>m.tube(a,b,r,t,col,n);
+  const arm=(sign,hand)=>{const elbow=[sign*.38,-.50+p.bob,.28],start=[sign*.43,-.65,.16],wrist=mix(elbow,hand,.86);tube(start,elbow,.10,.087,shadow);tube(elbow,wrist,.086,.055,fabric,10);tube(mix(elbow,hand,.78),hand,.061,.052,cuff);tube(add(hand,[0,-.035,0]),add(hand,[0,.045,.02]),.046,.044,skin,8);for(let i=0;i<3;i++)tube(add(hand,[(i-1)*.022,-.02,.035]),add(hand,[(i-1)*.022,.025,.04]),.012,.011,skinDark,5);};
+  if(p.mounted){for(const [i,hand] of p.grips.entries())arm(i?1:-1,hand);tube([-.36,-.29+p.bob,.65],[.36,-.29+p.bob,.65],.025,.025,metal);for(const hand of p.grips)tube(add(hand,[-.075,0,0]),add(hand,[.075,0,0]),.038,.038,rubber);m.box(0,-.48+p.bob,.68,.28,.15,.25,c('6d4438'));m.box(0,-.30+p.bob,.68,.14,.05,.12,shadow);m.box(0,-.24+p.bob,.70,.09,.006,.07,c('b0ab88'));}else{
+   arm(-1,p.torchHand);
+   const at=n=>add(p.torchHand,mul(p.torchDir,n));tube(at(-.065),at(.14),.036,.036,rubber,10);tube(at(.14),p.torchTip,.049,.049,metal,10);tube(at(.18),at(.191),.038,.038,s.torch?color('d8bc85',9):c('646c69'),10);
+   if(s.weapon){const h=p.weaponHand,dir=p.dir,q=n=>add(h,mul(dir,n)),up=unit(cross(dir,[1,0,0]));arm(1,h);if(s.weapon==='bar'){tube(q(-.17),q(.29),.023,.022,metal,6);tube(q(-.10),q(.05),.032,.032,rubber);tube(q(.29),add(q(.33),mul(up,.065)),.022,.014,metal,6);}else{const receiver=add(h,mul(up,.045));tube(add(receiver,mul(dir,-.07)),add(receiver,mul(dir,.075)),.048,.043,metal,8);tube(add(receiver,mul(dir,.06)),add(receiver,mul(dir,.22)),.028,.024,metal,8);tube(add(h,mul(up,-.065)),add(receiver,mul(dir,-.035)),.041,.035,c('544236'),6);tube(add(receiver,mul(dir,.19)),add(receiver,mul(dir,.22)),.033,.033,shadow,8);}}
+   else arm(1,[.31+p.sway,-.43+p.bob,.45]);
+  }
+  const b=firstPersonBasis(s,eye);for(let i=0;i<m.a.length;i+=10){const pos=b.point(m.a.slice(i,i+3)),normal=b.vector(m.a.slice(i+3,i+6));for(let j=0;j<3;j++){m.a[i+j]=pos[j];m.a[i+3+j]=normal[j];}}return m;
+ }

@@ -1,3 +1,8 @@
+## 0.1.0-rc.46 — Immersive First Person
+
+- Malla de primera persona con manos, mangas, linterna, armas animadas y manillar; pase de profundidad independiente. Mirada vertical, captura de ratón, FOV 65–100° y perspectiva configurable. Tercera persona, física y combate horizontal conservados.
+- RC45: 257/257 y Quality, Browser y Deploy superados. RC46 añade tres pruebas (260 previstas); CI pendiente, no evaluación visual/física.
+
 ## 0.1.0-rc.45 — Final Acceptance
 
 - Manejo de errores de exportación, prueba de cámara reducida y smoke de descarga real e importación confirmada en navegador aislado. Matriz de aceptación vigente y documentación de mando actualizada.

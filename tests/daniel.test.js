@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newGame,step,serialize,restore} from '../src/game.js';
-import {solveLeg,characterPose,weaponMotion,updateCharacter,torchTransform,localToWorld,cameraClearance,updateCamera} from '../src/daniel.js';
-import {playerMesh} from '../src/mesh.js';
+import {solveLeg,characterPose,weaponMotion,updateCharacter,torchTransform,localToWorld,cameraClearance,updateCamera,firstPersonPose,firstPersonBasis} from '../src/daniel.js';
+import {playerMesh,firstPersonMesh} from '../src/mesh.js';
 import {cameraView,frameData} from '../src/render.js';
 import {blocked} from '../src/world.js';
 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
@@ -24,3 +24,6 @@ test('bar, shot and reload have separate poses, normalize weapon axes and settle
 test('generic cooldown cannot mimic recoil or swing and mounted grip ignores action',()=>{const s={...newGame(),weapon:'revolver',cooldown:.35};assert.equal(weaponMotion(s).kind,'ready');assert.deepEqual(characterPose(s),characterPose({...s,cooldown:0}));s.mounted=true;s.combatMotion={kind:'shot',duration:.62,elapsed:0};assert.deepEqual(characterPose(s).arms.map(a=>a.hand),[[-.32,1.14,.48],[.32,1.14,.48]]);});
 
 test('reduced camera bob removes vertical gait variation without changing collision clearance or saves',()=>{const s={...newGame(),walkBob:1,walkPhase:0};const moving=cameraView(s),reduced=cameraView({...s,reduceMotion:true});assert.notEqual(moving.eye[1],reduced.eye[1]);assert.equal(moving.eye[0],reduced.eye[0]);assert.equal(moving.eye[2],reduced.eye[2]);assert.equal(moving.hideActor,reduced.hideActor);assert.deepEqual(moving.target,reduced.target);assert.deepEqual(cameraView({...s,reduceMotion:true,walkPhase:1}),reduced);assert.ok(!serialize({...s,reduceMotion:true}).includes('reduceMotion'));});
+
+test('first-person arms, torch, weapons and cockpit are finite and in front of camera',()=>{for(const mounted of [false,true])for(const weapon of [null,'bar','revolver'])for(const pitch of [-.85,0,.85]){const s={...newGame(),first:true,mounted,weapon,lookPitch:pitch,yaw:1.4};const v=cameraView(s),b=firstPersonBasis(s,v.eye),a=firstPersonMesh(s,v.eye).a;assert.ok(a.length>0&&a.length%30===0&&a.every(Number.isFinite));for(let i=0;i<a.length;i+=10){const depth=a.slice(i,i+3).reduce((n,x,j)=>n+(x-v.eye[j])*b.forward[j],0);assert.ok(depth>.08&&depth<1.3);assert.ok(Math.abs(Math.hypot(...a.slice(i+3,i+6))-1)<1e-7);}assert.ok(v.hideActor);if(!mounted){const f=frameData(s,640,480),p=firstPersonPose(s);assert.deepEqual(f.torchPos,b.point(p.torchTip));assert.deepEqual(f.torchDir,b.vector(p.torchDir));}}assert.equal(firstPersonMesh(newGame(),[0,0,0]).a.length,0);});
+test('first-person motion follows combat action and reduced motion disables walking sway',()=>{const s={...newGame(),first:true,weapon:'revolver',poseBlend:1,walkPhase:1,animTime:2};const a=firstPersonPose(s);assert.notEqual(a.sway,0);assert.equal(firstPersonPose({...s,reduceMotion:true}).sway,0);assert.notDeepEqual(firstPersonPose({...s,combatMotion:{kind:'shot',elapsed:.02,duration:.6}}).weaponHand,a.weaponHand);const raw=serialize({...s,lookPitch:.5,firstFov:90});assert.ok(!raw.includes('lookPitch')&&!raw.includes('firstFov'));assert.equal(restore(raw).first,true);});

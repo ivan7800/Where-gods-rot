@@ -99,3 +99,6 @@ RC42 Quality 250/250. RC43: acentos de los cinco jefes, material emisivo cromát
 
 ## RC44 — Definitive Experience
 RC43 Quality, Browser y Deploy correctos, 252/252. RC44 añade sensibilidad, reducción de balanceo, copias locales, limitación de renderizado de menús y cuatro pruebas nuevas. CI pendiente. Se mantienen pendientes partida continua, hardware, mando, audio y arte; no GOLD.
+
+## RC46 — Immersive First Person
+RC45: 257/257 y Quality, Browser, Deploy superados (47329844009). RC46 amplía primera persona, con tres pruebas nuevas y revisión manual específica pendiente. La lógica de daño sigue horizontal y la moto conserva su dirección. CI pendiente. No GOLD.
