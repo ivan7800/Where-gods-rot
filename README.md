@@ -1,9 +1,13 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.41 — Character & Combat** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.42 — Creature Intelligence** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC42 — Creature Intelligence
+
+Navegación local con destino accesible para el radio de cada criatura, replanificación de objetivo móvil, desvíos laterales deterministas y recuperación de nodos de patrulla bloqueados. Se conservan las 16 especies, 25 encuentros, percepción, daño y guardado revisión 23. Pruebas y aceptación manual pendientes.
 
 ## RC41 — Character & Combat
 

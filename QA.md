@@ -1,3 +1,7 @@
+# RC42 — Creature Intelligence
+- RC41 Quality: 245/246, único fallo en release-hardening por etiqueta RC40 fija (run 47319479051). Se generaliza esa prueba sin reducir controles CSP. RC42: cuatro regresiones nuevas, 250 previstas; CI pendiente, no ejecución local completa ni aceptación física.
+- Navegación con objetivo proyectado, esquiva determinista y recuperación de patrulla. Sin alterar daño, perfiles perceptivos, encuentros, campaña ni guardados.
+
 # RC41 — Character & Combat
 - Base RC40 dcbbf70: 241/241 pruebas, Quality, Browser y Pages correctos (47309657992). RC41: cinco regresiones nuevas, 246 previstas. Sin ejecución local completa por bloqueo de red; consultar Actions del commit. Sin afirmar captura ni nota artística.
 - Cambio exclusivamente de presentación de acciones y respuesta audiovisual; se preserva el daño inmediato, munición, cooldown, mundo y revisión 23. Verificar manualmente armas, transiciones, manos, sonido y cámara en PC/Steam Deck.

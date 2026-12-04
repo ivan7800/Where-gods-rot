@@ -21,5 +21,5 @@ test('release HTML restricts external code and connections and references only l
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');const csp=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
  for(const directive of ["default-src 'none'","script-src 'self'","style-src 'self'","connect-src 'none'","object-src 'none'","base-uri 'none'","form-action 'none'"])assert.ok(csp.split('; ').includes(directive),directive);
  assert.ok(!/unsafe-inline|unsafe-eval/.test(csp));assert.ok(!/\b(?:src|href)="(?:https?:|\/\/)/i.test(html));assert.ok(!/\son\w+=/i.test(html));
- assert.equal(t('Fin de la campaña · RC40','en'),'End of campaign · RC40');assert.ok(html.includes('RC40'));
+ const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;const rc='RC'+version.match(/-rc\.(\d+)$/)[1];assert.equal(t('Fin de la campaña · '+rc,'en'),'End of campaign · '+rc);assert.ok(html.includes('WHERE GODS ROT · '+rc));assert.ok(html.includes('Fin de la campaña · '+rc));
 });

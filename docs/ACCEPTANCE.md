@@ -58,3 +58,6 @@ Parche localizado de pose y malla: codos separados del torso, puños y mangas di
 
 ## RC41 — Character & Combat
 RC40 con corrección de brazos: Quality, Browser y Deploy superados (47309657992), 241/241. RC41 añade acciones visuales independientes y respuesta audiovisual de impactos, sin cambiar las reglas de combate ni campaña. Cinco regresiones nuevas, CI pendiente. Revisar visualmente todas las poses, primera y tercera persona, y escuchar los impactos. No GOLD.
+
+## RC42 — Creature Intelligence
+RC41 Quality: 245/246, fallo de etiqueta de versión corregido sin relajar CSP. RC42: mejora navegación y recuperación de patrulla, cuatro pruebas nuevas; CI pendiente. Verificar persecuciones reales, pasos estrechos y rendimiento físico; no GOLD.

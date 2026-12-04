@@ -1,3 +1,8 @@
+## 0.1.0-rc.42 — Creature Intelligence
+
+- Destinos accesibles, actualización de rutas, esquiva lateral y recuperación de patrulla sin teletransporte. Se conservan perfiles, encuentros y ataques.
+- Corrige la prueba RC41 que fijaba RC40: ahora deriva la etiqueta del paquete y exige traducción y HTML coherentes. Cuatro regresiones nuevas, CI pendiente.
+
 ## 0.1.0-rc.41 — Character & Combat
 
 - Acciones visuales transitorias independientes para palanca, disparo y recarga; orientación del arma y recuperación según fase. No se altera el instante de daño, munición, cooldown ni guardado.
