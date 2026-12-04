@@ -1,3 +1,5 @@
+- RC46 parche de CI: fixture con inventario válido, margen de plano cercano y verificación de malla/FOV en browser. Primera ejecución 259/260; repetición pendiente.
+
 ## 0.1.0-rc.46 — Immersive First Person
 
 - Malla de primera persona con manos, mangas, linterna, armas animadas y manillar; pase de profundidad independiente. Mirada vertical, captura de ratón, FOV 65–100° y perspectiva configurable. Tercera persona, física y combate horizontal conservados.

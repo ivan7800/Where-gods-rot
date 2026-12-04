@@ -1,3 +1,6 @@
+# RC46 — corrección de fixture y cobertura browser
+- Primera ejecución 47394937025: 259/260; único fallo en fixture que equipaba revólver sin inventario. Se corrige el fixture sin relajar validación de guardados. Se amplía margen de plano cercano de las mangas y smoke de FOV/alternancia de malla en Chromium. Nueva CI pendiente.
+
 # RC46 — Immersive First Person
 - RC45: 257/257, Quality, Browser, Deploy correctos (47329844009). RC46: tres regresiones nuevas, 260 previstas, CI pendiente. Verificar encuadre, iluminación, manos, controles de ratón/mando y FPS en GPU real. Sin nuevas colisiones, cambios de campaña, balística vertical o migración. No GOLD.
 
