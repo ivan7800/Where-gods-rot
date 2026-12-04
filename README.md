@@ -1,9 +1,15 @@
 # WHERE GODS ROT
 *Antes de los hombres, algo ya rezaba aquí.*
 
-**0.1.0-rc.46 — Immersive First Person** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
+**0.1.0-rc.47 — Revisión de interfaz y continuidad** · Capítulos I–XIV con 69 objetivos y cuatro desenlaces.
 
 Pirineo catalán, noviembre de 1996. Daniel Vilar, técnico de telecomunicaciones, recibe una orden de reparación cerca de Vall Negra. Su hermano desapareció allí hace diecisiete años.
+
+## RC47 — Revisión de diseño y arquitectura
+
+El HUD mejora su contraste en escenarios claros y oscuros y mantiene accesibles sus controles en pantallas estrechas o de poca altura. Reducir balanceo también elimina las transiciones de la interfaz; se respeta la preferencia del sistema para reducir movimiento. Al ocultar la pestaña se pausa la simulación y se intenta guardar. Si el guardado falla al salir, una confirmación permite permanecer en la partida; el modo voluntario sin guardado pide confirmar antes de perder el progreso de esa sesión. Las partidas existentes y la revisión 23 del guardado siguen siendo compatibles.
+
+La batería de Node, la sintaxis, los shaders Mesa y el build se verifican por separado de la prueba de navegador; ver `QA.md`. Los recorridos automatizados preparan estados y no equivalen a jugar una campaña continua.
 
 ## RC46 — Immersive First Person
 

@@ -84,6 +84,10 @@ with sync_playwright() as p:
     assert page.evaluate('window.__wgr.state.creatures.length') == 25
     assert page.evaluate('new Set(window.__wgr.state.creatures.map(a => a.type)).size') == 16
     page.click('#closeNote')
+    page.evaluate("""() => {Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;}""")
+    assert page.evaluate('window.__wgr.mode') == 'paused'
+    assert 'Game saved.' in page.locator('#saveStatus').inner_text()
+    page.click('#continue')
     page.keyboard.down('w')
     wait_until(page, 'window.__wgr.state.z > .2',timeout=30000)
     page.keyboard.up('w')
@@ -533,6 +537,13 @@ with sync_playwright() as p:
     page.click('#save')
     assert 'no disponible' in page.locator('#saveStatus').inner_text()
     page.click('#exit')
+    wait_until(page, 'window.__wgr.mode === "confirmAction"')
+    assert 'perder el progreso' in page.locator('#confirmText').inner_text()
+    page.click('#cancelConfirm')
+    assert page.evaluate('window.__wgr.mode') == 'paused'
+    page.click('#exit')
+    page.click('#acceptConfirm')
+    assert page.evaluate('window.__wgr.mode') == 'menu'
     page.evaluate('() => {Storage.prototype.setItem=window.originalSetItem; delete window.originalSetItem;}')
     assert page.evaluate("""async () => {const {SAVE_KEY}=await import('./src/game.js');return [localStorage.getItem(SAVE_KEY),localStorage.getItem(SAVE_KEY+'.refuge')];}""")==slots
     page.click('#resume')

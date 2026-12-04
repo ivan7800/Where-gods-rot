@@ -1,3 +1,8 @@
+# RC47 — revisión de diseño y arquitectura
+- Base: `main` fe424ec. Revisión de la interfaz, el bucle, el guardado y la automatización. Se encontró una salida sin confirmación tras un guardado fallido; corregida y cubierta en el smoke con almacenamiento denegado y cancelación/aceptación. Se añadió pausa y guardado al ocultar la pestaña, con comprobación en el smoke. Se mejoraron contraste, respuesta en pantallas estrechas y opción de movimiento reducido.
+- Local: 260/260 pruebas Node; sintaxis JS y Python; build Pages de 58 módulos; dos shaders compilan y enlazan con GLES Mesa llvmpipe. No cambia la revisión 23 del guardado.
+- Browser local: no ejecutado. `/usr/bin/chromium` existe como lanzador, pero su binario `/usr/lib/chromium/chromium` falta; Playwright termina antes de abrir una página. CI Browser y Pages pendientes de verificar tras publicar. Sin partida continua, medición en GPU física, mando físico, evaluación auditiva o certificación de ausencia de todos los defectos.
+
 # RC46 — corrección de fixture y cobertura browser
 - Primera ejecución 47394937025: 259/260; único fallo en fixture que equipaba revólver sin inventario. Se corrige el fixture sin relajar validación de guardados. Se amplía margen de plano cercano de las mangas y smoke de FOV/alternancia de malla en Chromium. Nueva CI pendiente.
 

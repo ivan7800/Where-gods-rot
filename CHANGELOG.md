@@ -1,3 +1,9 @@
+## 0.1.0-rc.47 — Revisión de interfaz y continuidad
+
+- Salida segura cuando falla el guardado: confirmación para descartar el progreso de la sesión, con posibilidad de cancelar. Pausa y guardado al ocultar la pestaña. Smoke de ambas rutas preparado para Browser CI.
+- HUD de mayor contraste, controles adaptados a pantallas estrechas, paneles utilizables con poca altura y reducción de transiciones de interfaz. Traducción inglesa del aviso nuevo.
+- Sin cambios en la campaña, las colisiones ni el formato de partida (revisión 23). Consultar QA para resultados y límites de verificación.
+
 - RC46 parche de CI: fixture con inventario válido, margen de plano cercano y verificación de malla/FOV en browser. Primera ejecución 259/260; repetición pendiente.
 
 ## 0.1.0-rc.46 — Immersive First Person
