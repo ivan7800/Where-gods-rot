@@ -41,10 +41,13 @@ if(mat==51){vec2 b=pix*vec2(2.4,3.8);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b+v
 if(mat==52){c=tint*(.48+.38*patina+.19*detail+.13*grain);c=mix(c,c*vec3(.75,.49,.43),smoothstep(.55,.82,noise(pix*8.))*.65);}
 if(mat==53){float fibers=noise(vec2(pix.x*21.,pix.y*2.));c=tint*(.30+.55*fibers+.25*detail+.14*grain);}
 // Fractured, non-masonry rock for the mine adit; low resolution mineral veins.
-if(mat==56){vec2 warp=pix+vec2(noise(pix*1.1),noise(pix*1.7+7.))*0.48;float strata=noise(warp*vec2(2.2,5.0));float vein=abs(sin(warp.y*8.4+warp.x*1.8+noise(warp*2.7)*5.));float seam=1.-smoothstep(.06,.19,vein);c=tint*(.53+.47*strata+.22*detail+.13*grain);c=mix(c,c*vec3(.39,.42,.46),seam*.62);c=mix(c,c*vec3(1.33,1.15,.88),smoothstep(.76,.91,noise(warp*3.4))*.65);}
+if(mat==56){vec2 warp=pix+vec2(noise(pix*1.1),noise(pix*1.7+7.))*0.48;float strata=noise(warp*vec2(2.2,5.0));float vein=abs(sin(warp.y*8.4+warp.x*1.8+noise(warp*2.7)*5.));float seam=1.-smoothstep(.06,.19,vein);c=tint*(.53+.47*strata+.22*detail+.13*grain);c=mix(c,c*vec3(.39,.42,.46),seam*.62);c=mix(c,tint*vec3(1.18,1.27,1.24),smoothstep(.76,.91,noise(warp*3.4))*.52);}
 if(mat==55){float wave=sin(pix.x*2.7+sin(pix.y*1.3)*2.1)*.5+.5;c=tint*(.63+.32*wave+.15*grain);}
 if(mat==54){c=tint*(.62+.30*patina+.14*detail+.10*grain);}
-if(mat==50)c=tint; // Character detail is baked in model-space geometry colours.
+if(mat==50){c=tint; // Character detail is baked in model-space geometry colours.
+ // A narrow warm bounce separates low creature limbs from the forest floor.
+ float forestCreature=smoothstep(1.35,.72,pos.y)*smoothstep(24.,38.,pos.z)*(1.-smoothstep(110.,128.,pos.z));
+ if(realm==0)c+=vec3(.055,.032,.012)*forestCreature;}
 // Local interior lighting; exterior moon and lamps are reduced under the roof.
 float inside=0.;vec3 localLight=vec3(0.);
 ${rooms.map(r=>{const lamp=roomLight(r);return `if(abs(pos.x-(${r.x.toFixed(2)}))<${(r.w/2-.16).toFixed(2)}&&abs(pos.z-(${r.z.toFixed(2)}))<${(r.d/2-.16).toFixed(2)}&&pos.y<${(r.ceiling+.04).toFixed(2)}){inside=1.;vec3 lv=vec3(${lamp.x.toFixed(2)},${lamp.y.toFixed(2)},${lamp.z.toFixed(2)})-pos;float ld=length(lv);localLight=c*vec3(${lamp.rgb.map(v=>v.toFixed(3)).join(',')})*max(.16,dot(n,lv/max(ld,.01)))*1.35/(1.+ld*ld*.23);}`}).join('\n')}
@@ -52,7 +55,7 @@ vec3 moon=normalize(vec3(-.43,.72,-.34));float diffuse=max(0.,dot(n,moon));vec3 
 for(int i=0;i<6;i++){vec3 v=lamps[i]-pos;float r=length(v);float a=max(.06,dot(n,v/max(r,.001)))*2.1/(1.+r*r*.37);light+=c*vec3(1.,.64,.30)*a*(1.-inside*.9);}
 if(mat==64)light+=tint*.48; // camera-local equipment readability
 if(mat==63)light+=tint*.38; // restrained coloured diegetic accents
-if(mat==9)light+=vec3(.75,.49,.20);float dist=length(pos-eye);float fog=1.-exp(-dist*(.021+.012*exp(-max(pos.y,0.)*.35))*mix(1.,.16,inside));vec3 fogColor=mix(vec3(.085,.112,.118),vec3(.125,.151,.149),smoothstep(0.,6.,pos.y));if(realm==1){fogColor=vec3(.24,.12,.08);light=light*vec3(1.28,.78,.46);}if(realm==2){fogColor=vec3(.16,.035,.045);light=light*vec3(1.1,.38,.42);light+=vec3(.12,.012,.02)*smoothstep(.65,.85,noise(pos.xz*1.7+pos.y));}light=mix(light,fogColor,fog);light=pow(max(light,vec3(0.)),vec3(.85));vec3 quant=floor(clamp(light+bayer(gl_FragCoord.xy)/31.,0.,1.)*31.+.5)/31.;outColor=vec4(mix(light,quant,dither),1.);}`;
+if(mat==9)light+=vec3(.75,.49,.20);float dist=length(pos-eye);float fog=1.-exp(-dist*(.021+.012*exp(-max(pos.y,0.)*.35))*mix(1.,.16,inside));vec3 fogColor=mix(vec3(.085,.112,.118),vec3(.125,.151,.149),smoothstep(0.,6.,pos.y));if(realm==1){fogColor=vec3(.24,.12,.08);light=light*vec3(1.28,.78,.46);}if(realm==2){float underworld=smoothstep(8.,22.,-pos.x)*smoothstep(12.,28.,pos.z)* (1.-smoothstep(66.,82.,pos.z));fogColor=mix(vec3(.16,.035,.045),vec3(.20,.045,.052),underworld*.65);light=light*vec3(1.1,.38,.42);light+=vec3(.12,.012,.02)*smoothstep(.65,.85,noise(pos.xz*1.7+pos.y));light+=vec3(.035,.008,.006)*underworld*(.35+.25*noise(pos.xz*.7));}light=mix(light,fogColor,fog);light=pow(max(light,vec3(0.)),vec3(.85));vec3 quant=floor(clamp(light+bayer(gl_FragCoord.xy)/31.,0.,1.)*31.+.5)/31.;outColor=vec4(mix(light,quant,dither),1.);}`;
 export const shadowVS=`#version 300 es
 layout(location=0)in vec3 p;uniform mat4 vp;void main(){gl_Position=vp*vec4(p,1.);}`;
 export const shadowFS=`#version 300 es
